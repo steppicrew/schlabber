@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import './app.css';
+import './styles/app.scss';
 import * as st from './store.ts';
 import * as push from './push.ts';
 import * as adx from './adx.ts';

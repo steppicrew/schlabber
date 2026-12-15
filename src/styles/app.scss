@@ -1,25 +1,21 @@
 /* Schlabber – Trinkkatze. No external fonts or assets; colours as tokens with dark mode. */
+@use 'vars';
+
 :root {
-  --bg: #F6FAFD; --card: #FFFFFF; --card2: #EEF4F8; --ink: #1B2733; --muted: #7C8995; --line: #E3EBF1;
-  --accent: #14A3DB; --accent-2: #0B86B8; --accent-soft: #DDF3FC; --on-accent: #FFFFFF;
-  --water1: #36BFEF; --water2: #9EE1F8; --empty: #E6EDF3; --shadow: rgba(27, 39, 51, .08);
-  --face: #23303B; --pink: #FF8FA3; --coral: #FF7A59; --yellow: #FFD84D; --yellow-ink: #8A5A00;
-  --bad: #E5484D; --good: #1FAE68; --minus: #D9485F;
-  --r: 22px; --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom);
-  --font: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  @include vars.tokens(vars.$shared);
+  @include vars.tokens(vars.$light);
+  --font: #{vars.$font};
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0E1620; --card: #17222E; --card2: #1E2B38; --ink: #EAF1F7; --muted: #8F9DAA; --line: #263442;
-    --accent: #2DB6EA; --accent-2: #5CC8F0; --accent-soft: #123447; --water1: #2DB6EA; --water2: #1B6F93;
-    --empty: #D3DDE6; --shadow: rgba(0, 0, 0, .35); --yellow: #F5C93A; --yellow-ink: #4A3200; color-scheme: dark;
+    @include vars.tokens(vars.$dark);
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0E1620; --card: #17222E; --card2: #1E2B38; --ink: #EAF1F7; --muted: #8F9DAA; --line: #263442;
-  --accent: #2DB6EA; --accent-2: #5CC8F0; --accent-soft: #123447; --water1: #2DB6EA; --water2: #1B6F93;
-  --empty: #D3DDE6; --shadow: rgba(0, 0, 0, .35); --yellow: #F5C93A; --yellow-ink: #4A3200; color-scheme: dark;
+  @include vars.tokens(vars.$dark);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }

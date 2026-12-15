@@ -1,0 +1,61 @@
+// The only place for design tokens. Colours stay CSS custom properties because the theme
+// switches at runtime (system setting or data-theme); app.scss emits them from these maps.
+$font: 'ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';   // a string, so the family names keep their quotes
+
+// Same in both themes.
+$shared: (
+  'on-accent': #FFFFFF,
+  'face': #23303B,
+  'pink': #FF8FA3,
+  'coral': #FF7A59,
+  'bad': #E5484D,
+  'good': #1FAE68,
+  'minus': #D9485F,
+  'r': 22px,
+  'sat': env(safe-area-inset-top),
+  'sab': env(safe-area-inset-bottom),
+);
+
+// Light theme (default).
+$light: (
+  'bg': #F6FAFD,
+  'card': #FFFFFF,
+  'card2': #EEF4F8,
+  'ink': #1B2733,
+  'muted': #7C8995,
+  'line': #E3EBF1,
+  'accent': #14A3DB,
+  'accent-2': #0B86B8,
+  'accent-soft': #DDF3FC,
+  'water1': #36BFEF,
+  'water2': #9EE1F8,
+  'empty': #E6EDF3,
+  'shadow': rgba(27, 39, 51, .08),
+  'yellow': #FFD84D,
+  'yellow-ink': #8A5A00,
+);
+
+// Dark theme: overrides of $light only.
+$dark: (
+  'bg': #0E1620,
+  'card': #17222E,
+  'card2': #1E2B38,
+  'ink': #EAF1F7,
+  'muted': #8F9DAA,
+  'line': #263442,
+  'accent': #2DB6EA,
+  'accent-2': #5CC8F0,
+  'accent-soft': #123447,
+  'water1': #2DB6EA,
+  'water2': #1B6F93,
+  'empty': #D3DDE6,
+  'shadow': rgba(0, 0, 0, .35),
+  'yellow': #F5C93A,
+  'yellow-ink': #4A3200,
+);
+
+@mixin tokens($map) {
+  @each $name, $value in $map {
+    --#{$name}: #{$value};
+  }
+}
