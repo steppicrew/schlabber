@@ -83,8 +83,9 @@ mehr = ein Eintrag mehr); `werkzeug/privacy.py` erzeugt daraus PRIVACY.md und je
 - Zugangscode vor jeder Datei (Edge Function, Rate-Limit, nur Hash auf dem Server)
 - Strenge CSP ohne `unsafe-inline`, keine Fremd-Skripte, kein Tracking
 - Sicherungsdateien werden geprüft (Größe, `__proto__`, nur bekannte Felder)
-- **Nie im Repo:** `werkzeug/zugang.txt` (Code), `werkzeug/push-keys.json` (Push-Schlüssel),
-  `netlify/lib/token.js` (Code-Hash). Alles in `.gitignore`, `deploy.py` scannt vor jedem Upload.
+- **Nie im Repo:** Zugangscode, Push-Schlüssel und Netlify-Projekt stehen in `.env` (Vorlage
+  `.env.example`), dazu `netlify/lib/token.js` (Code-Hash). Alles in `.gitignore`, `deploy.py` scannt vor
+  jedem Upload.
 
 ## Mitwirkende
 

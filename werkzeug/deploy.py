@@ -3,12 +3,14 @@
     python3 -I werkzeug/deploy.py            # check, build, upload, verify live
     python3 -I werkzeug/deploy.py --pruefen  # only check and build, no upload
 
-Needs a one-time `netlify login`, an access code (zugang.py) and push keys (created automatically). Refuses to publish when something
+Needs a one-time `netlify login` and an access code (zugang.py). Secrets and the site live in .env (see
+.env.example); push keys and the Netlify site are created on first use and stored there. Refuses to publish when something
 looks broken or a secret would be uploaded. Never renames the site, so address and phone data stay.
 The built files are checked too: no inline script or style (the CSP forbids them), no eval, no foreign addresses.
 """
 import hashlib, json, os, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # also works with python -I
+import envfile  # noqa: E402
 import zugang  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,12 +18,12 @@ ROOT = os.path.dirname(HERE)
 PUBLIC = os.path.join(ROOT, 'public')
 DIST = os.path.join(ROOT, 'dist')
 GATE = os.path.join(ROOT, 'netlify')
-SITE_FILE = os.path.join(HERE, 'netlify-site.json')
-KEYS_FILE = os.path.join(HERE, 'push-keys.json')
-NAMES = ['schlabber', 'schlabber-trinkkatze', 'schlabber-katze']
+LEGACY_SITE_FILE = os.path.join(HERE, 'netlify-site.json')   # before .env
+LEGACY_KEYS_FILE = os.path.join(HERE, 'push-keys.json')      # before .env
+PUSH_KEYS = ('VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_JWK', 'BLOB_KEY')
 
 # Sources (repo root) and what the build must produce (dist/).
-REQUIRED = ['index.html', 'package.json', 'package-lock.json', 'vite.config.ts', 'src/main.tsx', 'src/sw.ts', 'src/app.css',
+REQUIRED = ['index.html', 'package.json', 'package-lock.json', 'vite.config.ts', 'src/main.tsx', 'src/sw.ts', 'src/styles/app.scss',
             'src/generated/config.ts', 'public/manifest.webmanifest', 'public/_headers', 'public/robots.txt',
             'public/icons/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png', 'public/apple-touch-icon.png']
 BUILT = ['index.html', 'sw.js', 'manifest.webmanifest', '_headers', 'robots.txt',
@@ -39,9 +41,18 @@ def node_bin(name):
 
 
 def push_keys():
-    if not os.path.exists(KEYS_FILE):
-        subprocess.run([node_bin('node'), os.path.join(HERE, 'push_keys.mjs')], check=True)
-    return json.load(open(KEYS_FILE))
+    """The push keys from .env; created there on first use (an older push-keys.json is taken over)."""
+    envfile.adopt_json(LEGACY_KEYS_FILE, {k: k for k in PUSH_KEYS})
+    keys = {k: envfile.get(k) for k in PUSH_KEYS}
+    if not all(keys.values()):
+        if any(keys.values()):
+            raise SystemExit('Push-Schlüssel in .env unvollständig: ' + ', '.join(k for k, v in keys.items() if not v))
+        out = subprocess.run([node_bin('node'), os.path.join(HERE, 'push_keys.mjs')], check=True,
+                             capture_output=True, text=True).stdout
+        keys = json.loads(out)
+        envfile.write(keys)
+        print('Neue Push-Schlüssel in .env abgelegt.')
+    return keys
 
 
 def netlify(*args):
@@ -151,11 +162,24 @@ def check():
     return problems
 
 
+def site_names():
+    names = [n.strip() for n in envfile.get('NETLIFY_SITE_NAMES').split(',') if n.strip()]
+    if not names:
+        raise SystemExit('NETLIFY_SITE_NAMES fehlt in .env (Wunschnamen für das Netlify-Projekt, siehe .env.example).')
+    return names
+
+
 def site():
-    if os.path.exists(SITE_FILE):
-        return json.load(open(SITE_FILE))
+    """{id, name} of the Netlify site from .env; found or created on first use and stored there."""
+    envfile.adopt_json(LEGACY_SITE_FILE, {'id': 'NETLIFY_SITE_ID', 'name': 'NETLIFY_SITE_NAME'})
+    if envfile.get('NETLIFY_SITE_ID') and envfile.get('NETLIFY_SITE_NAME'):
+        info = {'id': envfile.get('NETLIFY_SITE_ID'), 'name': envfile.get('NETLIFY_SITE_NAME')}
+        if not envfile.get('WEB_URL'):
+            envfile.write({'WEB_URL': f"https://{info['name']}.netlify.app/"})
+        return info
+    names = site_names()
     sites = json.loads(netlify('sites:list', '--json').stdout)
-    for name in NAMES:
+    for name in names:
         match = [s for s in sites if s.get('name') == name]
         if match:
             info = {'id': match[0]['id'], 'name': name}
@@ -163,7 +187,7 @@ def site():
     else:
         slug = json.loads(netlify('api', 'listAccountsForUser').stdout)[0]['slug']
         info = None
-        for name in NAMES:
+        for name in names:
             try:
                 out = netlify('api', 'createSiteInTeam', '--data',
                               json.dumps({'account_slug': slug, 'body': {'name': name}})).stdout
@@ -175,12 +199,13 @@ def site():
                 if 'must be unique' not in str(e) and '422' not in str(e):
                     raise
         if not info:
-            raise SystemExit('Kein freier Projektname gefunden: ' + ', '.join(NAMES))
+            raise SystemExit('Kein freier Projektname gefunden: ' + ', '.join(names))
         # New sites in this team are behind a Netlify login; our own access gate protects production,
         # Netlify's login stays on for preview deploys (same as the Inselkatalog).
         netlify('api', 'updateSite', '--data',
                 json.dumps({'site_id': info['id'], 'body': {'sso_login_context': 'non_production'}}))
-    json.dump(info, open(SITE_FILE, 'w'))
+    envfile.write({'NETLIFY_SITE_ID': info['id'], 'NETLIFY_SITE_NAME': info['name'],
+                   'WEB_URL': f"https://{info['name']}.netlify.app/"})
     return info
 
 
@@ -289,7 +314,7 @@ def main():
         print('NICHT hochgeladen: Netlify ist nicht angemeldet. Einmal im Terminal "netlify login" ausführen.')
         sys.exit(3)
     info = site()
-    url = f"https://{info['name']}.netlify.app/"
+    url = envfile.get('WEB_URL') or f"https://{info['name']}.netlify.app/"
     # push secrets go to Netlify as secret env vars (functions only); they never sit in uploaded files
     set_push_env(info['id'])
     shutil.rmtree(os.path.join(ROOT, '.netlify', 'edge-functions-dist'), ignore_errors=True)

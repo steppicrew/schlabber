@@ -198,7 +198,7 @@ Code ein oder klauen Daten.
 | S6 | Kein Einbetten / Clickjacking, keine Suchmaschine | `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Robots-Tag: noindex`, `robots.txt: Disallow: /` |
 | S7 | Transport | HTTPS erzwungen, HSTS, `Referrer-Policy: no-referrer`, `Permissions-Policy` sperrt Kamera/Mikro/Standort |
 | S8 | Keine Geheimnisse im Upload | `deploy.py` scannt vor jedem Upload nach Tokens, Schlüsseln und dem Zugangscode und bricht ab |
-| S10 | Push-Server kann nicht missbraucht werden | `/api/push` nur mit Zugangscode, nur POST mit JSON ≤ 4 KB, Origin-Prüfung; Push-Adressen nur von Apple/Google/Mozilla/Microsoft (kein Aufruf beliebiger URLs); Geheimnisse (VAPID-Schlüssel, BLOB_KEY) nur lokal in `werkzeug/push-keys.json` und als Netlify-Umgebungsvariablen, nie in hochgeladenen Dateien |
+| S10 | Push-Server kann nicht missbraucht werden | `/api/push` nur mit Zugangscode, nur POST mit JSON ≤ 4 KB, Origin-Prüfung; Push-Adressen nur von Apple/Google/Mozilla/Microsoft (kein Aufruf beliebiger URLs); Geheimnisse (VAPID-Schlüssel, BLOB_KEY) nur lokal in `.env` und als Netlify-Umgebungsvariablen, nie in hochgeladenen Dateien |
 | S9 | Sicher hochladen | Nur über `deploy.py` (bündelt den Zugangsschutz). Drag-and-Drop bei Netlify ist verboten |
 
 ## 6. Technischer Aufbau

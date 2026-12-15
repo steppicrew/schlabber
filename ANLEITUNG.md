@@ -73,9 +73,11 @@ dann `python3 -I dev/serve.py` → http://127.0.0.1:8765. Offline-Modus lokal: `
 
 ## 6. Geheimnisse
 
-- `werkzeug/zugang.txt` (Zugangscode) und `werkzeug/push-keys.json` (Push-Schlüssel) liegen nur auf
-  dem Mac und werden nie hochgeladen. Nicht weitergeben.
-- Push-Schlüssel tauschen: `node werkzeug/push_keys.mjs --ersetzen`, dann `python3 -I werkzeug/deploy.py`.
+- Zugangscode und Push-Schlüssel stehen nur in `.env` (`ACCESS_CODE`, `VAPID_*`, `BLOB_KEY`), liegen nur
+  auf dem Rechner und werden nie hochgeladen. Nicht weitergeben. Ältere `werkzeug/zugang.txt`,
+  `push-keys.json` und `netlify-site.json` übernehmen die Werkzeuge beim nächsten Aufruf in `.env`.
+- Push-Schlüssel tauschen: die Zeilen `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_JWK` und `BLOB_KEY` aus `.env`
+  löschen, dann `python3 -I werkzeug/deploy.py` (legt neue an).
   Danach auf beiden iPhones Erinnerungen einmal aus- und wieder einschalten.
 
 ## 7. Notfall

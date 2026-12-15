@@ -4,14 +4,16 @@
     python3 -I zugang.py neu                # create the first code
     python3 -I zugang.py neu --ersetzen     # replace it (both phones enter the new one once; data stays)
 
-The code lives only in werkzeug/zugang.txt, which is never uploaded. The edge function gets
+The code lives only in .env (ACCESS_CODE, gitignored), which is never uploaded. The edge function gets
 netlify/lib/token.js, which holds sha256(sha256(code)) and reveals neither the code nor the cookie.
 """
 import hashlib, os, secrets, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # also works with python -I
+import envfile  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CODE_FILE = os.path.join(HERE, 'zugang.txt')
+LEGACY_CODE_FILE = os.path.join(HERE, 'zugang.txt')   # before .env
 TOKEN_FILE = os.path.join(ROOT, 'netlify', 'lib', 'token.js')
 COOKIE = 'schlabber_zugang'
 ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'   # no 0/O, 1/I/L: easy to type on a phone
@@ -26,9 +28,11 @@ def sha(s):
 
 
 def code():
-    if not os.path.exists(CODE_FILE):
-        raise SystemExit('Noch kein Zugangscode. Einmal "python3 -I zugang.py neu" ausführen.')
-    return open(CODE_FILE).read().strip()
+    envfile.adopt(LEGACY_CODE_FILE, lambda text: {'ACCESS_CODE': text.strip()})
+    value = envfile.get('ACCESS_CODE')
+    if not value:
+        raise SystemExit('Noch kein Zugangscode (ACCESS_CODE in .env). Einmal "python3 -I werkzeug/zugang.py neu" ausführen.')
+    return value
 
 
 def cookie():
@@ -75,16 +79,15 @@ def fetch(url, with_cookie=True, method='GET', data=None, headers=None):
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'zeigen'
     if cmd == 'neu':
-        if os.path.exists(CODE_FILE) and '--ersetzen' not in sys.argv:
-            raise SystemExit('Es gibt schon einen Code. Zum Wechseln: python3 -I zugang.py neu --ersetzen')
+        envfile.adopt(LEGACY_CODE_FILE, lambda text: {'ACCESS_CODE': text.strip()})
+        if envfile.get('ACCESS_CODE') and '--ersetzen' not in sys.argv:
+            raise SystemExit('Es gibt schon einen Code. Zum Wechseln: python3 -I werkzeug/zugang.py neu --ersetzen')
         raw = ''.join(secrets.choice(ALPHABET) for _ in range(12))
         new = '-'.join(raw[i:i + 4] for i in range(0, 12, 4))
-        fd = os.open(CODE_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, 'w') as f:
-            f.write(new + '\n')
+        envfile.write({'ACCESS_CODE': new})
         write_token()
-        print('Neuer Zugangscode erstellt. Anzeigen: python3 -I zugang.py zeigen')
-        print('Jetzt hochladen: python3 -I deploy.py')
+        print('Neuer Zugangscode in .env (ACCESS_CODE). Anzeigen: python3 -I werkzeug/zugang.py zeigen')
+        print('Jetzt hochladen: python3 -I werkzeug/deploy.py')
     elif cmd == 'zeigen':
         print(code())
     else:
