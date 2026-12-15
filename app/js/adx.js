@@ -1,7 +1,10 @@
-// ADX (App Data Exchange) in the Android app: drinks other apps on the phone send to Schlabber,
-// such as Steppi's Beer Counter. The native side (android/…/adx/) keeps an inbox the library fills
-// even while this page is closed; here the inbox becomes entries. Which Schlabber drink and amount a
-// sender's drink counts as is the user's choice (settings), with a guess from its stream and name.
+// ADX (App Data Exchange) in the Android app, both ways. Receiving: drinks other apps on the phone
+// send to Schlabber, such as Steppi's Beer Counter. The native side (android/…/adx/) keeps an inbox
+// the library fills even while this page is closed; here the inbox becomes entries. Which Schlabber
+// drink and amount a sender's drink counts as is the user's choice (settings), with a guess from its
+// stream and name. Sending: every change of an entry goes to apps like Kladde as two quantity
+// streams in ml, the volume drunk and its hydration effect; an entry that came from another app
+// says which one in the self-described attr schlabber.via, so receivers can tell it was relayed.
 // In a browser everything here is a no-op.
 import * as st from './store.js';
 import { isNative, plugin } from './native.js';
@@ -109,11 +112,103 @@ export async function revoke(packageName) {
   await refreshSenders();
 }
 
+/* ------------------------------------------------------------------ sending */
+const VOLUME = 'drinks.volume';
+const HYDRATION = 'drinks.hydration';
+const VIA = { key: 'schlabber.via', label: 'Aus App', type: 'string' };
+
+/** Apps known to take Schlabber's data, suggested with a Play link while none is installed. */
+export const KNOWN_RECEIVERS = [{ packageName: 'de.steppicrew.kladde', label: 'Kladde', about: 'Tagebuch und Tracker' }];
+
+/** The drinks as subs: every drink with an entry, plus the quick list, named as Schlabber names them. */
+function subs() {
+  const ids = new Set([...st.state().drinks.quick, ...st.state().entries.map((e) => e.d)]);
+  return [...ids].map((id) => st.drink(id)).filter(Boolean)
+    .map((d) => ({ key: d.id.slice(0, 64), label: d.name.slice(0, 64) }))
+    .sort((a, b) => (a.key < b.key ? -1 : 1));
+}
+
+function streams() {
+  const list = subs();
+  return [
+    { key: VOLUME, name: 'Getrunken', kind: 'quantity', unit: 'ml', subs: list, attrs: ['intake.volume_ml', 'intake.abv_pct', VIA] },
+    { key: HYDRATION, name: 'Wasserwirkung', kind: 'quantity', unit: 'ml', subs: list, attrs: [VIA] },
+  ];
+}
+
+/** One entry change as ops for both streams. Hydration below zero (strong spirits) is sent as 0. */
+function opsFor({ op, e }) {
+  if (op === 'delete') return [VOLUME, HYDRATION].map((stream) => ({ op, stream, id: e.id, rev: e.r }));
+  const via = e.src ? { [VIA.key]: e.src.a } : {};
+  const abv = st.drink(e.d)?.abv;
+  const base = { op, id: e.id, rev: e.r, at: e.t, sub: e.d.slice(0, 64) };
+  return [
+    { ...base, stream: VOLUME, value: e.ml, attrs: { 'intake.volume_ml': e.ml, ...(abv > 0 ? { 'intake.abv_pct': abv } : {}), ...via } },
+    { ...base, stream: HYDRATION, value: Math.max(0, st.hyd(e.ml, e.pct)), attrs: via },
+  ];
+}
+
+let subsJson = '';
+/** Hands every pending change to the native outbox; a new drink goes out as a describe first. */
+function flush() {
+  const ops = st.takeChanges().flatMap(opsFor);
+  const json = JSON.stringify(subs());
+  if (json !== subsJson) {
+    if (subsJson) streams().forEach((stream) => Adx.describe({ stream }).catch((e) => console.warn('ADX describe failed', e)));
+    subsJson = json;
+  }
+  if (ops.length) Adx.enqueue({ ops }).catch((e) => console.warn('ADX enqueue failed', e));
+}
+
+let targets = [];
+let receivers = [];
+export const sendTargets = () => targets;
+export const installedReceivers = () => receivers;
+
+/** Reloads receivers and targets; tells the settings when something changed. */
+export async function refreshTargets() {
+  if (!Adx) return;
+  const before = JSON.stringify([targets, receivers]);
+  [targets, receivers] = await Promise.all([Adx.targets().then((r) => r.targets), Adx.receivers().then((r) => r.receivers)]);
+  if (JSON.stringify([targets, receivers]) !== before) listeners.forEach((fn) => fn());
+}
+
+/** Opens the receiver's approval screen; resolves with its answer. */
+export async function connect(target) {
+  const status = await Adx.connect({ target, appLabel: 'Schlabber', streams: streams() });
+  await refreshTargets();
+  return status;
+}
+
+/** Sends all earlier entries to one connected app, on the user's request; resolves with how many ops. */
+export async function backfill(target) {
+  for (const stream of streams()) await Adx.describe({ stream });
+  const ops = st.state().entries.flatMap((e) => opsFor({ op: 'upsert', e }));
+  let queued = 0;
+  for (let i = 0; i < ops.length; i += 500) queued += (await Adx.backfill({ target, ops: ops.slice(i, i + 500) })).queued;
+  await refreshTargets();
+  return queued;
+}
+
+export async function stopSending(target) {
+  await Adx.disconnect({ target });
+  await refreshTargets();
+}
+
+export async function sendNow(target) {
+  await Adx.sendNow({ target });
+  await refreshTargets();
+}
+
 /** Starts listening: on start, on every arrival and whenever the app comes back. */
 export function startAdx(applied) {
   if (!isNative() || !Adx) return;
   onApplied = applied;
+  subsJson = JSON.stringify(subs());
+  st.recordChanges();
+  st.onChange(flush);
   Adx.addListener('inbox', () => pull());
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { pull(); refreshTargets().catch(() => {}); } });
   pull();
+  refreshTargets().catch(() => {});
 }

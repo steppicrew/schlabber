@@ -142,6 +142,7 @@ export function sanitize(input) {
         pct: int(e.pct, -400, 200, 100),
         opt: ['kuh', 'hafer'].includes(e.opt) ? e.opt : undefined,
         src: cleanSrc(e.src),
+        r: int(e.r, 1, 1e9, 1),
       });
     }
   }
@@ -230,6 +231,18 @@ export function exportBackup() {
   return JSON.stringify({ app: 'schlabber', v: 1, exported: new Date().toISOString(), data });
 }
 
+/* ------------------------------------------------------------------ changes for other apps (ADX) */
+// Every change of an entry, in order, for app/js/adx.js to hand to the native outbox. `r` is the
+// entry's revision: raised on every change and on delete, so receivers keep only the newest.
+// Housekeeping (reset, backup import, migrations) sends nothing.
+const changes = [];
+let recording = false;
+/** Only the Android app sends; in a browser nothing would ever take the changes. */
+export const recordChanges = () => { recording = true; };
+export const takeChanges = () => changes.splice(0);
+const changed = (op, e) => { if (recording) changes.push({ op, e: { ...e } }); };
+const bump = (e) => { e.r = (e.r || 1) + 1; };
+
 /* ------------------------------------------------------------------ drinks from other apps (ADX) */
 const MAX_GONE = 5000;
 const adxText = (v, max) => (typeof v === 'string' && v.length > 0 && v.length <= max ? v : null);
@@ -261,7 +274,7 @@ export function applyAdx(ops, resolve) {
     const key = `${op.sender}|${op.stream}|${op.id}`;
     const i = S.entries.findIndex((e) => e.src && adxEntryKey(e.src) === key);
     if (op.op === 'delete') {
-      if (i >= 0) { S.entries.splice(i, 1); n++; }
+      if (i >= 0) { const [e] = S.entries.splice(i, 1); bump(e); changed('delete', e); n++; }
       continue;
     }
     if (gone.has(key)) continue;
@@ -271,8 +284,8 @@ export function applyAdx(ops, resolve) {
     if (!src) continue;
     const t = int(op.at, 0, 4102444800000, Date.now());
     const fields = { day: dayOf(t), d: dr.id, n: dr.name, t, ml: Math.min(3000, srcMl(src, m)), pct: dr.pct, opt: undefined, src };
-    if (i >= 0) Object.assign(S.entries[i], fields);
-    else S.entries.push({ id: newId(), ...fields });
+    if (i >= 0) { Object.assign(S.entries[i], fields); bump(S.entries[i]); changed('upsert', S.entries[i]); }
+    else { const e = { id: newId(), ...fields, r: 1 }; S.entries.push(e); changed('upsert', e); }
     n++;
   }
   if (n) { S.entries.sort((x, y) => x.t - y.t); save(); }
@@ -288,6 +301,8 @@ export function setAdxMap(a, s, u, m) {
   for (const e of S.entries) {
     if (!e.src || e.src.a !== a || e.src.s !== s || (e.src.u || '') !== (u || '')) continue;
     Object.assign(e, { d: dr.id, n: dr.name, pct: dr.pct, ml: Math.min(3000, srcMl(e.src, clean)) });
+    bump(e);
+    changed('upsert', e);
   }
   save();
 }
@@ -347,8 +362,9 @@ const newId = () => {
 export function addEntry({ d, ml, day, t, opt }) {
   const dr = drink(d);
   if (!dr) throw new Error('Unbekanntes Getränk');
-  const e = { id: newId(), day, d, n: dr.name, t, ml: Math.round(ml), pct: dr.pct, opt: dr.milk ? opt : undefined };
+  const e = { id: newId(), day, d, n: dr.name, t, ml: Math.round(ml), pct: dr.pct, opt: dr.milk ? opt : undefined, r: 1 };
   S.entries.push(e);
+  changed('upsert', e);
   S.entries.sort((x, y) => x.t - y.t);
   save();
   return e;
@@ -357,6 +373,8 @@ export function updateEntry(id, patch) {
   const e = S.entries.find((x) => x.id === id);
   if (!e) return;
   Object.assign(e, patch);
+  bump(e);
+  changed('upsert', e);
   S.entries.sort((x, y) => x.t - y.t);
   save();
 }
@@ -364,6 +382,8 @@ export function removeEntry(id) {
   const i = S.entries.findIndex((x) => x.id === id);
   if (i < 0) return null;
   const [e] = S.entries.splice(i, 1);
+  bump(e);
+  changed('delete', e);
   if (e.src) S.adx.gone = [...S.adx.gone.filter((k) => k !== adxEntryKey(e.src)), adxEntryKey(e.src)].slice(-MAX_GONE);
   save();
   return e;
@@ -371,7 +391,9 @@ export function removeEntry(id) {
 export function restoreEntry(e) {
   if (S.entries.some((x) => x.id === e.id)) return;
   if (e.src) S.adx.gone = S.adx.gone.filter((k) => k !== adxEntryKey(e.src));
+  bump(e);   // above the delete's rev, so receivers take it back
   S.entries.push(e);
+  changed('upsert', e);
   S.entries.sort((x, y) => x.t - y.t);
   save();
 }

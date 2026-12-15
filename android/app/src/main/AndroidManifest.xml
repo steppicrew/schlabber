@@ -58,4 +58,11 @@
       declares INTERNET, so remove it here.
     -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+
+    <!--
+      ADX delivers through WorkManager, which declares these for features ADX never uses:
+      network constraints and foreground work. WAKE_LOCK and RECEIVE_BOOT_COMPLETED stay.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 </manifest>

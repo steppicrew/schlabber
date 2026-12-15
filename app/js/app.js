@@ -624,6 +624,40 @@ function renderSettings() {
 
 /** Apps that send drinks to Schlabber (ADX), and what each of their drinks counts as here. */
 function adxCard() {
+  return html`<h3>Empfangen von</h3>${adxSendersPart()}<h3 class="adx-h">Senden an</h3>${adxTargetsPart()}`;
+}
+
+const TARGET_STATE = {
+  CONNECTED: 'Bekommt Menge und Wasserwirkung jedes Eintrags',
+  NEEDS_RECONNECT: 'Bitte neu verbinden – einiges wartet',
+  WAITING_FOR_APPROVAL: 'Wartet auf deine Erlaubnis in der App',
+  UNSUPPORTED_VERSION: 'Passt nicht zusammen – bitte beide Apps aktualisieren',
+  NOT_INSTALLED: 'Nicht mehr installiert',
+  REVOKED: 'Hat Schlabber getrennt',
+  DISCONNECTED: 'Aus',
+};
+
+/** Apps Schlabber can send to: installed receivers and earlier targets, else a suggestion. */
+function adxTargetsPart() {
+  const targets = adx.sendTargets();
+  const rows = new Map(adx.installedReceivers().map((r) => [r.packageName, { ...r, state: 'DISCONNECTED', queued: 0 }]));
+  for (const t of targets) if (t.state !== 'DISCONNECTED' || rows.has(t.packageName)) rows.set(t.packageName, { ...rows.get(t.packageName), ...t, label: t.label || rows.get(t.packageName)?.label || t.packageName });
+  if (!rows.size) {
+    return html`<p>Schlabber kann deine Einträge an andere Apps auf diesem Handy schicken, zum Beispiel an ${adx.KNOWN_RECEIVERS.map((k) => html`<a class="link" href="market://details?id=${k.packageName}">${k.label}</a> (${k.about})`)}.</p>`;
+  }
+  return [...rows.values()].map((r) => {
+    const on = r.state !== 'DISCONNECTED' && r.state !== 'REVOKED';
+    const waiting = on && r.queued > 0 ? ` · ${r.queued} warten` : '';
+    const buttons = on
+      ? html`${r.state === 'CONNECTED' ? html`<button class="btn soft small" data-act="adx-backfill" data-pkg="${r.packageName}">Frühere senden</button>` : html`<button class="btn soft small" data-act="adx-connect" data-pkg="${r.packageName}">Neu verbinden</button>`}
+          <button class="btn ghost small" data-act="adx-stop" data-pkg="${r.packageName}">Aus</button>`
+      : html`<button class="btn soft small" data-act="adx-connect" data-pkg="${r.packageName}" ${r.supported === false ? 'disabled' : ''}>Verbinden</button>`;
+    return html`<div class="set-row"><span class="grow"><span class="t">${r.label}</span><span class="s">${TARGET_STATE[r.state] || r.state}${waiting}</span></span></div>
+      <div class="btns">${buttons}</div>`;
+  });
+}
+
+function adxSendersPart() {
   const list = adx.knownSenders();
   if (!list.length) {
     return html`<p>Andere Apps auf diesem Handy können Getränke an Schlabber schicken, zum Beispiel Steppi's Beer Counter. Verbinde sie in der anderen App; hier legst du danach fest, was ihre Getränke bei Schlabber zählen.</p>`;
@@ -662,6 +696,14 @@ function bindAdxCard() {
       rerender();
     };
   });
+}
+
+async function adxBackfill(pkg) {
+  try {
+    const n = await adx.backfill(pkg);
+    toast(n ? 'Frühere Einträge werden geschickt' : 'Nichts zu schicken');
+  } catch (err) { toast(err.message || 'Hat nicht geklappt', null, 6000); }
+  rerender();
 }
 
 function openAdxRevoke(pkg, label) {
@@ -874,6 +916,17 @@ const ACTIONS = {
   restore: () => openRestore(),
   wipe: () => openWipe(),
   'adx-revoke': (el) => openAdxRevoke(el.dataset.pkg, el.dataset.label),
+  'adx-connect': async (el) => {
+    el.disabled = true;
+    try {
+      const t = await adx.connect(el.dataset.pkg);
+      if (t.state === 'CONNECTED') toast('Verbunden 🐾', S().entries.length ? { label: 'Frühere senden', fn: () => adxBackfill(t.packageName) } : null, 8000);
+      else if (t.state !== 'DISCONNECTED') toast(TARGET_STATE[t.state] || t.state);
+    } catch (err) { toast(err.message || 'Verbinden hat nicht geklappt', null, 6000); }
+    rerender();
+  },
+  'adx-backfill': (el) => adxBackfill(el.dataset.pkg),
+  'adx-stop': async (el) => { await adx.stopSending(el.dataset.pkg).catch(() => {}); toast('Senden ist aus – Geschicktes bleibt dort'); rerender(); },
   'push-test': async (el) => {
     el.disabled = true;
     try { await push.sync(true); await push.sendTest(); toast('Gesendet – sollte gleich erscheinen 🐾'); }

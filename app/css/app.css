@@ -372,3 +372,4 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .adx-row select.input { width: 100%; min-width: 0; }
 .adx-ml { width: 84px; min-height: 40px; text-align: right; }
 .btn.adx-revoke { width: auto; flex: none; padding-inline: 16px; }
+.card h3.adx-h { margin-top: 18px; }
