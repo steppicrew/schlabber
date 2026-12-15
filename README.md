@@ -45,7 +45,8 @@ python3 -I werkzeug/deploy.py              # Projekt anlegen, prüfen, hochladen
 ```
 
 `deploy.py` legt die Push-Schlüssel beim ersten Mal selbst an. Nie per Drag-and-Drop bei Netlify
-hochladen, sonst fehlt der Zugangsschutz.
+hochladen und dieses Repo **nicht** mit Netlify verknüpfen („Import from Git“): Hochgeladen wird nur
+über `deploy.py`, das vorher prüft und nachher live testet, dass der Zugangsschutz greift.
 
 ## Sicherheit
 
