@@ -4,7 +4,7 @@ Private Web-App (PWA) zum Trinken-Tracken für iPhone und Android: Eine Katze f�
 du trinkst. Ziel erreicht → Katze glücklich. Eine Woche am Stück → Geschenk mit einem
 Überraschungs-Tier (18 Tiere).
 
-<img src="app/icons/icon-512.png" width="120" alt="App-Icon: Katze mit Limo">
+<img src="public/icons/icon-512.png" width="120" alt="App-Icon: Katze mit Limo">
 
 ## Funktionen
 
@@ -22,16 +22,24 @@ Alle Trinkdaten bleiben auf dem jeweiligen Gerät. Details: [PRD.md](PRD.md) · 
 ## Aufbau
 
 ```
-app/          die App: index.html, css/, js/ (ES-Module, keine Abhängigkeiten), sw.js, Icons, _headers
+src/          die App: TypeScript + React (Zustand für den Zustand), Vite baut sie nach dist/
+  store.ts    Daten, Speichern (localStorage "schlabber.v1"), Prüfung, alle Berechnungen
+  views/      Startseite, Rückblick, Getränke, Tiere, Einstellungen, Einrichtung
+  sheets/     die Blätter von unten (Getränk eintragen, Getränk bearbeiten, Ziel, Profil …)
+  sw.ts       Service Worker (offline, Erinnerungs-Texte), data.ts Getränke und Tiere, i18n/ Texte
+index.html    Einstieg für Vite; public/ Icons, Manifest, _headers (CSP), robots.txt
 netlify/      edge-functions/ (Zugangsschutz), functions/ (Erinnerungen), lib/
-werkzeug/     zugang.py (Zugangscode), deploy.py (prüfen, hochladen, live testen), push_keys.mjs
-dev/          serve.py (lokale Vorschau mit denselben Sicherheits-Headern), gallery.html (Tiere & Icons)
+werkzeug/     zugang.py (Zugangscode), deploy.py (prüfen, bauen, hochladen, live testen), push_keys.mjs
+dev/          serve.py (gebaute App mit denselben Sicherheits-Headern), gallery.html (Tiere & Icons)
 ```
 
 ## Lokal ausprobieren
 
 ```bash
-python3 -I dev/serve.py        # http://127.0.0.1:8765
+npm ci --ignore-scripts
+npm run dev                    # Vite mit Neuladen beim Speichern; /dev/gallery.html zeigt Tiere & Icons
+npm run lint && npm test && npm run build   # vor jedem Commit: ESLint, Store-Tests, tsc + Vite
+python3 -I dev/serve.py        # http://127.0.0.1:8765: dist/ mit der echten CSP (zeigt CSP-Fehler)
 ```
 
 ## Eigene Instanz hochladen (Netlify)
@@ -39,7 +47,7 @@ python3 -I dev/serve.py        # http://127.0.0.1:8765
 Voraussetzungen: Python 3, Node.js, [Netlify CLI](https://docs.netlify.com/cli/get-started/) mit `netlify login`.
 
 ```bash
-npm ci --ignore-scripts                    # @netlify/blobs für die Erinnerungen
+npm ci --ignore-scripts                    # Vite & Co. zum Bauen, @netlify/blobs für die Erinnerungen
 python3 -I werkzeug/zugang.py neu          # Zugangscode erzeugen (bleibt lokal)
 python3 -I werkzeug/deploy.py              # Projekt anlegen, prüfen, hochladen, live testen
 ```
@@ -50,7 +58,7 @@ hochladen und dieses Repo **nicht** mit Netlify verknüpfen („Import from Git�
 
 ## Android-App (Branch `android`)
 
-Dieselben Dateien aus `app/` laufen auch als native Android-App (Capacitor, Paket `de.steppicrew.schlabber`),
+Dieselbe gebaute App (`dist/`) läuft auch als native Android-App (Capacitor, Paket `de.steppicrew.schlabber`),
 ohne Internet-Berechtigung, mit Erinnerungen direkt auf dem Gerät. Über
 ADX (App Data Exchange) tauscht sie Getränke mit anderen Apps auf dem Handy aus: Sie empfängt
 Getränke vom Bierzähler (Steppi's Beer Counter) und schickt Menge und Wasserwirkung an Kladde.
@@ -59,11 +67,10 @@ Voraussetzungen: Node.js 22, JDK 21, Android SDK, der ADX-Quellcode als Nachbar-
 
 ```bash
 cp .env.example .env                       # Werkzeuge, Kontakt, Links (siehe Kommentare dort)
-python3 -I werkzeug/konfig.py              # app/js/config.js aus .env erzeugen
+python3 -I werkzeug/konfig.py              # src/generated/config.ts aus .env erzeugen
 python3 -I werkzeug/privacy.py             # Datenschutzerklärung (alle Sprachen) erzeugen
 npm ci --ignore-scripts
-npx cap sync android
-(set -a; . ./.env; set +a; cd android && ./gradlew assembleDebug)   # → [D] Schlabber, Paket ….debug
+werkzeug/android-build.sh debug            # baut dist/, cap sync, → [D] Schlabber, Paket ….debug
 ```
 
 Datenschutzerklärung: öffentlich unter https://steppicrew.github.io/schlabber-privacy/ (dieses Repo ist privat),

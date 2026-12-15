@@ -56,7 +56,7 @@ Wenn du die App vom Home-Bildschirm löschst, löscht iOS auch ihre Daten. Also 
 
 ## 5. Updates hochladen
 
-Dateien in `app/` ändern, dann:
+Dateien in `src/` (oder `public/`) ändern, dann:
 
 ```
 python3 -I werkzeug/deploy.py
@@ -67,8 +67,9 @@ dass ohne Code nichts erreichbar ist. **Nie per Drag-and-Drop bei Netlify hochla
 der Zugangsschutz. Auf den iPhones erscheint beim nächsten Öffnen „Neue Version verfügbar →
 Aktualisieren“. (Falls `netlify` sich beschwert: einmal `netlify login`.)
 
-Lokal ausprobieren: `python3 -I dev/serve.py` → http://127.0.0.1:8765 (mit denselben Sicherheits-Headern).
-Offline-Modus lokal: erst `python3 -I werkzeug/deploy.py --pruefen`, dann `python3 -I dev/serve.py --dist` → http://localhost:8766.
+Lokal ausprobieren: `npm run dev` (Vite). Die gebaute App mit denselben Sicherheits-Headern: `npm run build`,
+dann `python3 -I dev/serve.py` → http://127.0.0.1:8765. Offline-Modus lokal: `python3 -I dev/serve.py --dist`
+→ http://localhost:8766.
 
 ## 6. Geheimnisse
 

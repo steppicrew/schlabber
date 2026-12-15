@@ -205,13 +205,17 @@ Code ein oder klauen Daten.
 
 ```
 schlabber/
-  app/            statische App: index.html, css/, js/ (ES-Module), sw.js, manifest, icons, _headers
+  src/            die App: TypeScript + React 19, Zustand; sw.ts (Service Worker), i18n/, store.ts
+  public/         Manifest, Icons, _headers (CSP), robots.txt; index.html = Einstieg für Vite
   netlify/        edge-functions/ (zugang.js = Tor, zugang-pruefen.js = Code-Formular), lib/
   netlify.toml    sagt Netlify, wo die Edge Functions liegen
   werkzeug/       zugang.py (Code verwalten), deploy.py (prüfen, hochladen, live testen), icons.swift
 ```
-- Keine Abhängigkeiten, kein Build-Framework. `deploy.py` kopiert `app/` nach `dist/`, setzt die
-  Version in `sw.js` (Hash aller Dateien) und lädt mit der Netlify-CLI hoch.
+- Gebaut mit Vite (`npm run build`: tsc + Vite nach `dist/`; der Service Worker per vite-plugin-pwa,
+  injectManifest). `deploy.py` baut, prüft den Build (kein Inline-Skript/-Stil, kein `eval`, keine fremden
+  Adressen, kein Geheimnis) und lädt mit der Netlify-CLI hoch.
+- Datenformat unverändert: `store.ts` schreibt dasselbe JSON wie die frühere Version ohne Build,
+  Zustand trägt nur einen Zähler, der die Oberfläche neu zeichnet.
 - Service Worker: alle Dateien vorab im Cache → offline; neue Version → Hinweis „Aktualisieren“.
 - Speicher: ein JSON-Objekt in `localStorage` (Schlüssel `schlabber.v1`), dazu `navigator.storage.persist()`.
 - Schrift: Systemschrift SF Pro Rounded (`ui-rounded`), keine Font-Dateien.
@@ -223,7 +227,7 @@ schlabber/
 - [x] `/robots.txt` erreichbar mit `Disallow: /`.
 - [x] Falscher Code → 403; richtiger Code → 303 + Cookie; GET auf `/zugang` → Umleitung; PUT → 405.
 - [x] Mit Cookie: Startseite 200 mit CSP (ohne `unsafe-inline`), `X-Frame-Options`, `X-Robots-Tag`,
-      `Referrer-Policy`, HSTS; `js/app.js` live identisch mit dem Upload.
+      `Referrer-Policy`, HSTS; das App-Skript (`assets/index-….js`) live identisch mit dem Upload.
 - [x] Geheimnis-Scan findet nichts; kein `eval`, keine externen Adressen im App-Code.
 - [x] Lokal geprüft: keine CSP-Fehler in der Konsole; Getränkename `<img onerror=…>` wird als Text
       angezeigt; Sicherung mit `__proto__`, Müllwerten, falschem Format und > 2 MB wird abgewiesen
@@ -242,7 +246,7 @@ Zugangscode – sonst käme die zweite Person ohne Netlify-Konto nicht hinein.
 
 ## 8. Betrieb
 - Adresse: siehe ANLEITUNG.md. Code anzeigen/wechseln: `werkzeug/zugang.py`.
-- Updates: Dateien in `app/` ändern → `python3 -I werkzeug/deploy.py`.
+- Updates: Dateien in `src/` ändern → `python3 -I werkzeug/deploy.py`.
 - Notfall: Projekt bei Netlify löschen; die Apps laufen offline weiter, Daten bleiben auf den Geräten.
 
 ## 9. Restrisiken
