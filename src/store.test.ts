@@ -191,7 +191,58 @@ describe('drinks from other apps (ADX)', () => {
 
 describe('goal', () => {
   it('recommends a goal from the profile', () => {
-    expect(st.calcGoal({ sex: 'm', age: 30, height: 180, weight: 80, activity: 1 })).toBe(2500);
-    expect(st.calcGoal({ sex: 'w', age: 20, height: 150, weight: 40, activity: 0 })).toBe(1500);
+    expect(st.calcGoal({ sex: 'm', born: 1996, bornMonth: 1, height: 180, weight: 80, activity: 1 }, '2026-06-01')).toBe(2500);
+    expect(st.calcGoal({ sex: 'w', born: 2006, bornMonth: 0, height: 150, weight: 40, activity: 0 }, '2026-06-01')).toBe(1500);
+  });
+
+  it('counts the age from the year and month of birth, mid-year without a month', () => {
+    expect(st.ageOn({ born: 1996, bornMonth: 3 }, '2026-02-28')).toBe(29);
+    expect(st.ageOn({ born: 1996, bornMonth: 3 }, '2026-03-01')).toBe(30);
+    expect(st.ageOn({ born: 1996, bornMonth: 0 }, '2026-06-30')).toBe(29);
+    expect(st.ageOn({ born: 1996, bornMonth: 0 }, '2026-07-01')).toBe(30);
+  });
+
+  it('estimates the year of birth of an old profile with only an age', () => {
+    const year = new Date().getFullYear();
+    const d = st.sanitize({ profile: { name: 'A', sex: 'w', age: 34, height: 168, weight: 62, activity: 1 } });
+    expect(d.profile).toMatchObject({ born: year - 34, bornMonth: 0 });
+    expect(d.profile!.age).toBe(st.ageOn(d.profile!, st.keyOf(new Date())));
+  });
+
+  it('keeps age next to the year of birth, so older versions can still read a backup', () => {
+    const d = st.sanitize({ profile: { name: 'A', sex: 'm', born: 1990, bornMonth: 5, height: 180, weight: 80, activity: 0 } });
+    expect(d.profile).toMatchObject({ born: 1990, bornMonth: 5 });
+    expect(typeof d.profile!.age).toBe('number');
+  });
+});
+
+describe('goal follows the age', () => {
+  const td = (): string => st.today();
+  const yearsAgo = (n: number): number => new Date().getFullYear() - n;
+  const seed = (born: number, bornMonth: number, goals: { from: string; ml: number }[]): void => {
+    localStorage.setItem('schlabber.v1', JSON.stringify({ v: 2, profile: { name: 'A', sex: 'm', born, bornMonth, height: 180, weight: 80, activity: 1 }, goals, entries: [] }));
+    st.load();
+  };
+
+  it('starts a new goal on the day the age crosses 30, keeping past days', () => {
+    // born this month 30 years ago: 29 a month ago, 30 today
+    const m = new Date().getMonth() + 1;
+    const born = yearsAgo(30);
+    const before = st.addDays(td(), -40);
+    const p = { sex: 'm' as const, born, bornMonth: m, height: 180, weight: 80, activity: 1 };
+    const old = st.calcGoal(p, before);
+    seed(born, m, [{ from: before, ml: old }]);
+    st.followAge();
+    expect(st.goalOn(before)).toBe(old);
+    expect(st.goalOn(td())).toBe(st.calcGoal(p, td()));
+    expect(st.goalOn(td())).toBeLessThan(old);
+  });
+
+  it('leaves a goal the user chose themselves alone', () => {
+    const m = new Date().getMonth() + 1;
+    const before = st.addDays(td(), -40);
+    seed(yearsAgo(30), m, [{ from: before, ml: 3100 }]);
+    st.followAge();
+    expect(st.goalOn(td())).toBe(3100);
   });
 });

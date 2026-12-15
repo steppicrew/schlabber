@@ -10,6 +10,7 @@ import { toast, useUi } from './ui.ts';
 import { App } from './App.tsx';
 
 st.load();
+st.followAge();   // a birthday since the last start may move the recommended goal
 useUi.setState({ day: st.today() });
 
 // Reminders: keep the local snapshot fresh and tell the server when today's goal is reached.
@@ -27,7 +28,7 @@ health.startHealth();
 // A new day at midnight or when coming back to the app: the home screen jumps to the new day.
 const tick = (): void => {
   const d = st.today();
-  if (d !== useUi.getState().day) { st.useData.setState({ fx: 'quiet' }); useUi.setState({ day: d }); }
+  if (d !== useUi.getState().day) { st.useData.setState({ fx: 'quiet' }); st.followAge(); useUi.setState({ day: d }); }
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); pushTick(); } });
 setInterval(tick, 60000);

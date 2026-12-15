@@ -1,7 +1,7 @@
 // Small building blocks shared by the views and sheets.
 import { useLayoutEffect, useRef, type JSX, type ReactNode } from 'react';
 import { animalSVG, drinkIconBody, levelY, type Animal, type IconSpec } from '../data.ts';
-import { t } from '../i18n/index.ts';
+import { locale, t } from '../i18n/index.ts';
 import { go, type View } from '../ui.ts';
 import { BackIcon } from './icons.tsx';
 
@@ -87,4 +87,16 @@ export function AnimalView({ animal, frac, happy = false, bubbles = true, animat
   }, [animal, frac, happy, bubbles, animate, delay, svgRef]);
 
   return <Tag ref={host as never} id={id} className={className} />;
+}
+
+/** Month of birth, optional: 0 = not given. Month names come from the active language. */
+export function MonthSelect({ value, onChange }: { value: number; onChange: (month: number) => void }): JSX.Element {
+  const name = new Intl.DateTimeFormat(locale(), { month: 'long' });
+  return (
+    <label className="month-select"><span>{t('profile.bornMonth')}</span>
+      <select className="input" value={value} onChange={(e) => onChange(+e.target.value)}>
+        <option value={0}>{t('profile.bornMonthNone')}</option>
+        {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>{name.format(new Date(2000, i, 15))}</option>)}
+      </select></label>
+  );
 }

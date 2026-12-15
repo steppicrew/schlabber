@@ -17,7 +17,11 @@ const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 /* ------------------------------------------------------------------ types */
 export type Sex = 'w' | 'm' | 'd';
-export interface Profile { name: string; sex: Sex; age: number; height: number; weight: number; activity: number }
+/**
+ * born: year of birth; bornMonth: 1–12, 0 = not given (counted as July, mid-year). age is the age today,
+ * kept up to date on every save so older app versions and their backups can still read it.
+ */
+export interface Profile { name: string; sex: Sex; born: number; bornMonth: number; age: number; height: number; weight: number; activity: number }
 export interface Goal { from: string; ml: number }
 /** Where a received entry came from: app package, stream, the sender's id and sub, count, explicit volume. */
 export interface Src { a: string; s: string; i: string; u?: string; v?: number; ml?: number }
@@ -149,10 +153,15 @@ export function sanitize(input: unknown): Data {
   out.v = input.v === DATA_VERSION ? DATA_VERSION : 1;
   const p = input.profile;
   if (plain(p)) {
+    // Before the year of birth there was only the age: its year is estimated (age today, mid-year).
+    const year = new Date().getFullYear();
+    const born = int(p.born, year - 110, year - 10, year - int(p.age, 10, 110, 28));
+    const bornMonth = int(p.bornMonth, 0, 12, 0);
     out.profile = {
       name: str(p.name, 30),
       sex: p.sex === 'w' || p.sex === 'm' || p.sex === 'd' ? p.sex : 'w',
-      age: int(p.age, 10, 110, 28),
+      born, bornMonth,
+      age: ageOn({ born, bornMonth }, keyOf(new Date())),
       height: int(p.height, 100, 230, 170),
       weight: int(p.weight, 30, 250, 65),
       activity: int(p.activity, 0, 2, 1),
@@ -417,12 +426,22 @@ export const quickDrinks = (): Drink[] => S.drinks.quick.map(drink).filter((d): 
 export const hyd = (ml: number, pct: number): number => Math.round((ml * pct) / 100);
 
 /* ------------------------------------------------------------------ goal */
-export function calcGoal(p: Pick<Profile, 'height' | 'weight' | 'age' | 'sex' | 'activity'>): number {
+/** Age on a day, from the year and (if given) month of birth; without a month the birthday counts as 1 July. */
+export function ageOn(p: Pick<Profile, 'born' | 'bornMonth'>, day: string): number {
+  const [y, m] = day.split('-').map(Number) as [number, number];
+  return y - p.born - (m < (p.bornMonth || 7) ? 1 : 0);
+}
+/** Water per kg of body weight by age: older bodies need a little less. */
+export const perKgFor = (age: number): number => (age < 30 ? 30 : age <= 55 ? 28 : 26);
+
+export type GoalInput = Pick<Profile, 'height' | 'weight' | 'born' | 'bornMonth' | 'sex' | 'activity'>;
+/** The recommended daily goal for a profile, with the age it has on `day` (default today). */
+export function calcGoal(p: GoalInput, day: string = today()): number {
   const h = p.height / 100;
   let w = p.weight;
   const ideal = 25 * h * h;
   if (w / (h * h) > 25) w = ideal + 0.25 * (w - ideal);
-  const perKg = p.age < 30 ? 30 : p.age <= 55 ? 28 : 26;
+  const perKg = perKgFor(ageOn(p, day));
   const f = p.sex === 'm' ? 1 : p.sex === 'w' ? 0.92 : 0.96;
   const ml = w * perKg * f + ([0, 250, 500][p.activity] ?? 0);
   return Math.min(4000, Math.max(1500, Math.round(ml / 50) * 50));
@@ -434,6 +453,25 @@ export function goalOn(day: string): number {
   let ml = g[0]!.ml;
   for (const x of g) { if (x.from <= day) ml = x.ml; else break; }
   return ml;
+}
+/**
+ * While the recommended goal is in use (the latest goal is what the profile recommended on the day it was
+ * set), the goal follows the age: crossing 30 or 55 starts a new goal from today; past days keep theirs.
+ * A goal the user chose differently, or a profile changed without taking its goal, is left alone.
+ */
+export function followAge(): void {
+  const p = S.profile;
+  if (!p) return;
+  const td = today();
+  const age = ageOn(p, td);
+  let changed = p.age !== age;
+  p.age = age;
+  const last = S.goals[S.goals.length - 1];
+  if (last && last.from < td && last.ml === calcGoal(p, last.from)) {
+    const now = calcGoal(p, td);
+    if (now !== last.ml) { S.goals.push({ from: td, ml: now }); changed = true; }
+  }
+  if (changed) save();
 }
 export function setGoal(ml: number): void {
   const td = today();

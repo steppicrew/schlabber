@@ -1,6 +1,7 @@
 // Sheets opened from the settings: goal, profile, restore, wipe, stop receiving from an app.
 import { useState, type JSX } from 'react';
 import clsx from 'clsx';
+import { MonthSelect } from '../components/common.tsx';
 import * as st from '../store.ts';
 import { t } from '../i18n/index.ts';
 import { fmt, liters, th } from '../lib/format.ts';
@@ -14,7 +15,7 @@ export const openGoal = (): void => openSheet(<GoalSheet />);
 
 function GoalSheet(): JSX.Element {
   const [g, setG] = useState(() => st.goalOn(st.today()));
-  const rec = st.calcGoal(st.state().profile ?? { height: 170, weight: 65, age: 28, sex: 'w', activity: 1 });
+  const rec = st.calcGoal(st.state().profile ?? { height: 170, weight: 65, born: new Date().getFullYear() - 28, bornMonth: 0, sex: 'w', activity: 1 });
   return (
     <>
       <SheetHead title={t('goal.title')} sub={t('goal.lead')} />
@@ -30,11 +31,12 @@ function GoalSheet(): JSX.Element {
 /* ---------- profile */
 export const openProfile = (): void => openSheet(<ProfileSheet />);
 
-type RangeKey = 'age' | 'height' | 'weight';
-const unitOf = (k: RangeKey): string => (k === 'age' ? t('unit.years') : k === 'height' ? 'cm' : 'kg');
+type RangeKey = 'born' | 'height' | 'weight';
+const unitOf = (k: RangeKey): string => (k === 'born' ? '' : k === 'height' ? ' cm' : ' kg');
+const YEAR = new Date().getFullYear();
 
 function ProfileSheet(): JSX.Element {
-  const [p, setP] = useState<st.Profile>(() => ({ name: '', sex: 'w', age: 28, height: 170, weight: 65, activity: 1, ...st.state().profile }));
+  const [p, setP] = useState<st.Profile>(() => ({ name: '', sex: 'w', born: YEAR - 28, bornMonth: 0, age: 28, height: 170, weight: 65, activity: 1, ...st.state().profile }));
   const set = (patch: Partial<st.Profile>): void => setP((x) => ({ ...x, ...patch }));
   const rec = st.calcGoal(p);
   const saveProfile = (withGoal: boolean): void => {
@@ -42,20 +44,27 @@ function ProfileSheet(): JSX.Element {
     closeSheet();
     toast(t('common.saved'));
   };
-  const ranges: [RangeKey, string, number, number][] = [['age', t('profile.age'), 12, 99], ['height', t('profile.height'), 120, 220], ['weight', t('profile.weight'), 35, 200]];
+  // each field says why it is asked (the same reasons as in the first-start questions)
+  const ranges: [RangeKey, string, number, number, string][] = [['born', t('profile.born'), YEAR - 99, YEAR - 12, t('onboard.bornLead')],
+    ['height', t('profile.height'), 120, 220, t('onboard.heightLead')], ['weight', t('profile.weight'), 35, 200, t('onboard.weightLead')]];
   return (
     <>
       <SheetHead title={t('profile.title')} />
-      <label className="field"><span>{t('profile.name')}</span><input className="input" maxLength={30} value={p.name} autoComplete="off" onChange={(e) => set({ name: e.target.value })} /></label>
+      <label className="field"><span>{t('profile.name')}</span><input className="input" maxLength={30} value={p.name} autoComplete="off" onChange={(e) => set({ name: e.target.value })} />
+        <small className="why">{t('onboard.nameLead')}</small></label>
       <div className="field"><span>{t('profile.sex')}</span><div className="chips">{(['w', 'm', 'd'] as const).map((k) => (
-        <button key={k} className={clsx('chip', p.sex === k && 'on')} onClick={() => set({ sex: k })}>{t(`sex.${k}`)}</button>))}</div></div>
-      {ranges.map(([k, n, mn, mx]) => (
-        <div key={k} className="field"><span>{n}: {p[k]} {unitOf(k)}</span>
+        <button key={k} className={clsx('chip', p.sex === k && 'on')} onClick={() => set({ sex: k })}>{t(`sex.${k}`)}</button>))}</div>
+        <small className="why">{t('onboard.sexLead')}</small></div>
+      {ranges.map(([k, n, mn, mx, why]) => (
+        <div key={k} className="field"><span>{n}: {p[k]}{unitOf(k)}</span>
           <input type="range" min={mn} max={mx} value={p[k]} aria-label={n}
-            onChange={(e) => set({ [k]: +e.target.value })} /></div>
+            onChange={(e) => set({ [k]: +e.target.value })} />
+          {k === 'born' && <MonthSelect value={p.bornMonth} onChange={(bornMonth) => set({ bornMonth })} />}
+          <small className="why">{why}</small></div>
       ))}
       <div className="field"><span>{t('profile.activity')}</span><div className="chips">{[t('profile.act0'), t('profile.act1'), t('profile.act2')].map((n, i) => (
-        <button key={i} className={clsx('chip', p.activity === i && 'on')} onClick={() => set({ activity: i })}>{n}</button>))}</div></div>
+        <button key={i} className={clsx('chip', p.activity === i && 'on')} onClick={() => set({ activity: i })}>{n}</button>))}</div>
+        <small className="why">{t('onboard.activityLead')}</small></div>
       <p className="preview" dangerouslySetInnerHTML={th('profile.rec', { goal: liters(rec) })} />
       <button className="btn" onClick={() => saveProfile(true)}>{t('profile.saveGoal')}</button>
       <button className="btn danger" onClick={() => saveProfile(false)}>{t('profile.saveOnly')}</button>

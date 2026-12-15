@@ -390,3 +390,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .tour-btns .grow { flex: 1; }
 .tour-btns .btn { width: auto; padding: 0 16px; }
 @media (prefers-reduced-motion: reduce) { .tour-hole { transition: none; } }
+
+/* Why a profile question is asked (profile sheet), and the optional month of birth. */
+.field .why { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.month-select { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; color: var(--muted); font-size: 15px; }
+.field .month-select { justify-content: flex-start; margin-top: 8px; }
+.month-select .input { width: auto; min-width: 150px; }
