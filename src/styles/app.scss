@@ -31,6 +31,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 h1, h2, h3, p { margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+/* The system bars: the page runs under the status bar and the navigation bar (edge to edge). Two
+   strips in the page colour keep scrolled content from showing behind the clock and the buttons,
+   so the bar icons (dark on light, light on dark) stay readable. Sheets and the tour cover them. */
+body::before, body::after { content: ''; position: fixed; left: 0; right: 0; z-index: 40; background: var(--bg); pointer-events: none; }
+body::before { top: 0; height: var(--sat); }
+body::after { bottom: 0; height: var(--sab); }
+
 #app { height: 100%; max-width: 560px; margin: 0 auto; position: relative; }
 .view { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
 .scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px calc(32px + var(--sab)); }

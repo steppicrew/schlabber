@@ -4,11 +4,13 @@ import * as st from './store.ts';
 import * as push from './push.ts';
 import * as adx from './adx.ts';
 import * as health from './health.ts';
+import { startSystemBars } from './systemBars.ts';
 import { isNative, plugin, type Listener } from './native.ts';
 import { t } from './i18n/index.ts';
 import { back, toast, useUi } from './ui.ts';
 import { App } from './App.tsx';
 
+startSystemBars();   // Android: keep the page clear of the status and navigation bars
 st.load();
 st.followAge();   // a birthday since the last start may move the recommended goal
 useUi.setState({ day: st.today() });

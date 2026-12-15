@@ -6,6 +6,7 @@ import com.getcapacitor.BridgeActivity;
 
 import de.steppicrew.schlabber.adx.AdxPlugin;
 import de.steppicrew.schlabber.health.HealthPlugin;
+import de.steppicrew.schlabber.systembars.SystemBarsPlugin;
 
 public class MainActivity extends BridgeActivity {
     @Override
@@ -13,6 +14,7 @@ public class MainActivity extends BridgeActivity {
         // Local plugins are not found by `cap sync`; they must be registered before the bridge starts.
         registerPlugin(AdxPlugin.class);
         registerPlugin(HealthPlugin.class);
+        registerPlugin(SystemBarsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

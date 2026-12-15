@@ -13,8 +13,10 @@ $shared: (
   'minus': #D9485F,
   'scrim': rgba(8, 16, 24, .62),
   'r': 22px,
-  'sat': env(safe-area-inset-top),
-  'sab': env(safe-area-inset-bottom),
+  // the system bars' heights: env() in browsers; in the Android app also --inset-* from
+  // systemBars.ts, because older WebViews report 0 for env() there
+  'sat': max(env(safe-area-inset-top, 0px), var(--inset-top, 0px)),
+  'sab': max(env(safe-area-inset-bottom, 0px), var(--inset-bottom, 0px)),
 );
 
 // Light theme (default).
