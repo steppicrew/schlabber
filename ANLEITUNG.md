@@ -1,8 +1,8 @@
 # Schlabber aufs iPhone
 
-Die App läuft unter **https://schlabber.netlify.app** und ist **privat**: Ohne Zugangscode sieht man
+Die App läuft unter der Adresse eurer Netlify-Seite (`WEB_URL` in `.env`) und ist **privat**: Ohne Zugangscode sieht man
 nur eine Code-Seite. Nach dem ersten Öffnen läuft sie auch offline. Deine Trinkdaten bleiben immer
-auf deinem iPhone, Hannahs auf ihrem.
+auf deinem Handy, die der anderen Person auf ihrem.
 
 ## 1. Zugangscode
 
@@ -18,9 +18,9 @@ python3 -I werkzeug/zugang.py zeigen
 - Code wechseln: `python3 -I werkzeug/zugang.py neu --ersetzen`, danach `python3 -I werkzeug/deploy.py`.
   Beide geben einmal den neuen Code ein, die Daten bleiben.
 
-## 2. Installieren (bei dir und bei Hannah)
+## 2. Installieren (bei dir und bei der anderen Person)
 
-1. **https://schlabber.netlify.app** in **Safari** öffnen, Code eingeben.
+1. Die Adresse der App (`WEB_URL`) in **Safari** öffnen, Code eingeben.
 2. Teilen-Symbol → **„Zum Home-Bildschirm“** → Hinzufügen.
 3. Schlabber vom Home-Bildschirm öffnen (ggf. Code noch einmal eingeben) und die Einrichtung
    durchgehen: Name, Geschlecht, Alter, Größe, Gewicht, Aktivität → Tagesziel.

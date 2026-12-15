@@ -82,7 +82,7 @@ async function vapidJwt(audience) {
   }
   const enc = (o) => b64u.enc(new TextEncoder().encode(JSON.stringify(o)));
   const unsigned = enc({ typ: 'JWT', alg: 'ES256' }) + '.' +
-    enc({ aud: audience, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://schlabber.netlify.app' });
+    enc({ aud: audience, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: process.env.URL || 'https://netlify.app' });   // Netlify sets URL to the site's address
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, signKey, new TextEncoder().encode(unsigned));
   return unsigned + '.' + b64u.enc(sig);
 }

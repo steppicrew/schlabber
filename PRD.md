@@ -1,6 +1,6 @@
 # PRD: Schlabber – die Trinkkatze
 
-Stand: 5. 11. 2026 · Privatprojekt für Jannis und Hannah · Version 1.0
+Stand: 5. 11. 2026 · Privatprojekt für zwei Personen · Version 1.0
 
 > **Schlabber** (Katzen schlabbern ihr Wasser): Eine iPhone-App, in der eine Katze sich mit allem
 > füllt, was du über den Tag trinkst. Ziel erreicht → Katze voll und glücklich. Eine Woche
@@ -8,7 +8,7 @@ Stand: 5. 11. 2026 · Privatprojekt für Jannis und Hannah · Version 1.0
 
 ## 1. Zweck und Zielgruppe
 
-- Zwei Personen (Jannis, Hannah), jede mit eigenem iPhone und eigenen Daten.
+- Zwei Personen, jede mit eigenem iPhone und eigenen Daten.
 - Problem: Man trinkt zu wenig und vergisst es. Bestehende Apps (z. B. Waterllama) sind voll mit
   Werbung, Abo-Sperren („🔒 Kaffee“) und Social-Media-Bannern.
 - Schlabber macht das Gleiche ohne Sperren, ohne Konto, ohne Tracking, auf Deutsch.
@@ -163,7 +163,7 @@ Sicherung (Datei teilen / Text kopieren), Wiederherstellen (Datei / Text), alle 
 - Einstellungen → Erinnerungen: an/aus, von (5–14 Uhr), bis (15–23 Uhr), alle 1 / 1½ / 2 / 3 Stunden,
   „Test-Mitteilung senden“. Tippen auf die Mitteilung öffnet direkt Schlabber.
 - Ist das Tagesziel erreicht, kommen an dem Tag keine Erinnerungen mehr.
-- Text entsteht **auf dem iPhone**: „Hannah, Zeit für einen Schluck 💧 – Noch 800 ml bis zu deinem Ziel 🐾“. Apple lehnt den `Topic`-Header ab (BadWebPushTopic), er wird nicht gesendet. Der Push selbst ist leer;
+- Text entsteht **auf dem iPhone**: „Anna, Zeit für einen Schluck 💧 – Noch 800 ml bis zu deinem Ziel 🐾“ (Name aus dem Profil). Apple lehnt den `Topic`-Header ab (BadWebPushTopic), er wird nicht gesendet. Der Push selbst ist leer;
   der Service Worker liest Name und Mengen aus einem lokalen IndexedDB-Schnappschuss.
 
 **Datensparsamkeit (was Netlify bekommt und was nicht)**
@@ -190,7 +190,7 @@ Code ein oder klauen Daten.
 
 | # | Anforderung | Umsetzung |
 |---|---|---|
-| S1 | Nur Jannis und Hannah kommen hinein | Edge Function vor jeder Datei außer den App-Icons (iOS lädt das Home-Bildschirm-Icon ohne Cookie): ohne gültiges Cookie nur die Code-Seite (ohne App-Inhalt, ohne Skripte). Code nie im Klartext auf dem Server, nur `sha256(sha256(code))`. Cookie `HttpOnly; Secure; SameSite=Lax`, 400 Tage, bei Nutzung erneuert |
+| S1 | Nur die beiden Personen kommen hinein | Edge Function vor jeder Datei außer den App-Icons (iOS lädt das Home-Bildschirm-Icon ohne Cookie): ohne gültiges Cookie nur die Code-Seite (ohne App-Inhalt, ohne Skripte). Code nie im Klartext auf dem Server, nur `sha256(sha256(code))`. Cookie `HttpOnly; Secure; SameSite=Lax`, 400 Tage, bei Nutzung erneuert |
 | S2 | Kein Code-Erraten | Rate-Limit 10 Versuche/Minute/IP + 800 ms Verzögerung bei falschem Code; Code 12 Zeichen aus 31 Zeichen (≈ 59 Bit) |
 | S3 | Keine eingeschleusten Skripte (XSS) | CSP `script-src 'self'` und `style-src 'self'` ohne `unsafe-inline`, kein `eval`, keine Fremd-Domains. Alle Texte (Name, eigene Getränke) werden beim Anzeigen escaped |
 | S4 | Keine Datenabflüsse | `connect-src 'self'`, keine Analytics, keine CDNs, keine Schriften von außen. Gesundheitsdaten verlassen das Gerät nur per Sicherung durch die Nutzerin selbst |
@@ -230,7 +230,7 @@ schlabber/
       oder bereinigt, vorhandene Daten bleiben.
 - [x] Erinnerungen: `/api/push` ohne Code 403, mit Code richtiger öffentlicher Schlüssel; ungültige ID,
       fremde Push-Adresse, falscher Typ und > 4 KB werden abgewiesen; Zeitplan `*/15 * * * *` aktiv.
-- [x] Push Ende-zu-Ende geprüft (Chrome/FCM) und auf dem iPhone (Apple) bestätigt; Überschrift z. B. „Hannah, Zeit für einen Schluck 💧“, Text „Noch 800 ml bis zu deinem Ziel 🐾“.
+- [x] Push Ende-zu-Ende geprüft (Chrome/FCM) und auf dem iPhone (Apple) bestätigt; Überschrift z. B. „Anna, Zeit für einen Schluck 💧“, Text „Noch 800 ml bis zu deinem Ziel 🐾“.
 - [x] Offline geprüft (headless Chrome): nach dem ersten Laden alle Dateien im Cache; bei abgeschaltetem
       Server startet die App, Eintragen und Speichern funktionieren.
 - [x] Lokal geprüft: Einrichtung, Eintragen, Nachtragen, Löschen/Rückgängig, Ziel-Konfetti, Serie,
@@ -238,7 +238,7 @@ schlabber/
 
 Netlify-Einstellung: Neue Projekte des Teams liegen hinter einem Netlify-Login. Für Schlabber gilt
 er nur für Vorschau-Deploys (`sso_login_context: non_production`), die Live-Seite schützt der eigene
-Zugangscode – sonst käme Hannah ohne Netlify-Konto nicht hinein.
+Zugangscode – sonst käme die zweite Person ohne Netlify-Konto nicht hinein.
 
 ## 8. Betrieb
 - Adresse: siehe ANLEITUNG.md. Code anzeigen/wechseln: `werkzeug/zugang.py`.
