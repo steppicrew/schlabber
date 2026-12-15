@@ -311,17 +311,18 @@ export function exportBackup(): string {
   return JSON.stringify({ app: 'schlabber', v: 1, exported: new Date().toISOString(), data });
 }
 
-/* ------------------------------------------------------------------ changes for other apps (ADX) */
-// Every change of an entry, in order, for src/adx.ts to hand to the native outbox. `r` is the
-// entry's revision: raised on every change and on delete, so receivers keep only the newest.
-// Housekeeping (reset, backup import, migrations) sends nothing.
+/* ------------------------------------------------------------------ changes for other apps (ADX, Health Connect) */
+// Every change of an entry, in order, for the consumers that pass them on: src/adx.ts (other apps)
+// and src/health.ts (Health Connect). `r` is the entry's revision: raised on every change and on
+// delete, so receivers keep only the newest. Housekeeping (reset, backup import, migrations) sends
+// nothing. Each consumer has its own queue, so one taking its changes never hides them from another.
 export interface Change { op: 'upsert' | 'delete'; e: Entry }
-const changes: Change[] = [];
-let recording = false;
-/** Only the Android app sends; in a browser nothing would ever take the changes. */
-export const recordChanges = (): void => { recording = true; };
-export const takeChanges = (): Change[] => changes.splice(0);
-const changed = (op: Change['op'], e: Entry): void => { if (recording) changes.push({ op, e: { ...e } }); };
+const changeQueues = new Map<string, Change[]>();
+/** Starts collecting changes for a consumer. Only the Android app has any; in a browser nothing would take them. */
+export const recordChanges = (consumer: string): void => { if (!changeQueues.has(consumer)) changeQueues.set(consumer, []); };
+/** The consumer's changes since its last take, oldest first. */
+export const takeChanges = (consumer: string): Change[] => changeQueues.get(consumer)?.splice(0) ?? [];
+const changed = (op: Change['op'], e: Entry): void => { changeQueues.forEach((q) => q.push({ op, e: { ...e } })); };
 const bump = (e: Entry): void => { e.r = (e.r || 1) + 1; };
 
 /* ------------------------------------------------------------------ drinks from other apps (ADX) */

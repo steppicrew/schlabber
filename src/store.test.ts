@@ -22,8 +22,8 @@ const legacy = {
 beforeEach(() => {
   localStorage.clear();
   st.load();
-  st.recordChanges();
-  st.takeChanges();
+  st.recordChanges('test');
+  st.takeChanges('test');
 });
 
 describe('persistence', () => {
@@ -120,7 +120,18 @@ describe('entries', () => {
     st.updateEntry(e.id, { ml: 300 });
     const removed = st.removeEntry(e.id)!;
     st.restoreEntry(removed);
-    expect(st.takeChanges().map((c) => [c.op, c.e.r])).toEqual([['upsert', 1], ['upsert', 2], ['delete', 3], ['upsert', 4]]);
+    expect(st.takeChanges('test').map((c) => [c.op, c.e.r])).toEqual([['upsert', 1], ['upsert', 2], ['delete', 3], ['upsert', 4]]);
+  });
+
+  it('gives every consumer every change, however often another one takes', () => {
+    st.recordChanges('other');
+    st.takeChanges('other');
+    const e = st.addEntry({ d: 'wasser', ml: 250, day: st.today(), t: Date.now() });
+    expect(st.takeChanges('test').map((c) => c.e.id)).toEqual([e.id]);
+    st.removeEntry(e.id);
+    expect(st.takeChanges('test').map((c) => c.op)).toEqual(['delete']);
+    expect(st.takeChanges('other').map((c) => c.op)).toEqual(['upsert', 'delete']);
+    expect(st.takeChanges('nobody')).toEqual([]);
   });
 
   it('earns a reward for every seven days in a row', () => {

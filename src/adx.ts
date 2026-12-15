@@ -209,7 +209,7 @@ function rememberDescribed(json: string): void { describedJson = json; try { loc
 /** Hands every pending change to the native outbox; a changed description goes out first. */
 function flush(): void {
   const adx = need();
-  const ops = st.takeChanges().flatMap(opsFor);
+  const ops = st.takeChanges('adx').flatMap(opsFor);
   const json = describedNow();
   if (json !== describedJson) {
     if (describedJson) streams().forEach((stream) => adx.describe({ stream }).catch((e: unknown) => console.warn('ADX describe failed', e)));
@@ -260,7 +260,7 @@ export function startAdx(applied: (n: number) => void): void {
   onApplied = applied;
   try { describedJson = localStorage.getItem(DESC_KEY) || ''; } catch { /* private mode */ }
   if (!describedJson) rememberDescribed(describedNow());   // first start: nothing was described yet
-  st.recordChanges();
+  st.recordChanges('adx');
   st.onChange(flush);
   flush();   // describes again if names changed since the last start (e.g. the system language)
   void Adx.addListener('inbox', () => { void pull(); });
