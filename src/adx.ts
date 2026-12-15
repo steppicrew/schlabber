@@ -19,7 +19,8 @@ export interface Sender { packageName: string; label: string; state: string; str
 export interface Target { packageName: string; label: string; state: string; queued: number; acceptedStreams?: string[]; pausedStreams?: string[] }
 export interface Receiver { packageName: string; label: string; supported: boolean }
 interface AttrSpec { key: string; label: string; type: string }
-interface StreamSpec { key: string; name: string; kind: 'quantity'; unit: 'ml'; subs: { key: string; label: string }[]; attrs: (string | AttrSpec)[] }
+interface SubSpec { key: string; label: string; attrs?: Record<string, number> }
+interface StreamSpec { key: string; name: string; kind: 'quantity'; unit: 'ml'; subs: SubSpec[]; attrs: (string | AttrSpec)[] }
 type OutOp = { op: 'delete'; stream: string; id: string; rev: number }
   | { op: 'upsert'; stream: string; id: string; rev: number; at: number; sub: string; value: number; attrs: Record<string, AttrValue> };
 interface AdxPlugin {
@@ -158,19 +159,28 @@ const via = (): AttrSpec => ({ key: VIA_KEY, label: t('adx.via'), type: 'string'
 /** Apps known to take Schlabber's data, suggested with a Play link while none is installed. */
 export const KNOWN_RECEIVERS = [{ packageName: 'de.steppicrew.kladde', label: 'Kladde', aboutKey: 'adx.kladdeAbout' }];
 
-/** The drinks as subs: every drink with an entry, plus the quick list, named as Schlabber names them. */
-function subs(): { key: string; label: string }[] {
+/** The drinks with an entry, plus the quick list, sorted by id. */
+function subDrinks(): st.Drink[] {
   const ids = new Set([...st.state().drinks.quick, ...st.state().entries.map((e) => e.d)]);
   return [...ids].map((id) => st.drink(id)).filter((d): d is st.Drink => !!d)
-    .map((d) => ({ key: d.id.slice(0, 64), label: d.name.slice(0, 64) }))
-    .sort((a, b) => (a.key < b.key ? -1 : 1));
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
+}
+
+/**
+ * A drink as a sub, named as Schlabber names it. On the volume stream it also carries its defaults (the
+ * usual glass, including the user's edit, and its % vol, 0 when non-alcoholic): a receiver like Kladde
+ * then counts the drink as described and asks nothing about it. An entry's own attrs still win.
+ */
+function sub(d: st.Drink, withDefaults: boolean): SubSpec {
+  const base = { key: d.id.slice(0, 64), label: d.name.slice(0, 64) };
+  return withDefaults ? { ...base, attrs: { 'intake.volume_ml': d.ml, 'intake.abv_pct': d.abv ?? 0 } } : base;
 }
 
 function streams(): StreamSpec[] {
-  const list = subs();
+  const list = subDrinks();
   return [
-    { key: VOLUME, name: t('adx.stream.volume'), kind: 'quantity', unit: 'ml', subs: list, attrs: ['intake.volume_ml', 'intake.abv_pct', via()] },
-    { key: HYDRATION, name: t('adx.stream.hydration'), kind: 'quantity', unit: 'ml', subs: list, attrs: [via()] },
+    { key: VOLUME, name: t('adx.stream.volume'), kind: 'quantity', unit: 'ml', subs: list.map((d) => sub(d, true)), attrs: ['intake.volume_ml', 'intake.abv_pct', via()] },
+    { key: HYDRATION, name: t('adx.stream.hydration'), kind: 'quantity', unit: 'ml', subs: list.map((d) => sub(d, false)), attrs: [via()] },
   ];
 }
 
