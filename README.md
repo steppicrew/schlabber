@@ -48,6 +48,25 @@ python3 -I werkzeug/deploy.py              # Projekt anlegen, prüfen, hochladen
 hochladen und dieses Repo **nicht** mit Netlify verknüpfen („Import from Git“): Hochgeladen wird nur
 über `deploy.py`, das vorher prüft und nachher live testet, dass der Zugangsschutz greift.
 
+## Android-App (Branch `android`)
+
+Dieselben Dateien aus `app/` laufen auch als native Android-App (Capacitor, Paket `de.steppicrew.schlabber`),
+ohne Internet-Berechtigung, mit Erinnerungen direkt auf dem Gerät. Über
+ADX (App Data Exchange) tauscht sie Getränke mit anderen Apps auf dem Handy aus: Sie empfängt
+Getränke vom Bierzähler (Steppi's Beer Counter) und schickt Menge und Wasserwirkung an Kladde.
+
+Voraussetzungen: Node.js 22, JDK 21, Android SDK, der ADX-Quellcode als Nachbar-Checkout `../android-apx`.
+
+```bash
+cp .env.example .env                       # Werkzeuge, Kontakt, Links (siehe Kommentare dort)
+python3 -I werkzeug/konfig.py              # PRIVACY.md und app/js/config.js aus .env erzeugen
+npm ci --ignore-scripts
+npx cap sync android
+(set -a; . ./.env; set +a; cd android && ./gradlew assembleDebug)   # → [D] Schlabber, Paket ….debug
+```
+
+Datenschutzerklärung: [PRIVACY.md](PRIVACY.md) (erzeugt aus `werkzeug/privacy.template.md`).
+
 ## Sicherheit
 
 - Zugangscode vor jeder Datei (Edge Function, Rate-Limit, nur Hash auf dem Server)
@@ -55,6 +74,13 @@ hochladen und dieses Repo **nicht** mit Netlify verknüpfen („Import from Git�
 - Sicherungsdateien werden geprüft (Größe, `__proto__`, nur bekannte Felder)
 - **Nie im Repo:** `werkzeug/zugang.txt` (Code), `werkzeug/push-keys.json` (Push-Schlüssel),
   `netlify/lib/token.js` (Code-Hash). Alles in `.gitignore`, `deploy.py` scannt vor jedem Upload.
+
+## Mitwirkende
+
+- [zissis2019](https://github.com/zissis2019) – Idee, Web-App, Tiere und Getränkedaten
+- Android-App und ADX-Anbindung auf Grundlage der Web-App von zissis2019
+
+Kontakt: schlabber@steppicrew.de
 
 ---
 Privates Projekt. Nährwertdaten: USDA FoodData Central (gemeinfrei).

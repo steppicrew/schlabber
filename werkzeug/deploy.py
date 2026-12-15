@@ -20,7 +20,7 @@ KEYS_FILE = os.path.join(HERE, 'push-keys.json')
 NAMES = ['schlabber', 'schlabber-trinkkatze', 'schlabber-katze']
 
 REQUIRED = ['index.html', 'sw.js', 'manifest.webmanifest', '_headers', 'robots.txt', 'css/app.css',
-            'js/app.js', 'js/data.js', 'js/store.js', 'js/ui.js', 'js/push.js', 'js/native.js',
+            'js/app.js', 'js/data.js', 'js/store.js', 'js/ui.js', 'js/push.js', 'js/native.js', 'js/config.js',
             'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'apple-touch-icon.png']
 GATE_FILES = ['edge-functions/zugang.js', 'edge-functions/zugang-pruefen.js', 'lib/tor.js', 'lib/token.js',
               'lib/push-core.mjs', 'functions/push.mjs', 'functions/push-tick.mjs']
@@ -114,8 +114,11 @@ def check():
     for root, _, names in os.walk(os.path.join(APP, 'js')):
         for n in names:
             text = open(os.path.join(root, n)).read()
-            if re.search(r'\beval\(|new Function\(|https?://(?!www\.w3\.org)', text):
+            # Links to the source and privacy policy on GitHub are fine; the CSP blocks requests anyway.
+            if re.search(r'\beval\(|new Function\(|https?://(?!www\.w3\.org|github\.com/)', text):
                 problems.append(f'Verdächtiger Code (eval/Function/externe Adresse) in js/{n}')
+    if subprocess.run([sys.executable, '-I', os.path.join(HERE, 'konfig.py'), '--check']).returncode != 0:
+        problems.append('PRIVACY.md oder app/js/config.js passen nicht zu .env: "python3 -I werkzeug/konfig.py".')
     if '__VERSION__' not in open(os.path.join(APP, 'sw.js')).read():
         problems.append('sw.js ohne __VERSION__-Platzhalter')
     if not os.path.isdir(os.path.join(ROOT, 'node_modules', '@netlify', 'blobs')):

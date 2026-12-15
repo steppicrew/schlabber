@@ -1,7 +1,7 @@
 // Offline cache. deploy.py replaces __VERSION__ with a hash of all app files.
 const VERSION = '__VERSION__';
 const CACHE = 'schlabber-' + VERSION;
-const FILES = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/data.js', 'js/store.js', 'js/ui.js', 'js/push.js', 'js/native.js',
+const FILES = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/data.js', 'js/store.js', 'js/ui.js', 'js/push.js', 'js/native.js', 'js/config.js',
   'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

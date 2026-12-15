@@ -3,6 +3,7 @@ import { ANIMALS, CATEGORIES, COLORS, MILK_OPTIONS, SHAPES, SHAPE_NAMES, alcohol
 import * as st from './store.js';
 import * as push from './push.js';
 import { isNative } from './native.js';
+import { CONFIG } from './config.js';
 import { $, $$, ICON, blub, celebrate, closeSheet, confetti, countTo, fmt, html, liters, ml, openSheet, pctTxt, raw, setHTML, sheetBody, signed, toast } from './ui.js';
 
 const app = $('#app');
@@ -590,12 +591,12 @@ function renderSettings() {
       <div class="card">${reminderCard(s.settings.push)}</div>
       <div class="sec-title">Deine Daten</div>
       <div class="card">
-        <p>Alles bleibt nur auf diesem iPhone. Mach ab und zu eine Sicherung, z. B. per AirDrop oder in „Dateien“. ${s.settings.lastBackup ? `Letzte Sicherung: ${new Date(s.settings.lastBackup).toLocaleDateString('de-DE')}.` : 'Noch keine Sicherung.'}</p>
+        <p>${isNative() ? 'Alles bleibt nur auf diesem Handy. Mach ab und zu eine Sicherung, z. B. in „Dateien“ oder per Mail an dich. ' : 'Alles bleibt nur auf diesem iPhone. Mach ab und zu eine Sicherung, z. B. per AirDrop oder in „Dateien“. '}${s.settings.lastBackup ? `Letzte Sicherung: ${new Date(s.settings.lastBackup).toLocaleDateString('de-DE')}.` : 'Noch keine Sicherung.'}</p>
         <div class="btns"><button class="btn soft small" data-act="backup-file">Sichern (Datei)</button><button class="btn soft small" data-act="backup-text">Als Text kopieren</button></div>
         <div class="btns"><button class="btn ghost small" data-act="restore">Wiederherstellen</button></div>
         <div class="btns"><button class="btn danger small" data-act="wipe">Alle Daten löschen</button></div>
       </div>
-      <p class="foot-note">Schlabber 🐾 · ${s.entries.length} Einträge · privat, ohne Tracking<br>Das Tagesziel ist eine Orientierung, kein ärztlicher Rat.</p>
+      <p class="foot-note">Schlabber 🐾 · ${s.entries.length} Einträge · privat, ohne Tracking<br>Das Tagesziel ist eine Orientierung, kein ärztlicher Rat.<br>Von <a class="link" href="https://github.com/zissis2019" target="_blank" rel="noopener noreferrer">zissis2019</a> · <a class="link" href="${CONFIG.privacy}" target="_blank" rel="noopener noreferrer">Datenschutz</a> · <a class="link" href="mailto:${CONFIG.contact}">Kontakt</a></p>
     </div></section>`);
   $('#set-daystart').onchange = (e) => st.setSetting('dayStart', +e.target.value);
   $('#set-sound').onchange = (e) => st.setSetting('sound', e.target.checked);
