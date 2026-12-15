@@ -9,6 +9,7 @@ import { AnimalView, DrinkIcon } from '../components/common.tsx';
 import { CalIcon, GearIcon, PawIcon } from '../components/icons.tsx';
 import { go, useUi } from '../ui.ts';
 import { backupFile, openAdd, openCatalog, openReward } from '../sheets/index.ts';
+import { useAutoTour } from '../components/Tour.tsx';
 
 /** The big number: counts up or down to a new total, or jumps there. */
 function Amount({ total, animate, delay }: { total: number; animate: boolean; delay: number }): JSX.Element {
@@ -41,6 +42,7 @@ function banners(td: string, pending: number): { y: string; forgot: boolean; mon
 }
 
 export function Home(): JSX.Element {
+  useAutoTour();
   const rev = st.useData((s) => s.rev);
   const fx = st.useData((s) => s.fx);
   const hold = useUi((s) => s.homeHold);
@@ -77,8 +79,8 @@ export function Home(): JSX.Element {
           <span className="paw"><PawIcon /></span><b>{n}</b><span>{t('common.days', { n })}</span>
         </button>
         <div className="top-r">
-          <button className="icon-btn" onClick={() => go('history')} aria-label={t('home.history')}><CalIcon /></button>
-          <button className="icon-btn" onClick={() => go('settings')} aria-label={t('home.settings')}><GearIcon /></button>
+          <button className="icon-btn" id="nav-history" onClick={() => go('history')} aria-label={t('home.history')}><CalIcon /></button>
+          <button className="icon-btn" id="nav-settings" onClick={() => go('settings')} aria-label={t('home.settings')}><GearIcon /></button>
         </div>
       </header>
       <div className="hero">
@@ -102,7 +104,7 @@ export function Home(): JSX.Element {
       </div>
       <nav className="quick" id="quick" aria-label={t('home.drinks')}>
         {q.map((d) => tile(d, false))}{recent.map((d) => tile(d, true))}
-        <button className="qd more" onClick={() => openCatalog()}><span className="ic"><span className="circle">＋</span></span><span className="nm">{t('home.allDrinks')}</span></button>
+        <button className="qd more" id="quick-more" onClick={() => openCatalog()}><span className="ic"><span className="circle">＋</span></span><span className="nm">{t('home.allDrinks')}</span></button>
       </nav>
     </section>
   );

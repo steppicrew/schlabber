@@ -1,0 +1,141 @@
+// The guided tour over the home screen: a spotlight on one control at a time and a bubble explaining it.
+// It starts once by itself (settings.dismissed.tour, so it travels with backups) and again from the
+// settings. Positions are set through the element's CSSOM style, which the strict CSP allows.
+import { useCallback, useEffect, useLayoutEffect, useRef, type JSX } from 'react';
+import clsx from 'clsx';
+import * as st from '../store.ts';
+import { t } from '../i18n/index.ts';
+import { isNative } from '../native.ts';
+import { useUi } from '../ui.ts';
+
+export const TOUR_DONE = '1';
+
+interface Step {
+  /** i18n key prefix: `${key}.t` is the title, `${key}.b` the text */
+  key: string;
+  /** what to light up; none = a centred bubble */
+  target?: string;
+}
+
+/** The steps in order. The settings step has an Android variant that names other apps and Health Connect. */
+export function tourSteps(native: boolean): Step[] {
+  return [
+    { key: 'tour.hello' },
+    { key: 'tour.cat', target: '#stage' },
+    { key: 'tour.quick', target: '#quick .qd:not(.more)' },
+    { key: 'tour.all', target: '#quick-more' },
+    { key: 'tour.streak', target: '#streak' },
+    { key: 'tour.history', target: '#nav-history' },
+    { key: native ? 'tour.settingsApp' : 'tour.settings', target: '#nav-settings' },
+    { key: 'tour.done' },
+  ];
+}
+
+export const startTour = (): void => useUi.setState({ tour: 0 });
+
+/** Show the tour once by itself, when nothing else is open. */
+export function useAutoTour(): void {
+  const seen = st.useData((s) => s.data.settings.dismissed.tour === TOUR_DONE);
+  const busy = useUi((s) => s.sheet !== null || s.tour !== null);
+  useEffect(() => {
+    if (seen || busy) return;
+    const timer = setTimeout(startTour, 900);   // after the cat has filled up
+    return () => clearTimeout(timer);
+  }, [seen, busy]);
+}
+
+const PAD = 8;   // room around the lit-up control
+
+export function Tour(): JSX.Element | null {
+  const index = useUi((s) => s.tour);
+  const steps = tourSteps(isNative());
+  const hole = useRef<HTMLDivElement>(null);
+  const bubble = useRef<HTMLDivElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
+
+  const end = useCallback((): void => {
+    st.dismiss('tour', TOUR_DONE);
+    useUi.setState({ tour: null });
+  }, []);
+  const goTo = useCallback((i: number): void => {
+    if (i >= steps.length) end();
+    else useUi.setState({ tour: Math.max(0, i) });
+  }, [steps.length, end]);
+
+  const step = index === null ? null : steps[index] ?? null;
+  const el = step?.target ? document.querySelector<HTMLElement>(step.target) : null;
+
+  const place = useCallback((): void => {
+    const h = hole.current;
+    const b = bubble.current;
+    if (!h || !b) return;
+    const r = el?.getBoundingClientRect();
+    if (!r || r.width === 0) {
+      h.style.setProperty('display', 'none');
+      b.style.removeProperty('top');
+      b.style.removeProperty('bottom');
+      return;
+    }
+    h.style.removeProperty('display');
+    h.style.setProperty('left', `${r.left - PAD}px`);
+    h.style.setProperty('top', `${r.top - PAD}px`);
+    h.style.setProperty('width', `${r.width + 2 * PAD}px`);
+    h.style.setProperty('height', `${r.height + 2 * PAD}px`);
+    // the bubble goes under the control if it fits there, else above it; for a control too tall for
+    // either (the animal) it sits at the bottom of the screen, over the control's lower part
+    const gap = PAD + 12;
+    const need = b.offsetHeight + gap + 16;
+    const fitsBelow = window.innerHeight - r.bottom >= need;
+    const fitsAbove = r.top >= need;
+    b.classList.toggle('below', fitsBelow);
+    b.classList.toggle('above', !fitsBelow && fitsAbove);
+    if (fitsBelow) {
+      b.style.setProperty('top', `${r.bottom + gap}px`);
+      b.style.removeProperty('bottom');
+    } else {
+      b.style.setProperty('bottom', fitsAbove ? `${window.innerHeight - r.top + gap}px` : '16px');
+      b.style.removeProperty('top');
+    }
+  }, [el]);
+
+  useLayoutEffect(() => {
+    if (step) place();
+  }, [step, place]);
+  useEffect(() => {
+    if (!step) return;
+    next.current?.focus();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [step, place]);
+  useEffect(() => {
+    if (!step || index === null) return;
+    const key = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') end();
+      else if (e.key === 'ArrowRight') goTo(index + 1);
+      else if (e.key === 'ArrowLeft') goTo(index - 1);
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [step, index, goTo, end]);
+
+  if (!step || index === null) return null;
+  // a step whose control is missing (e.g. an empty quick bar) is shown as a centred bubble
+  const centred = !el;
+  const last = index === steps.length - 1;
+  return (
+    <div className={clsx('tour', centred && 'centred')} role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-b">
+      <div className="tour-hole" ref={hole} hidden={centred} />
+      <div className="tour-bubble" ref={bubble}>
+        <p className="tour-n">{t('tour.progress', { n: index + 1, total: steps.length })}</p>
+        <h2 id="tour-t">{t(`${step.key}.t`)}</h2>
+        <p id="tour-b">{t(`${step.key}.b`)}</p>
+        <div className="tour-btns">
+          {!last && <button className="btn ghost small" onClick={end}>{t('tour.skip')}</button>}
+          <span className="grow" />
+          {index > 0 && <button className="btn soft small" onClick={() => goTo(index - 1)}>{t('common.back')}</button>}
+          <button className="btn small" ref={next} onClick={() => goTo(index + 1)}>{t(index === 0 ? 'tour.start' : last ? 'tour.finish' : 'tour.next')}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

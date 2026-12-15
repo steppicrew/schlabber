@@ -30,10 +30,12 @@ interface UiStore {
   day: string;
   /** Home screen: show the change saved as data rev `rev` only after `ms` (a drop falls first). */
   homeHold: { rev: number; ms: number };
+  /** the step of the home screen tour being shown, or null */
+  tour: number | null;
 }
 
 export const useUi = create<UiStore>()(() => ({
-  view: 'home', month: '', sel: '', mode: 'tage', off: 0, sheet: null, toast: null, day: '', homeHold: { rev: -1, ms: 0 },
+  view: 'home', month: '', sel: '', mode: 'tage', off: 0, sheet: null, toast: null, day: '', homeHold: { rev: -1, ms: 0 }, tour: null,
 }));
 
 let ids = 0;
