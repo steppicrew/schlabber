@@ -41,6 +41,28 @@
             </intent-filter>
         </activity>
 
+        <!-- Why Schlabber writes hydration: Health Connect links here (Android 13 and older). -->
+        <activity
+            android:name=".health.HealthPermissionsActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+        <!-- The same from Android 14, where Health Connect is part of the system. -->
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".health.HealthPermissionsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -51,6 +73,13 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
     </application>
+
+    <!-- Hydration to Health Connect, only if the user switches it on and allows it there. Write only. -->
+    <uses-permission android:name="android.permission.health.WRITE_HYDRATION" />
+    <queries>
+        <!-- Health Connect as an app, before Android 14. -->
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
 
     <!--
       No network: drinks stay on the phone, reminders are scheduled locally and

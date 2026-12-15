@@ -82,6 +82,8 @@ dependencies {
     implementation 'de.steppicrew.adx:adx-receiver'
     // Sends the owner's entries to other apps on the device, e.g. Kladde (app/js/adx.js).
     implementation 'de.steppicrew.adx:adx-sender'
+    // Writes hydration to Health Connect when the user switches it on (src/health.ts).
+    implementation 'androidx.health.connect:connect-client:1.1.0'
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
