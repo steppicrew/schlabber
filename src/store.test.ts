@@ -255,3 +255,31 @@ describe('goal follows the age', () => {
     expect(st.goalOn(td())).toBe(3100);
   });
 });
+
+describe('yearly profile check', () => {
+  const profile = { name: 'A', sex: 'm', born: 1990, height: 180, weight: 80, activity: 1 };
+  const day = (ms: number): string => st.keyOf(new Date(ms));
+  const seed = (extra: object): void => {
+    localStorage.setItem('schlabber.v1', JSON.stringify({ v: 2, profile, goals: [], entries: [], ...extra }));
+    st.load();
+  };
+
+  it('counts older data as checked when its first drink was entered', () => {
+    const t = Date.now() - 400 * 864e5;
+    seed({ entries: [{ id: 'aaaaaa1', day: day(t), d: 'wasser', t, ml: 300 }] });
+    expect(st.state().settings.profileChecked).toBe(t);
+    expect(st.profileCheckDue()).toBe(true);
+  });
+
+  it('asks again a year after saving or confirming', () => {
+    seed({ settings: { profileChecked: Date.now() - 100 * 864e5 } });
+    expect(st.profileCheckDue()).toBe(false);
+    seed({ settings: { profileChecked: Date.now() - 366 * 864e5 } });
+    expect(st.profileCheckDue()).toBe(true);
+    st.confirmProfile();
+    expect(st.profileCheckDue()).toBe(false);
+    seed({ settings: { profileChecked: Date.now() - 366 * 864e5 } });
+    st.setProfile({ ...st.state().profile!, weight: 75 }, null);
+    expect(st.profileCheckDue()).toBe(false);
+  });
+});

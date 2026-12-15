@@ -44,6 +44,8 @@ export interface Settings {
   /** '' follows the system language */
   lang: LangPref;
   lastBackup: number; dismissed: Record<string, string>; push: PushSettings;
+  /** when the profile was last saved or confirmed (ms): a year later the home screen asks again */
+  profileChecked: number;
 }
 export interface Data {
   v: number;
@@ -88,7 +90,7 @@ function fresh(): Data {
     drinks: { quick: [...DEFAULT_QUICK], edits: {}, custom: [], last: {} },
     animals: { unlocked: ['katze'], active: 'katze', granted: 0 },
     adx: { map: {}, gone: [] },
-    settings: { dayStart: 0, sound: true, lang: '', lastBackup: 0, dismissed: {}, push: freshPush() },
+    settings: { dayStart: 0, sound: true, lang: '', lastBackup: 0, dismissed: {}, push: freshPush(), profileChecked: 0 },
   };
 }
 
@@ -264,7 +266,10 @@ export function sanitize(input: unknown): Data {
       }
     }
     if (plain(s.push)) out.settings.push = cleanPush(s.push);
+    out.settings.profileChecked = int(s.profileChecked, 0, 4102444800000, 0);
   }
+  // data from before the check: the profile counts as checked when the first drink was entered
+  if (out.profile && !out.settings.profileChecked) out.settings.profileChecked = out.entries.reduce((m, e) => Math.min(m, e.t), Date.now());
   return out;
 }
 
@@ -653,8 +658,15 @@ export function deleteCustom(id: string): void {
 /* ------------------------------------------------------------------ profile & settings */
 export function setProfile(p: Partial<Profile>, goalMl: number | null): void {
   S.profile = sanitize({ profile: p }).profile;
+  S.settings.profileChecked = Date.now();
   if (goalMl) setGoal(goalMl); else save();
 }
+
+const PROFILE_CHECK_MS = 365 * 864e5;
+/** A year since the profile was last saved or confirmed: weight, height and activity may have changed. */
+export const profileCheckDue = (): boolean => !!S.profile && Date.now() - S.settings.profileChecked > PROFILE_CHECK_MS;
+/** "Still right": asks again in a year. */
+export function confirmProfile(): void { S.settings.profileChecked = Date.now(); save('quiet'); }
 export function setSetting<K extends 'dayStart' | 'sound' | 'lang'>(k: K, v: Settings[K]): void {
   if (k === 'dayStart') S.settings.dayStart = int(v, 0, 5, 0);
   else if (k === 'sound') S.settings.sound = !!v;

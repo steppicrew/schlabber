@@ -8,7 +8,7 @@ import { countTo } from '../lib/effects.ts';
 import { AnimalView, DrinkIcon } from '../components/common.tsx';
 import { CalIcon, GearIcon, PawIcon } from '../components/icons.tsx';
 import { go, useUi } from '../ui.ts';
-import { backupFile, openAdd, openCatalog, openReward } from '../sheets/index.ts';
+import { backupFile, openAdd, openCatalog, openProfile, openReward } from '../sheets/index.ts';
 import { useAutoTour } from '../components/Tour.tsx';
 
 /** The big number: counts up or down to a new total, or jumps there. */
@@ -33,7 +33,8 @@ function Amount({ total, animate, delay }: { total: number; animate: boolean; de
 /** How many of the last added drinks lead the drink bar. */
 const RECENT = 4;
 
-/** Which reminders the home screen shows now: add yesterday's drinks (mornings), make a backup (monthly). */
+/** Which reminders the home screen shows now: add yesterday's drinks (mornings), make a backup (monthly).
+ *  (The yearly profile check is st.profileCheckDue.) */
 function banners(td: string, pending: number): { y: string; forgot: boolean; month: string; backupDue: boolean } {
   const s = st.state();
   const y = st.addDays(td, -1);
@@ -111,6 +112,10 @@ export function Home(): JSX.Element {
         {backupDue && (
           <div className="banner"><span className="b-ico">💾</span><span>{t('home.backupDue')} <button className="link" onClick={() => void backupFile()}>{t('home.backupNow')}</button></span>
             <button className="x" onClick={() => dismiss('backup', month)} aria-label={t('common.hide')}>✕</button></div>
+        )}
+        {!pending && st.profileCheckDue() && (
+          <div className="banner"><span className="b-ico">⚖️</span><span>{t('home.profileDue', { kg: s.profile?.weight ?? 0 })}{' '}
+            <button className="link" onClick={openProfile}>{t('home.profileCheck')}</button> · <button className="link" onClick={st.confirmProfile}>{t('home.profileOk')}</button></span></div>
         )}
         {st.saveProblem() && <div className="banner"><span className="b-ico">⚠️</span><span>{t('home.saveProblem')}</span></div>}
       </div>
