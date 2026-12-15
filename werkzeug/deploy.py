@@ -1,10 +1,11 @@
-"""Check app/, build dist/ and publish Schlabber to Netlify together with the access gate.
+"""Check the sources, build dist/ (npm run build: tsc + Vite) and publish Schlabber to Netlify with the access gate.
 
     python3 -I werkzeug/deploy.py            # check, build, upload, verify live
     python3 -I werkzeug/deploy.py --pruefen  # only check and build, no upload
 
 Needs a one-time `netlify login`, an access code (zugang.py) and push keys (created automatically). Refuses to publish when something
 looks broken or a secret would be uploaded. Never renames the site, so address and phone data stay.
+The built files are checked too: no inline script or style (the CSP forbids them), no eval, no foreign addresses.
 """
 import hashlib, json, os, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # also works with python -I
@@ -12,17 +13,23 @@ import zugang  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-APP = os.path.join(ROOT, 'app')
+PUBLIC = os.path.join(ROOT, 'public')
 DIST = os.path.join(ROOT, 'dist')
 GATE = os.path.join(ROOT, 'netlify')
 SITE_FILE = os.path.join(HERE, 'netlify-site.json')
 KEYS_FILE = os.path.join(HERE, 'push-keys.json')
 NAMES = ['schlabber', 'schlabber-trinkkatze', 'schlabber-katze']
 
-REQUIRED = ['index.html', 'sw.js', 'manifest.webmanifest', '_headers', 'robots.txt', 'css/app.css',
-            'js/app.js', 'js/data.js', 'js/store.js', 'js/ui.js', 'js/push.js', 'js/native.js', 'js/config.js', 'js/remind-native.js', 'js/adx.js',
-            'js/i18n.js', 'js/i18n/de.js', 'js/i18n/en.js',
-            'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'apple-touch-icon.png']
+# Sources (repo root) and what the build must produce (dist/).
+REQUIRED = ['index.html', 'package.json', 'package-lock.json', 'vite.config.ts', 'src/main.tsx', 'src/sw.ts', 'src/app.css',
+            'src/generated/config.ts', 'public/manifest.webmanifest', 'public/_headers', 'public/robots.txt',
+            'public/icons/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png', 'public/apple-touch-icon.png']
+BUILT = ['index.html', 'sw.js', 'manifest.webmanifest', '_headers', 'robots.txt',
+         'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'apple-touch-icon.png']
+# Addresses the built code may contain: SVG/XML namespaces, React's error page links, the contributor's
+# GitHub page and the privacy page (from .env). The CSP blocks any request to them anyway.
+ALLOWED_URL = r'www\.w3\.org/|react\.dev/errors/|github\.com/|steppicrew\.github\.io/'
+
 GATE_FILES = ['edge-functions/zugang.js', 'edge-functions/zugang-pruefen.js', 'lib/tor.js', 'lib/token.js',
               'lib/push-core.mjs', 'functions/push.mjs', 'functions/push-tick.mjs']
 
@@ -55,7 +62,7 @@ SECRET_PATTERNS = [
     (r'(?i)(api[_-]?key|secret|access[_-]?token|password)\s*["\']?\s*[:=]\s*["\'][^"\']{8,}', 'Zugangsdaten-Zuweisung'),
 ]
 FORBIDDEN = ('.env', 'zugang.txt', 'netlify-site.json', 'push-keys.json', 'id_rsa', '.DS_Store')
-TEXT = ('.html', '.js', '.mjs', '.json', '.css', '.webmanifest', '.txt', '.toml', '.md', '.svg')
+TEXT = ('.html', '.js', '.mjs', '.ts', '.tsx', '.json', '.css', '.webmanifest', '.txt', '.toml', '.md', '.svg')
 
 
 def secret_scan(*folders):
@@ -82,49 +89,65 @@ def secret_scan(*folders):
     return problems
 
 
+def main_script():
+    """The built app's entry script, as index.html loads it (assets/index-<hash>.js)."""
+    m = re.search(r'<script type="module"[^>]* src="\./(assets/[^"]+\.js)"', open(os.path.join(DIST, 'index.html')).read())
+    return m.group(1) if m else None
+
+
 def build():
-    """Copy app/ to dist/ and stamp the service worker with a hash of all files."""
+    """npm run build (typecheck + Vite) into dist/; returns a hash of all built files as the version."""
+    if not os.path.isdir(os.path.join(ROOT, 'node_modules', 'vite')):
+        subprocess.run([node_bin('npm'), 'ci', '--no-audit', '--no-fund', '--ignore-scripts'], cwd=ROOT, check=True)
     shutil.rmtree(DIST, ignore_errors=True)
-    shutil.copytree(APP, DIST, ignore=shutil.ignore_patterns('.DS_Store'))
+    subprocess.run([node_bin('npm'), 'run', '--silent', 'build'], cwd=ROOT, check=True)
     h = hashlib.sha256()
     for root, _, names in sorted(os.walk(DIST)):
         for n in sorted(names):
             p = os.path.join(root, n)
             h.update(os.path.relpath(p, DIST).encode())
             h.update(open(p, 'rb').read())
-    version = h.hexdigest()[:12]
-    sw = os.path.join(DIST, 'sw.js')
-    text = open(sw).read().replace('__VERSION__', version)
-    open(sw, 'w').write(text)
-    return version
+    return h.hexdigest()[:12]
+
+
+def check_built():
+    """What the build produced: every file there, no inline code, nothing suspicious, no secrets."""
+    problems = [f'Datei fehlt nach dem Bauen: dist/{f}' for f in BUILT if not os.path.exists(os.path.join(DIST, f))]
+    script = main_script()
+    if not script or not os.path.exists(os.path.join(DIST, script)):
+        problems.append('dist/index.html lädt kein Skript aus assets/')
+    page = open(os.path.join(DIST, 'index.html')).read()
+    if re.search(r'<script(?![^>]*\bsrc=)[^>]*>', page) or '<style' in page or re.search(r'\sstyle=', page):
+        problems.append('dist/index.html enthält Inline-Skript oder -Stil (die CSP verbietet das)')
+    for root, _, names in os.walk(DIST):
+        for n in names:
+            if not n.endswith(('.js', '.mjs')):
+                continue
+            text = open(os.path.join(root, n), encoding='utf-8').read()
+            rel = os.path.relpath(os.path.join(root, n), DIST)
+            if re.search(r'\beval\(|new Function\(', text) or re.search(r'https?://(?!' + ALLOWED_URL + ')', text):
+                problems.append(f'Verdächtiger Code (eval/Function/externe Adresse) in dist/{rel}')
+    return problems + secret_scan(DIST)
 
 
 def check():
-    problems = [f'Datei fehlt: app/{f}' for f in REQUIRED if not os.path.exists(os.path.join(APP, f))]
+    problems = [f'Datei fehlt: {f}' for f in REQUIRED if not os.path.exists(os.path.join(ROOT, f))]
     problems += [f'Zugangsschutz unvollständig, es fehlt netlify/{f}' for f in GATE_FILES if not os.path.exists(os.path.join(GATE, f))]
     if problems:
         return problems
     if not zugang.token_file_ok():
         problems.append('netlify/lib/token.js passt nicht zum Zugangscode: "python3 -I werkzeug/zugang.py neu --ersetzen".')
-    headers = open(os.path.join(APP, '_headers')).read()
+    headers = open(os.path.join(PUBLIC, '_headers')).read()
     for need in ("script-src 'self'", "frame-ancestors 'none'", 'X-Frame-Options', 'X-Robots-Tag'):
         if need not in headers:
             problems.append(f'_headers ohne {need}')
     if "'unsafe-inline'" in headers or "'unsafe-eval'" in headers:
         problems.append('_headers erlaubt unsafe-inline/unsafe-eval')
-    for root, _, names in os.walk(os.path.join(APP, 'js')):
-        for n in names:
-            text = open(os.path.join(root, n)).read()
-            # Links to the source and privacy policy on GitHub are fine; the CSP blocks requests anyway.
-            if re.search(r'\beval\(|new Function\(|https?://(?!www\.w3\.org|github\.com/)', text):
-                problems.append(f'Verdächtiger Code (eval/Function/externe Adresse) in js/{n}')
     if subprocess.run([sys.executable, '-I', os.path.join(HERE, 'konfig.py'), '--check']).returncode != 0:
-        problems.append('PRIVACY.md oder app/js/config.js passen nicht zu .env: "python3 -I werkzeug/konfig.py".')
-    if '__VERSION__' not in open(os.path.join(APP, 'sw.js')).read():
-        problems.append('sw.js ohne __VERSION__-Platzhalter')
+        problems.append('src/generated/config.ts passt nicht zu .env: "python3 -I werkzeug/konfig.py".')
     if not os.path.isdir(os.path.join(ROOT, 'node_modules', '@netlify', 'blobs')):
         subprocess.run([node_bin('npm'), 'ci', '--no-audit', '--no-fund', '--ignore-scripts'], cwd=ROOT, check=True)
-    problems += secret_scan(APP, GATE)
+    problems += secret_scan(os.path.join(ROOT, 'src'), PUBLIC, GATE)
     return problems
 
 
@@ -178,11 +201,14 @@ def set_push_env(site_id):
         raise SystemExit('NICHT hochgeladen: Push-Schlüssel ließen sich nicht bei Netlify hinterlegen.')
 
 
-def verify_live(url, version):
+def verify_live(url):
     bad = []
+    sw = open(os.path.join(DIST, 'sw.js'), 'rb').read()
+    script = main_script()
+    css = re.search(r'href="\./(assets/[^"]+\.css)"', open(os.path.join(DIST, 'index.html')).read())
     for _ in range(12):
         st, _, body = zugang.fetch(url + 'sw.js', with_cookie=False)
-        if st == 200 and version.encode() in body:
+        if st == 200 and body == sw:
             break
         time.sleep(5)
     else:
@@ -191,11 +217,11 @@ def verify_live(url, version):
         st, h, _ = zugang.fetch(url + path, with_cookie=False)
         if st != 200 or 'image/png' not in h.get('content-type', ''):
             bad.append(f'Icon /{path} ist nicht öffentlich erreichbar (Status {st}), iOS zeigt dann nur ein "S"')
-    for path in ('', 'index.html', 'js/app.js', 'js/store.js', 'js/data.js', 'manifest.webmanifest', 'css/app.css'):
+    for path in ('', 'index.html', script, 'manifest.webmanifest', css.group(1) if css else 'assets/'):
         st, _, body = zugang.fetch(url + path, with_cookie=False, headers={'Accept': 'text/html'})
         if st != 403:
             bad.append(f'/{path} ist ohne Code erreichbar (Status {st})')
-        if b'drinkIcon' in body or b'animalSVG' in body:
+        if b'schlabber.v1' in body:
             bad.append(f'/{path} liefert ohne Code App-Code aus')
     st, _, body = zugang.fetch(url + 'robots.txt', with_cookie=False)
     if st != 200 or b'Disallow: /' not in body:
@@ -231,16 +257,16 @@ def verify_live(url, version):
         if st != want:
             bad.append(f'/api/push: {what} ergibt {st} statt {want}')
     st, h, body = zugang.fetch(url)
-    if st != 200 or b'js/app.js' not in body:
+    if st != 200 or script.encode() not in body:
         bad.append(f'Mit Code lädt die App nicht (Status {st})')
     for name in ('content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy', 'x-robots-tag', 'strict-transport-security'):
         if not h.get(name):
             bad.append(f'Header {name} fehlt')
     if "'unsafe-inline'" in h.get('content-security-policy', ''):
         bad.append('CSP der App erlaubt unsafe-inline')
-    st, _, body = zugang.fetch(url + 'js/app.js')
-    if st != 200 or open(os.path.join(DIST, 'js', 'app.js'), 'rb').read() != body:
-        bad.append('js/app.js live weicht vom Upload ab')
+    st, _, body = zugang.fetch(url + script)
+    if st != 200 or open(os.path.join(DIST, script), 'rb').read() != body:
+        bad.append(f'{script} live weicht vom Upload ab')
     return bad
 
 
@@ -250,6 +276,10 @@ def main():
         print('NICHT hochgeladen:\n- ' + '\n- '.join(problems))
         sys.exit(2)
     version = build()
+    problems = check_built()
+    if problems:
+        print('NICHT hochgeladen, der Build ist nicht in Ordnung:\n- ' + '\n- '.join(problems))
+        sys.exit(2)
     print('Geprüft und gebaut, Version', version)
     if '--pruefen' in sys.argv:
         return
@@ -270,7 +300,7 @@ def main():
     out = netlify('deploy', '--prod', '--dir', DIST, '--site', info['id'],
                   '--message', f'Schlabber {version}', '--json').stdout
     deploy = json.loads(out)
-    bad = verify_live(url, version)
+    bad = verify_live(url)
     if bad:
         print('Hochgeladen, aber der Schutz arbeitet nicht wie erwartet:\n- ' + '\n- '.join(bad))
         sys.exit(5)

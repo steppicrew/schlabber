@@ -1,13 +1,35 @@
 // Static data: drink catalog, animals and their SVG drawings. No user data in here.
 // Names and texts are German here; getters return the active language's text from the catalogue
-// (i18n/en.js: drink.<id>, drink.<id>.note, drink.<id>.src, cat.<id>, shape.<id>, milk.<id>,
+// (i18n/en.ts: drink.<id>, drink.<id>.note, drink.<id>.src, cat.<id>, shape.<id>, milk.<id>,
 // animal.<id>, animal.<id>.desc), falling back to the German.
-import { t, tr } from './i18n.js';
+import { t, tr } from './i18n/index.ts';
+
+export type Shape = 'glass' | 'mug' | 'togo' | 'latte' | 'cappu' | 'espresso' | 'bowl' | 'bottle' | 'beer' | 'wine' | 'flute' | 'shot' | 'can';
+export type Extra = 'bubbles' | 'ice' | 'steam' | 'foam' | 'lemon' | 'orange' | 'straw';
+export type MilkId = 'kuh' | 'hafer';
+export interface Category { id: string; name: string }
+export interface MilkOption { id: MilkId; name: string }
+/** What a drink icon needs. */
+export interface IconSpec { shape: string; color: string; x?: readonly Extra[] }
+/** A built-in drink; name, src and note are getters in the active language. */
+export interface DrinkDef extends IconSpec {
+  id: string; cat: string; name: string; shape: Shape; water: number; pct: number; ml: number;
+  abv?: number; x?: Extra[]; milk?: boolean; src?: string; note: string;
+}
+export interface Animal {
+  id: string; name: string; desc: string;
+  /** vertical range the water fills */
+  top: number; bottom: number;
+  /** white shapes forming the silhouette (a mask) */
+  body: string;
+  /** details drawn on top */
+  face: (happy: boolean) => string;
+}
 
 /** Replaces each listed field by a getter for `${prefix}.${id}` (+ `.field` except for name). */
-function localize(o, prefix, fields, id = o.id) {
+function localize<T extends { id: string }>(o: T, prefix: string, fields: (keyof T & string)[], id: string = o.id): T {
   for (const f of fields) {
-    const de = o[f];
+    const de = o[f] as string;
     Object.defineProperty(o, f, { get: () => tr(f === 'name' ? `${prefix}.${id}` : `${prefix}.${id}.${f}`, de), enumerable: true, configurable: true });
   }
   return o;
@@ -21,12 +43,12 @@ function localize(o, prefix, fields, id = o.id) {
  * Alkohol-Effekt: ~5 ml extra urine per g alcohol (Hobson & Maughan 2010: 1 L 4 % beer → +158 ml),
  * 1 ml alcohol = 0.789 g  →  Vol.-% × 3.95 percentage points. */
 export const ML_PER_G_ALCOHOL = 5;
-export const alcoholEffect = (abv) => abv * 0.789 * ML_PER_G_ALCOHOL;
-export const hydrationPct = (water, abv = 0) => Math.round(water - alcoholEffect(abv));
+export const alcoholEffect = (abv: number): number => abv * 0.789 * ML_PER_G_ALCOHOL;
+export const hydrationPct = (water: number, abv = 0): number => Math.round(water - alcoholEffect(abv));
 /** For own drinks with alcohol: water ≈ 100 − alcohol by weight. */
-export const alcoholPct = (abv) => hydrationPct(100 - abv * 0.789, abv);
+export const alcoholPct = (abv: number): number => hydrationPct(100 - abv * 0.789, abv);
 
-export const CATEGORIES = [
+export const CATEGORIES: Category[] = [
   { id: 'wasser', name: 'Wasser' },
   { id: 'tee', name: 'Tee' },
   { id: 'kaffee', name: 'Kaffee' },
@@ -36,25 +58,26 @@ export const CATEGORIES = [
   { id: 'soft', name: 'Softdrinks' },
   { id: 'alkohol', name: 'Alkohol' },
   { id: 'andere', name: 'Andere' },
-].map((c) => localize(c, 'cat', ['name']));
+].map((c: Category) => localize(c, 'cat', ['name']));
 
-export const SHAPES = ['glass', 'mug', 'togo', 'latte', 'cappu', 'espresso', 'bowl', 'bottle', 'beer', 'wine', 'flute', 'shot', 'can'];
-const SHAPE_DE = {
+export const SHAPES: Shape[] = ['glass', 'mug', 'togo', 'latte', 'cappu', 'espresso', 'bowl', 'bottle', 'beer', 'wine', 'flute', 'shot', 'can'];
+const SHAPE_DE: Record<Shape, string> = {
   glass: 'Glas', mug: 'Tasse', togo: 'To-go-Becher', latte: 'Latte-Glas', cappu: 'Cappuccino-Tasse',
   espresso: 'Espresso-Tasse', bowl: 'Schale', bottle: 'Flasche', beer: 'Bierkrug', wine: 'Weinglas',
   flute: 'Sektglas', shot: 'Shotglas', can: 'Dose',
 };
-export const SHAPE_NAMES = Object.defineProperties({}, Object.fromEntries(
+export const SHAPE_NAMES: Record<Shape, string> = Object.defineProperties({} as Record<Shape, string>, Object.fromEntries(
   Object.entries(SHAPE_DE).map(([k, de]) => [k, { get: () => tr(`shape.${k}`, de), enumerable: true }])));
-export const COLORS = ['#5BC8F5', '#F2C94C', '#E2556F', '#8BC34A', '#A0522D', '#4E342E', '#FFA726', '#F48FB1',
+export const COLORS: string[] = ['#5BC8F5', '#F2C94C', '#E2556F', '#8BC34A', '#A0522D', '#4E342E', '#FFA726', '#F48FB1',
   '#9575CD', '#26A69A', '#EF5350', '#3E2723', '#F5F5F0', '#B0BEC5'];
 
 // x: extras drawn on the icon (bubbles, ice, steam, foam, lemon, straw)
 // water = Wassergehalt in %, src = where the number comes from (shown in the app)
-const D = (id, cat, name, shape, color, water, ml, more = {}) => {
+type DrinkMore = Partial<Pick<DrinkDef, 'abv' | 'x' | 'milk' | 'src'>> & { note?: string };
+const D = (id: string, cat: string, name: string, shape: Shape, color: string, water: number, ml: number, more: DrinkMore = {}): DrinkDef => {
   const abv = more.abv || 0;
   const pct = hydrationPct(water, abv);
-  const d = localize({ id, cat, name, shape, color, water, pct, ml, ...more }, 'drink', ['name', 'src']);
+  const d = localize({ id, cat, name, shape, color, water, pct, ml, ...more, note: '' } as DrinkDef, 'drink', ['name', 'src']);
   const noteDe = more.note;
   Object.defineProperty(d, 'note', {
     get: () => [noteDe && tr(`drink.${id}.note`, noteDe), abv ? t('drink.alcNote', { water, minus: Math.round(alcoholEffect(abv)) }) : '']
@@ -65,7 +88,7 @@ const D = (id, cat, name, shape, color, water, ml, more = {}) => {
 };
 const USDA = 'USDA FoodData Central';
 
-export const DRINKS = [
+export const DRINKS: DrinkDef[] = [
   D('wasser', 'wasser', 'Wasser', 'glass', '#5BC8F5', 100, 250, { src: USDA }),
   D('sprudel', 'wasser', 'Sprudelwasser', 'glass', '#7FD3F7', 100, 250, { x: ['bubbles'], src: USDA }),
   D('wasser-flasche', 'wasser', 'Wasserflasche', 'bottle', '#5BC8F5', 100, 500, { src: USDA }),
@@ -123,7 +146,7 @@ export const DRINKS = [
 ];
 
 /** Defaults before the switch to water content (Nov 2026); entries saved with these get the new values. */
-export const OLD_DEFAULT_PCT = {
+export const OLD_DEFAULT_PCT: Record<string, number> = {
   wasser: 100, sprudel: 100, 'wasser-flasche': 100, 'tee-kamille': 100, 'tee-fenchel': 100, 'tee-frucht': 100, 'tee-kraeuter': 100,
   'tee-gruen': 90, 'tee-schwarz': 90, 'kaffee-schwarz': 80, 'kaffee-milch': 85, americano: 85, latte: 90, cappuccino: 85,
   espresso: 50, kakao: 90, matcha: 90, 'matcha-latte': 90, 'saft-apfel': 90, 'saft-orange': 90, 'schorle-apfel': 100,
@@ -133,33 +156,33 @@ export const OLD_DEFAULT_PCT = {
   shot: -316, 'shot-likoer': -158, milch: 110, smoothie: 80,
 };
 
-export const MILK_OPTIONS = [
+export const MILK_OPTIONS: MilkOption[] = ([
   { id: 'kuh', name: 'Kuhmilch' },
   { id: 'hafer', name: 'Hafermilch' },
-].map((o) => localize(o, 'milk', ['name']));
+] satisfies MilkOption[]).map((o: MilkOption) => localize(o, 'milk', ['name']));
 
-export const DEFAULT_QUICK = ['wasser', 'sprudel', 'tee-kraeuter', 'kaffee-milch', 'latte', 'schorle-apfel', 'bier'];
+export const DEFAULT_QUICK: string[] = ['wasser', 'sprudel', 'tee-kraeuter', 'kaffee-milch', 'latte', 'schorle-apfel', 'bier'];
 
 /* ------------------------------------------------------------------ drink icons */
 
-function mix(hex, other, t) {
-  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+function mix(hex: string, other: string, t: number): string {
+  const p = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const a = p(hex), b = p(other);
-  return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  return '#' + a.map((v, i) => Math.round(v + (b[i]! - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
-export const safeColor = (c) => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#5BC8F5');
+export const safeColor = (c: unknown): string => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#5BC8F5');
 
 const GL = '#E4F0F6';   // glass
 const GR = '#F4F9FC';   // glass rim
 
 /** Small flat drink illustration, 48x56. Only fixed shapes and validated colors, never user text. */
-export function drinkIcon(d) {
+export function drinkIconBody(d: IconSpec): string {
   const c = safeColor(d.color);
   const lt = mix(c, '#ffffff', 0.45), dk = mix(c, '#000000', 0.22);
-  const x = new Set(d.x || []);
+  const x = new Set<string>(d.x || []);
   let s = '';
-  const extras = (top, left, right) => {
+  const extras = (top: number, left: number, right: number): string => {
     let e = '';
     if (x.has('ice')) e += `<rect x="${left + 4}" y="${top + 3}" width="8" height="8" rx="2" fill="#fff" opacity=".7" transform="rotate(-12 ${left + 8} ${top + 7})"/><rect x="${left + 13}" y="${top + 6}" width="7" height="7" rx="2" fill="#fff" opacity=".6"/>`;
     if (x.has('bubbles')) e += `<circle cx="${left + 6}" cy="${top + 14}" r="1.6" fill="#fff" opacity=".85"/><circle cx="${left + 12}" cy="${top + 22}" r="1.2" fill="#fff" opacity=".8"/><circle cx="${right - 7}" cy="${top + 10}" r="1.4" fill="#fff" opacity=".8"/><circle cx="${right - 10}" cy="${top + 20}" r="1" fill="#fff" opacity=".7"/>`;
@@ -225,13 +248,13 @@ export function drinkIcon(d) {
         <path d="M11 13h26c-1 9-5 13.5-13 13.5S12 22 11 13Z" fill="${c}"/>
         <rect x="22.5" y="27" width="3" height="18" fill="${GL}"/><ellipse cx="24" cy="47" rx="10" ry="3" fill="${GL}"/>
         ${extras(13, 13, 35)}`;
-      return wrap(s);
+      return s;
     case 'flute':
       s = `<path d="M15 3h18l-2 25a7 7 0 0 1-14 0Z" fill="${GL}"/>
         <path d="M16 10h16l-1.5 18a6.5 6.5 0 0 1-13 0Z" fill="${c}"/>
         <rect x="22.8" y="34" width="2.4" height="12" fill="${GL}"/><ellipse cx="24" cy="48" rx="8" ry="2.5" fill="${GL}"/>
         ${extras(8, 14, 32)}`;
-      return wrap(s);
+      return s;
     case 'shot':
       s = `<path d="M13 18h22l-2.5 29a3 3 0 0 1-3 2.7h-11a3 3 0 0 1-3-2.7Z" fill="${GL}"/>
         <path d="M14.4 26h19.2l-1.8 20a2 2 0 0 1-2 1.8H18.2a2 2 0 0 1-2-1.8Z" fill="${c}"/>
@@ -250,33 +273,34 @@ export function drinkIcon(d) {
         <ellipse cx="24" cy="17" rx="13.6" ry="2.6" fill="${lt}"/>
         <ellipse cx="24" cy="9" rx="15" ry="2.5" fill="${GR}"/>
         ${extras(17, 11, 37)}`;
-      return wrap(s);
+      return s;
   }
-  return wrap(s);
+  return s;
 }
-const wrap = (s) => `<svg class="dicon" viewBox="0 0 48 56" aria-hidden="true">${s}</svg>`;
+/** The whole icon as markup (for the gallery); the app renders drinkIconBody inside its own <svg>. */
+export const drinkIcon = (d: IconSpec): string => `<svg class="dicon" viewBox="0 0 48 56" aria-hidden="true">${drinkIconBody(d)}</svg>`;
 
 /* ------------------------------------------------------------------ animals */
 // Each animal: `body` = white shapes forming the silhouette (used as a mask, strokes allowed),
 // `face(happy)` = details drawn on top. ViewBox 0 0 240 280, ground at ~y 268.
 // top/bottom = vertical range the water fills.
 
-const EYES = (lx, rx, y, happy) => happy
+const EYES = (lx: number, rx: number, y: number, happy: boolean): string => happy
   ? `<path class="ks" d="M${lx - 8} ${y + 2}q8 -10 16 0M${rx - 8} ${y + 2}q8 -10 16 0"/>`
   : `<ellipse class="k" cx="${lx}" cy="${y}" rx="7" ry="8.5"/><ellipse class="k" cx="${rx}" cy="${y}" rx="7" ry="8.5"/>
      <circle class="wt" cx="${lx + 2.5}" cy="${y - 3}" r="2.6"/><circle class="wt" cx="${rx + 2.5}" cy="${y - 3}" r="2.6"/>`;
-const BLUSH = (lx, rx, y) => `<ellipse class="pk" cx="${lx}" cy="${y}" rx="10" ry="5.5"/><ellipse class="pk" cx="${rx}" cy="${y}" rx="10" ry="5.5"/>`;
-const CATNOSE = (x, y) => `<path class="nose" d="M${x - 6} ${y}h12l-6 7Z"/><path class="ks thin" d="M${x} ${y + 7}q-5 8 -12 3M${x} ${y + 7}q5 8 12 3"/>`;
-const WHISKERS = (x, y, w = 26) => `<path class="ks whisk" d="M${x - 24} ${y}l-${w} -6M${x - 24} ${y + 7}l-${w} 2M${x + 24} ${y}l${w} -6M${x + 24} ${y + 7}l${w} 2"/>`;
+const BLUSH = (lx: number, rx: number, y: number): string => `<ellipse class="pk" cx="${lx}" cy="${y}" rx="10" ry="5.5"/><ellipse class="pk" cx="${rx}" cy="${y}" rx="10" ry="5.5"/>`;
+const CATNOSE = (x: number, y: number): string => `<path class="nose" d="M${x - 6} ${y}h12l-6 7Z"/><path class="ks thin" d="M${x} ${y + 7}q-5 8 -12 3M${x} ${y + 7}q5 8 12 3"/>`;
+const WHISKERS = (x: number, y: number, w = 26): string => `<path class="ks whisk" d="M${x - 24} ${y}l-${w} -6M${x - 24} ${y + 7}l-${w} 2M${x + 24} ${y}l${w} -6M${x + 24} ${y + 7}l${w} 2"/>`;
 
-const catHead = (cy) => `<ellipse cx="120" cy="${cy}" rx="64" ry="54"/>
+const catHead = (cy: number): string => `<ellipse cx="120" cy="${cy}" rx="64" ry="54"/>
   <path stroke-width="14" d="M66 ${cy - 12}L71 ${cy - 70}L112 ${cy - 44}Z"/><path stroke-width="14" d="M174 ${cy - 12}L169 ${cy - 70}L128 ${cy - 44}Z"/>`;
-const catFace = (cy, happy) => `
+const catFace = (cy: number, happy: boolean): string => `
   <path class="pk soft" d="M75 ${cy - 22}L77 ${cy - 58}L101 ${cy - 42}Z"/><path class="pk soft" d="M165 ${cy - 22}L163 ${cy - 58}L139 ${cy - 42}Z"/>
   ${EYES(97, 143, cy + 2, happy)}${BLUSH(80, 160, cy + 24)}${CATNOSE(120, cy + 15)}${WHISKERS(120, cy + 18)}`;
 
-function hedgehogSpikes() {
-  const pts = [];
+function hedgehogSpikes(): string {
+  const pts: string[] = [];
   const n = 15;
   for (let i = 0; i <= n * 2; i++) {
     const a = Math.PI - (i / (n * 2)) * Math.PI * 0.86 - 0.04;
@@ -287,7 +311,7 @@ function hedgehogSpikes() {
   return `<path d="M14 240L${pts.join('L')}L196 236Z"/>`;
 }
 
-export const ANIMALS = [
+export const ANIMALS: Animal[] = [
   {
     id: 'katze', name: 'Katze', desc: 'Deine treue Trinkkatze', top: 22, bottom: 272,
     body: `${catHead(100)}<ellipse cx="120" cy="160" rx="54" ry="52"/><ellipse cx="120" cy="208" rx="72" ry="60"/>
@@ -483,19 +507,19 @@ export const ANIMALS = [
 
 ANIMALS.forEach((a) => localize(a, 'animal', ['name', 'desc']));
 
-export const animalById = (id) => ANIMALS.find((a) => a.id === id) || ANIMALS[0];
+export const animalById = (id: string): Animal => ANIMALS.find((a) => a.id === id) || ANIMALS[0]!;
 
 const WAVE = 'M0 0Q30 -8 60 0T120 0T180 0T240 0T300 0T360 0T420 0T480 0V420H0Z';
 
 /** Water level (SVG y) for a fill fraction. */
-export function levelY(a, frac) {
+export function levelY(a: Pick<Animal, 'top' | 'bottom'>, frac: number): number {
   const f = Math.max(0, Math.min(1.08, frac));
   if (f <= 0) return a.bottom + 14;
   return a.bottom - (a.bottom - a.top + 12) * f;
 }
 
 /** Animal silhouette filled with water. `uid` keeps mask ids unique on a page. */
-export function animalSVG(a, frac, uid, { happy = false, bubbles = true } = {}) {
+export function animalSVG(a: Animal, frac: number, uid: number, { happy = false, bubbles = true }: { happy?: boolean; bubbles?: boolean } = {}): string {
   const m = `m-${a.id}-${uid}`;
   const bub = bubbles ? `<g class="bubbles"><circle cx="70" cy="40" r="4"/><circle cx="130" cy="70" r="3"/><circle cx="160" cy="30" r="5"/><circle cx="100" cy="90" r="2.5"/></g>` : '';
   return `<svg class="animal" viewBox="0 0 240 280" role="img" aria-label="${a.name}">

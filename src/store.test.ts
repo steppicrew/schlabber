@@ -1,0 +1,186 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import * as st from './store.ts';
+
+const KEY = 'schlabber.v1';
+
+/** Data as the plain-JS app wrote it (data version 1: before the water-based values). */
+const legacy = {
+  v: 1,
+  profile: { name: 'Mia', sex: 'w', age: 31, height: 168, weight: 60, activity: 1 },
+  goals: [{ from: '2026-11-01', ml: 2100 }],
+  entries: [
+    { id: 'aaaaaa01', day: '2026-11-02', d: 'kaffee-schwarz', n: 'Schwarzer Kaffee', t: new Date(2026, 10, 2, 9).getTime(), ml: 200, pct: 80, r: 1 },
+    { id: 'aaaaaa02', day: '2026-11-02', d: 'wasser', n: 'Wasser', t: new Date(2026, 10, 2, 10).getTime(), ml: 250, pct: 100 },
+    { id: 'aaaaaa03', day: '2026-11-02', d: 'unknown!', n: 'X', t: 1, ml: 1, pct: 1 },   // invalid drink id: dropped
+  ],
+  drinks: { quick: ['wasser', 'nope'], edits: { bier: { ml: 330 } }, custom: [], last: { wasser: { ml: 300 } } },
+  animals: { unlocked: ['katze', 'hase', 'einhorn-gibts-nicht'], active: 'hase', granted: 1 },
+  settings: { dayStart: 2, sound: false, lang: 'en', lastBackup: 0, dismissed: { backup: '2026-11' }, push: { on: true, id: 'x' } },
+  __proto__: { polluted: true },
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  st.load();
+  st.recordChanges();
+  st.takeChanges();
+});
+
+describe('persistence', () => {
+  it('loads data saved by the old app and migrates old default values', () => {
+    localStorage.setItem(KEY, JSON.stringify(legacy));
+    const s = st.load();
+    expect(s.v).toBe(2);
+    expect(s.entries.map((e) => e.id)).toEqual(['aaaaaa01', 'aaaaaa02']);
+    expect(s.entries[0]!.pct).toBe(99);          // coffee: old default 80 → water-based 99
+    expect(s.entries[1]!.r).toBe(1);             // missing rev defaults to 1
+    expect(s.drinks.quick).toEqual(['wasser']);
+    expect(s.drinks.edits).toEqual({ bier: { ml: 330 } });
+    expect(s.drinks.last.wasser).toEqual({ ml: 300, opt: undefined });
+    expect(s.animals).toEqual({ unlocked: ['katze', 'hase'], active: 'hase', granted: 1 });
+    expect(s.settings.dayStart).toBe(2);
+    expect(s.settings.lang).toBe('en');
+    expect(s.settings.push.on).toBe(false);     // no valid device id
+    // the migration is written back in the same format
+    expect(JSON.parse(localStorage.getItem(KEY)!).v).toBe(2);
+  });
+
+  it('keeps unknown junk and prototype keys out', () => {
+    localStorage.setItem(KEY, '{"v":2,"__proto__":{"x":1},"profile":{"name":"\\u0000Bo","constructor":1}}');
+    const s = st.load();
+    expect(s.profile?.name).toBe('Bo');
+    expect(({} as Record<string, unknown>).x).toBeUndefined();
+  });
+
+  it('starts fresh on broken data', () => {
+    localStorage.setItem(KEY, '{nope');
+    expect(st.load().profile).toBeNull();
+  });
+
+  it('saves every change and bumps rev', () => {
+    const rev = st.useData.getState().rev;
+    st.setProfile({ name: 'Ada', sex: 'm', age: 40, height: 180, weight: 80, activity: 2 }, 2500);
+    expect(st.useData.getState().rev).toBeGreaterThan(rev);
+    const saved = JSON.parse(localStorage.getItem(KEY)!);
+    expect(saved.profile.name).toBe('Ada');
+    expect(saved.goals).toEqual([{ from: st.today(), ml: 2500 }]);
+  });
+});
+
+describe('backup', () => {
+  it('round-trips through export and import without the reminder sign-up', () => {
+    st.addEntry({ d: 'wasser', ml: 250, day: st.today(), t: Date.now() });
+    const text = st.exportBackup();
+    const obj = JSON.parse(text);
+    expect(obj.app).toBe('schlabber');
+    expect(obj.data.settings.push).toBeUndefined();
+    localStorage.clear();
+    st.load();
+    expect(st.importBackup(text)).toBe(1);
+    expect(st.importBackup(text)).toBe(0);   // merging twice adds nothing
+  });
+
+  it('imports an old backup and migrates it', () => {
+    const n = st.importBackup(JSON.stringify({ app: 'schlabber', v: 1, data: legacy }));
+    expect(n).toBe(2);
+    expect(st.state().entries.find((e) => e.id === 'aaaaaa01')!.pct).toBe(99);
+    expect(st.state().profile?.name).toBe('Mia');
+  });
+
+  it('rejects what is not a Schlabber backup', () => {
+    expect(() => st.importBackup('{"app":"other","data":{}}')).toThrow();
+    expect(() => st.importBackup('nope')).toThrow();
+    expect(() => st.importBackup('x'.repeat(st.MAX_IMPORT + 1))).toThrow();
+  });
+});
+
+describe('entries', () => {
+  it('remembers the last choice per drink and lists recent drinks', () => {
+    const now = Date.now();
+    st.addEntry({ d: 'latte', ml: 400, day: st.today(), t: now - 2000, opt: 'hafer' });
+    st.addEntry({ d: 'wasser', ml: 300, day: st.today(), t: now - 1000, opt: 'hafer' });
+    expect(st.lastChoice('latte')).toEqual({ ml: 400, opt: 'hafer' });
+    expect(st.lastChoice('wasser')).toEqual({ ml: 300, opt: undefined });   // no milk for water
+    expect(st.recentDrinks(5).map((d) => d.id)).toEqual(['wasser', 'latte']);
+  });
+
+  it('counts hydration per day with the goal', () => {
+    const td = st.today();
+    st.setGoal(1000);
+    st.addEntry({ d: 'wasser', ml: 600, day: td, t: Date.now() });
+    expect(st.reached(td)).toBe(false);
+    st.addEntry({ d: 'wasser', ml: 400, day: td, t: Date.now() });
+    expect(st.totalOn(td)).toBe(1000);
+    expect(st.reached(td)).toBe(true);
+    expect(st.currentStreak()).toBe(1);
+  });
+
+  it('records every change with a rising revision, delete and undo included', () => {
+    const e = st.addEntry({ d: 'wasser', ml: 250, day: st.today(), t: Date.now() });
+    st.updateEntry(e.id, { ml: 300 });
+    const removed = st.removeEntry(e.id)!;
+    st.restoreEntry(removed);
+    expect(st.takeChanges().map((c) => [c.op, c.e.r])).toEqual([['upsert', 1], ['upsert', 2], ['delete', 3], ['upsert', 4]]);
+  });
+
+  it('earns a reward for every seven days in a row', () => {
+    st.setGoal(500);
+    for (let i = 0; i < 7; i++) {
+      const day = st.addDays(st.today(), -i);
+      st.addEntry({ d: 'wasser', ml: 500, day, t: st.parseKey(day).getTime() });
+    }
+    expect(st.history().longest).toBe(7);
+    expect(st.pendingRewards()).toBe(1);
+    const res = st.claimRandomReward();
+    expect(res.ok && res.id).toBeTruthy();
+    expect(st.pendingRewards()).toBe(0);
+  });
+});
+
+describe('drinks from other apps (ADX)', () => {
+  const op = (o: Partial<st.AdxOp>): st.AdxOp => ({ seq: 1, sender: 'de.beer', stream: 'drinks.beer', id: 'b1', rev: 1, op: 'upsert', at: Date.now(), ...o });
+
+  it('turns upserts into entries, updates them and deletes them', () => {
+    expect(st.applyAdx([op({ sub: 'pils', value: 2 })], () => ({ d: 'bier', ml: 500 }))).toBe(1);
+    let e = st.state().entries[0]!;
+    expect(e).toMatchObject({ d: 'bier', ml: 1000, src: { a: 'de.beer', s: 'drinks.beer', i: 'b1', u: 'pils', v: 2 } });
+    expect(st.useData.getState().fx).toBe('quiet');
+    st.applyAdx([op({ sub: 'pils', value: 1, rev: 2 })], () => ({ d: 'bier', ml: 500 }));
+    e = st.state().entries[0]!;
+    expect(e.ml).toBe(500);
+    expect(e.r).toBe(2);
+    st.applyAdx([op({ op: 'delete', rev: 3 })], () => ({ d: 'bier', ml: 500 }));
+    expect(st.state().entries).toHaveLength(0);
+  });
+
+  it('takes a total amount or the volume attr over the per-unit amount', () => {
+    st.applyAdx([op({ id: 'q', value: 330 })], () => ({ d: 'bier', ml: 500, total: 330 }));
+    st.applyAdx([op({ id: 'v', value: 1, attrs: { 'intake.volume_ml': 400 } })], () => ({ d: 'bier', ml: 500 }));
+    expect(st.state().entries.map((e) => e.ml).sort()).toEqual([330, 400]);
+  });
+
+  it('never brings back an entry deleted here, unless it is restored', () => {
+    st.applyAdx([op({})], () => ({ d: 'bier', ml: 500 }));
+    const removed = st.removeEntry(st.state().entries[0]!.id)!;
+    expect(st.state().adx.gone).toEqual(['de.beer|drinks.beer|b1']);
+    st.applyAdx([op({ rev: 5 })], () => ({ d: 'bier', ml: 500 }));
+    expect(st.state().entries).toHaveLength(0);
+    st.restoreEntry(removed);
+    expect(st.state().adx.gone).toEqual([]);
+    expect(st.state().entries).toHaveLength(1);
+  });
+
+  it('remaps received entries when the user picks another drink', () => {
+    st.applyAdx([op({ sub: 'pils' })], () => ({ d: 'bier', ml: 500 }));
+    st.setAdxMap('de.beer', 'drinks.beer', 'pils', { d: 'radler', ml: 330 });
+    expect(st.state().entries[0]).toMatchObject({ d: 'radler', ml: 330 });
+    expect(st.adxMap('de.beer', 'drinks.beer', 'pils')).toEqual({ d: 'radler', ml: 330 });
+  });
+});
+
+describe('goal', () => {
+  it('recommends a goal from the profile', () => {
+    expect(st.calcGoal({ sex: 'm', age: 30, height: 180, weight: 80, activity: 1 })).toBe(2500);
+    expect(st.calcGoal({ sex: 'w', age: 20, height: 150, weight: 40, activity: 0 })).toBe(1500);
+  });
+});

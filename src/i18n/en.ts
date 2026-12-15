@@ -1,9 +1,10 @@
-// English. Same keys as de.js; a missing key falls back to German. Values may hold trusted markup (<b>).
+// English. Same keys as de.ts; a missing key falls back to German. Values may hold trusted markup (<b>).
+import type { Catalogue } from './types.ts';
 const USDA = 'USDA FoodData Central';
-const CALC = (s) => `calculated: ${s}`;
-const SUGAR = (g) => `calculated from approx. ${g} g sugar/100 ml`;
+const CALC = (s: string): string => `calculated: ${s}`;
+const SUGAR = (g: string | number): string => `calculated from approx. ${g} g sugar/100 ml`;
 
-export default {
+const en: Catalogue = {
   'common.close': 'Close',
   'common.back': 'Back',
   'common.save': 'Save',
@@ -478,3 +479,4 @@ export default {
   'animal.frosch': 'Frog',
   'animal.frosch.desc': 'Croaks for water',
 };
+export default en;

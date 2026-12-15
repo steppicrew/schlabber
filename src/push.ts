@@ -1,28 +1,32 @@
-// Reminders via Web Push (in the Android app: local notifications, see remind-native.js). The server only learns: push address, time zone, reminder window and
-// whether today's goal is reached. Amounts and names stay on the phone: the service worker reads
-// them from IndexedDB (snapshot below) and writes the notification text itself.
-import * as st from './store.js';
-import { isNative } from './native.js';
-import { locale, t as tr } from './i18n.js';
-import * as local from './remind-native.js';
+// Reminders via Web Push (in the Android app: local notifications, see remind-native.ts). The server
+// only learns: push address, time zone, reminder window and whether today's goal is reached. Amounts
+// and names stay on the phone: the service worker reads them from IndexedDB (snapshot below) and
+// writes the notification text itself.
+import * as st from './store.ts';
+import { isNative } from './native.ts';
+import { locale, t as tr } from './i18n/index.ts';
+import * as local from './remind-native.ts';
 
-const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-const standalone = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+export type PushState = 'ok' | 'denied' | 'needs-homescreen' | 'unsupported';
 
-/** 'ok' | 'denied' | 'needs-homescreen' | 'unsupported' */
-export function pushState() {
+const supported = (): boolean => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const standalone = (): boolean => (navigator as Navigator & { standalone?: boolean }).standalone === true
+  || window.matchMedia('(display-mode: standalone)').matches;
+
+export function pushState(): PushState {
   if (isNative()) return local.pushState();
   if (!supported()) return /iPhone|iPad/.test(navigator.userAgent) && !standalone() ? 'needs-homescreen' : 'unsupported';
   if (Notification.permission === 'denied') return 'denied';
   return 'ok';
 }
 
-async function api(body) {
+interface ApiBody { action: string; [k: string]: unknown }
+async function api(body: ApiBody): Promise<Record<string, unknown>> {
   const r = await fetch('api/push', {
     method: 'POST', credentials: 'same-origin', cache: 'no-store',
     headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   });
-  const data = await r.json().catch(() => ({}));
+  const data = (await r.json().catch(() => ({}))) as Record<string, unknown>;
   if (!r.ok) {
     if (r.status === 429) throw new Error(tr('errors.tooMany'));
     const detail = [data.error, data.status, data.reason].filter(Boolean).join(' ');
@@ -30,17 +34,17 @@ async function api(body) {
   }
   return data;
 }
-const b64uToBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
-const swReady = () => Promise.race([navigator.serviceWorker.ready,
-  new Promise((_, rej) => setTimeout(() => rej(new Error(tr('errors.notReady'))), 8000))]);
+const b64uToBytes = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const swReady = (): Promise<ServiceWorkerRegistration> => Promise.race([navigator.serviceWorker.ready,
+  new Promise<never>((_, rej) => setTimeout(() => rej(new Error(tr('errors.notReady'))), 8000))]);
 
-export async function enable() {
+export async function enable(): Promise<void> {
   if (isNative()) return local.enable();
   if (pushState() !== 'ok') throw new Error(tr('errors.noNotif'));
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') throw new Error(tr('errors.notAllowed'));
   const reg = await swReady();
-  const { key } = await fetch('api/push', { cache: 'no-store', credentials: 'same-origin' }).then((r) => r.json());
+  const { key } = (await fetch('api/push', { cache: 'no-store', credentials: 'same-origin' }).then((r) => r.json())) as { key?: string };
   if (!key) throw new Error(tr('errors.noServer'));
   let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(key) });
@@ -49,7 +53,7 @@ export async function enable() {
   await sync(true);
 }
 
-export async function disable() {
+export async function disable(): Promise<void> {
   if (isNative()) return local.disable();
   const p = st.state().settings.push;
   st.setPush({ on: false, sent: '' });
@@ -57,11 +61,14 @@ export async function disable() {
   if (p.id) await api({ action: 'delete', id: p.id }).catch(() => {});
 }
 
-export const sendTest = () => (isNative() ? local.sendTest() : api({ action: 'test', id: st.state().settings.push.id }));
+export const sendTest = async (): Promise<void> => {
+  if (isNative()) return local.sendTest();
+  await api({ action: 'test', id: st.state().settings.push.id });
+};
 
 let busy = false;
 /** Tells the server the current window and whether today's goal is reached (only when something changed). */
-export async function sync(force = false) {
+export async function sync(force = false): Promise<void> {
   if (isNative()) return local.sync(force);
   const p = st.state().settings.push;
   if (!p.on || !supported() || busy) return;
@@ -79,8 +86,9 @@ export async function sync(force = false) {
   } finally { busy = false; }
 }
 
-/* ---------- local snapshot for the service worker (never leaves the phone) */
-function idb() {
+/* ---------- local snapshot for the service worker (never leaves the phone); read in sw.ts */
+export interface Snapshot { date: string; total: number; goal: number; name: string; dayStart: number; lang: string }
+function idb(): Promise<IDBDatabase> {
   return new Promise((res, rej) => {
     const r = indexedDB.open('schlabber-sw', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('kv');
@@ -89,17 +97,22 @@ function idb() {
   });
 }
 let last = '';
-export async function snapshot() {
+export async function snapshot(): Promise<void> {
   if (isNative()) return local.snapshot();
   const s = st.state();
   if (!s.settings.push.on) return;
   const t = st.today();
-  const snap = { date: t, total: st.totalOn(t), goal: st.goalOn(t), name: s.profile?.name || '', dayStart: s.settings.dayStart, lang: locale() };
+  const snap: Snapshot = { date: t, total: st.totalOn(t), goal: st.goalOn(t), name: s.profile?.name || '', dayStart: s.settings.dayStart, lang: locale() };
   const json = JSON.stringify(snap);
   if (json === last) return;
   try {
     const db = await idb();
-    await new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(snap, 'today'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    await new Promise<void>((res, rej) => {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(snap, 'today');
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
     db.close();
     last = json;
   } catch { /* private mode: notification falls back to a generic text */ }

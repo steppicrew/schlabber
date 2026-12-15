@@ -2,4 +2,4 @@
 export const CONFIG = Object.freeze({
   contact: 'schlabber@steppicrew.de',
   privacy: 'https://steppicrew.github.io/schlabber-privacy/',
-});
+} as const);

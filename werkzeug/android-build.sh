@@ -38,6 +38,8 @@ VERSION="$(node -p "require('./package.json').version")"
 CODE="$(node -p "require('./package.json').androidVersionCode")"
 echo "Schlabber $VERSION (versionCode $CODE), ADX $ADX_COMMIT"
 
+[ -d node_modules/vite ] || npm ci --no-audit --no-fund --ignore-scripts
+npm run --silent build   # typecheck + Vite into dist/, the web part Capacitor copies into the app
 npx cap sync android
 cd android
 case "$TARGET" in

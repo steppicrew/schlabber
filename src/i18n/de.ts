@@ -1,6 +1,8 @@
-// Deutsch – the original texts. Values may hold trusted markup (<b>), filled in through th() in app.js.
+// Deutsch – the original texts. Values may hold trusted markup (<b>), filled in through th() (src/lib/format.ts).
 // A value object { one, other } is a plural chosen by vars.n.
-export default {
+import type { Catalogue } from './types.ts';
+
+const de: Catalogue = {
   'common.close': 'Schließen',
   'common.back': 'Zurück',
   'common.save': 'Speichern',
@@ -318,3 +320,4 @@ export default {
   'errors.name': 'Bitte einen Namen eingeben.',
   'errors.fileTooBig': 'Die Datei ist zu groß (max. 2 MB).',
 };
+export default de;

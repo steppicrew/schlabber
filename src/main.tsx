@@ -1,0 +1,47 @@
+import { createRoot } from 'react-dom/client';
+import './app.css';
+import * as st from './store.ts';
+import * as push from './push.ts';
+import * as adx from './adx.ts';
+import { isNative } from './native.ts';
+import { t } from './i18n/index.ts';
+import { toast, useUi } from './ui.ts';
+import { App } from './App.tsx';
+
+st.load();
+useUi.setState({ day: st.today() });
+
+// Reminders: keep the local snapshot fresh and tell the server when today's goal is reached.
+const pushTick = (): void => { void push.snapshot(); push.sync().catch(() => {}); };
+st.onChange(pushTick);
+
+createRoot(document.getElementById('app')!).render(<App />);
+pushTick();
+
+// Drinks from other apps (Android app only); they arrive without the count-up (saved quietly).
+adx.startAdx(() => {});
+
+// A new day at midnight or when coming back to the app: the home screen jumps to the new day.
+const tick = (): void => {
+  const d = st.today();
+  if (d !== useUi.getState().day) { st.useData.setState({ fx: 'quiet' }); useUi.setState({ day: d }); }
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); pushTick(); } });
+setInterval(tick, 60000);
+
+// Service worker: offline + update hint.
+// Also on localhost:8766 = dev/serve.py --dist, to test the offline mode locally.
+// Not in the Android app: its files ship inside the APK, an update is a new APK.
+if (!isNative() && 'serviceWorker' in navigator && (location.protocol === 'https:' || (location.hostname === 'localhost' && location.port === '8766'))) {
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    const ask = (w: ServiceWorker): void => toast(t('update.available'), { label: t('update.reload'), fn: () => w.postMessage('skip') }, 15000);
+    if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(w); });
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
+}

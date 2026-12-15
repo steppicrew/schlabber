@@ -4,15 +4,40 @@
   "version": "1.0.0",
   "androidVersionCode": 1,
   "type": "module",
-  "description": "Server-Teil der Web-Erinnerungen (Netlify Functions) und Android-Hülle (Capacitor). Die Web-App selbst hat keine Abhängigkeiten.",
+  "description": "Schlabber: Web-App (React, TypeScript, Vite), Server-Teil der Web-Erinnerungen (Netlify Functions) und Android-Hülle (Capacitor).",
   "dependencies": {
     "@capacitor/android": "7.6.8",
     "@capacitor/core": "7.6.8",
     "@capacitor/local-notifications": "7.0.7",
-    "@netlify/blobs": "11.1.4"
+    "@netlify/blobs": "11.1.4",
+    "clsx": "2.1.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "zustand": "5.0.8"
   },
   "devDependencies": {
     "@capacitor/cli": "7.6.8",
-    "googleapis": "176.0.0"
+    "@eslint/js": "9.39.0",
+    "@types/node": "22.18.12",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.1",
+    "@vitejs/plugin-react": "5.0.4",
+    "eslint": "9.39.0",
+    "eslint-plugin-react-hooks": "7.0.0",
+    "globals": "16.5.0",
+    "googleapis": "176.0.0",
+    "jsdom": "27.0.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.46.2",
+    "vite": "7.1.12",
+    "vite-plugin-pwa": "1.0.3",
+    "vitest": "3.2.4"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run"
   }
 }

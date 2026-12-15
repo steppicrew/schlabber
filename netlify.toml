@@ -1,4 +1,4 @@
-# Used by werkzeug/deploy.py (netlify build/deploy run in this folder). dist/ is built from app/ by
+# Used by werkzeug/deploy.py (netlify build/deploy run in this folder). dist/ is built (npm run build) by
 # deploy.py itself, so Netlify must not run any build command of its own.
 [build]
   command = "true"
