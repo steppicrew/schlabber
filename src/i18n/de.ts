@@ -358,7 +358,7 @@ const de: Catalogue = {
   'tour.settings.t': 'Einstellungen',
   'tour.settings.b': 'Profil und Tagesziel, Erinnerungen, Sprache und die Sicherung deiner Daten. Deine Daten bleiben nur auf diesem Gerät.',
   'tour.settingsApp.t': 'Einstellungen',
-  'tour.settingsApp.b': 'Profil und Tagesziel, Erinnerungen und die Sicherung. Unter „Andere Apps“ kannst du Getränke etwa vom Bierzähler empfangen und an Kladde senden. Deine Daten bleiben auf deinem Handy.',
+  'tour.settingsApp.b': 'Profil und Tagesziel, Erinnerungen und die Sicherung. Unter „Andere Apps“ kannst du Getränke etwa vom Bierzähler empfangen und an Kladde senden, und deine Trinkmenge auf Wunsch in Health Connect schreiben. Deine Daten bleiben auf deinem Handy.',
   'tour.done.t': 'Fertig – Prost! 🐾',
   'tour.done.b': 'Viel Spaß beim Schlabbern. Den Rundgang findest du jederzeit wieder in den Einstellungen.',
 };

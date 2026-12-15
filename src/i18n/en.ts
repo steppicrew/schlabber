@@ -517,7 +517,7 @@ const en: Catalogue = {
   'tour.settings.t': 'Settings',
   'tour.settings.b': 'Profile and daily goal, reminders, language and backing up your data. Your data stays on this device only.',
   'tour.settingsApp.t': 'Settings',
-  'tour.settingsApp.b': 'Profile and daily goal, reminders and backups. Under “Other apps” you can receive drinks, e.g. from the beer counter, and send them to Kladde. Your data stays on your phone.',
+  'tour.settingsApp.b': 'Profile and daily goal, reminders and backups. Under “Other apps” you can receive drinks, e.g. from the beer counter, and send them to Kladde, and you can write your hydration to Health Connect. Your data stays on your phone.',
   'tour.done.t': 'Done – cheers! 🐾',
   'tour.done.b': 'Enjoy Schlabber. You’ll find the tour again any time in the settings.',
 };
