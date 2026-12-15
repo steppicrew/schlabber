@@ -1,0 +1,21 @@
+include ':app'
+
+// ADX (App Data Exchange) is built from source, from the checkout shared with
+// the beer counter and Kladde; Gradle substitutes it for de.steppicrew.adx:*.
+// Where it lives comes from ADX_DIR in the environment or in the repo's .env;
+// the default is the sibling checkout ../android-apx. Relative paths count
+// from the repo root.
+def adxDir = System.getenv('ADX_DIR')
+if (!adxDir) {
+    def env = new File(rootDir, '../.env')
+    if (env.isFile()) {
+        def line = env.readLines()*.trim().find { it.startsWith('ADX_DIR=') }
+        if (line) adxDir = line.substring('ADX_DIR='.length()).replaceAll(/^["']|["']$/, '')
+    }
+}
+adxDir = (adxDir ?: '../android-apx').replace('$HOME', System.getProperty('user.home'))
+includeBuild(adxDir.startsWith('/') ? adxDir : new File(rootDir.parentFile, adxDir).canonicalPath)
+include ':capacitor-cordova-android-plugins'
+project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
+
+apply from: 'capacitor.settings.gradle'

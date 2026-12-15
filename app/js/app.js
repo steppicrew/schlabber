@@ -2,6 +2,7 @@
 import { ANIMALS, CATEGORIES, COLORS, MILK_OPTIONS, SHAPES, SHAPE_NAMES, alcoholPct, animalById, animalSVG, drinkIcon, levelY } from './data.js';
 import * as st from './store.js';
 import * as push from './push.js';
+import { isNative } from './native.js';
 import { $, $$, ICON, blub, celebrate, closeSheet, confetti, countTo, fmt, html, liters, ml, openSheet, pctTxt, raw, setHTML, sheetBody, signed, toast } from './ui.js';
 
 const app = $('#app');
@@ -857,7 +858,8 @@ setInterval(tick, 60000);
 
 // Service worker: offline + update hint.
 // Also on localhost:8766 = dev/serve.py --dist, to test the offline mode locally.
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || (location.hostname === 'localhost' && location.port === '8766'))) {
+// Not in the Android app: its files ship inside the APK, an update is a new APK.
+if (!isNative() && 'serviceWorker' in navigator && (location.protocol === 'https:' || (location.hostname === 'localhost' && location.port === '8766'))) {
   navigator.serviceWorker.register('sw.js').then((reg) => {
     const ask = (w) => toast('Neue Version verfügbar', { label: 'Aktualisieren', fn: () => w.postMessage('skip') }, 15000);
     if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);

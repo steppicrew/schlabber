@@ -1,0 +1,11 @@
+{
+  "appId": "de.steppicrew.schlabber",
+  "appName": "Schlabber",
+  "webDir": "app",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Schlabber</string>
+    <string name="title_activity_main">Schlabber</string>
+    <string name="package_name">de.steppicrew.schlabber</string>
+    <string name="custom_url_scheme">de.steppicrew.schlabber</string>
+</resources>

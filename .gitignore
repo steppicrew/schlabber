@@ -3,6 +3,7 @@ werkzeug/zugang.txt
 werkzeug/push-keys.json
 netlify/lib/token.js
 .env*
+!.env.example
 
 # Erzeugtes
 dist/
