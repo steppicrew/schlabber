@@ -59,13 +59,15 @@ Voraussetzungen: Node.js 22, JDK 21, Android SDK, der ADX-Quellcode als Nachbar-
 
 ```bash
 cp .env.example .env                       # Werkzeuge, Kontakt, Links (siehe Kommentare dort)
-python3 -I werkzeug/konfig.py              # PRIVACY.md und app/js/config.js aus .env erzeugen
+python3 -I werkzeug/konfig.py              # Datenschutzseite und app/js/config.js aus .env erzeugen
 npm ci --ignore-scripts
 npx cap sync android
 (set -a; . ./.env; set +a; cd android && ./gradlew assembleDebug)   # → [D] Schlabber, Paket ….debug
 ```
 
-Datenschutzerklärung: [PRIVACY.md](PRIVACY.md) (erzeugt aus `werkzeug/privacy.template.md`).
+Datenschutzerklärung: öffentlich unter https://steppicrew.github.io/schlabber-privacy/ (dieses Repo ist privat),
+Kopie in [PRIVACY.md](PRIVACY.md). Beide erzeugt `werkzeug/konfig.py` aus `werkzeug/privacy.template.md`; die
+öffentliche Seite landet in `PRIVACY_PAGE_DIR` und wird dort committet und gepusht.
 
 ## Sicherheit
 

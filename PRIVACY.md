@@ -70,9 +70,7 @@ gespeichert hat. In der App löscht „Alle Daten löschen“ ebenfalls alles.
 
 Sollte die App deine Daten je anders verarbeiten, steht es zuerst hier, mit neuem Datum.
 
-## Quellcode und Kontakt
-
-Der Quellcode ist öffentlich, jede Aussage hier lässt sich prüfen: https://github.com/zissis2019/schlabber/tree/android
+## Kontakt
 
 Fragen bitte per E-Mail an schlabber@steppicrew.de.
 
@@ -146,8 +144,6 @@ Uninstalling the app, or clearing its storage in Android's settings, deletes eve
 
 If the app ever handles your data differently, this page will say so first, with a new date.
 
-## Source and contact
-
-The source code is public, so every claim on this page can be checked: https://github.com/zissis2019/schlabber/tree/android
+## Contact
 
 Questions can be sent by email to schlabber@steppicrew.de.

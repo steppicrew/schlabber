@@ -68,9 +68,7 @@ gespeichert hat. In der App löscht „Alle Daten löschen“ ebenfalls alles.
 
 Sollte die App deine Daten je anders verarbeiten, steht es zuerst hier, mit neuem Datum.
 
-## Quellcode und Kontakt
-
-Der Quellcode ist öffentlich, jede Aussage hier lässt sich prüfen: {{SOURCE_URL}}
+## Kontakt
 
 Fragen bitte per E-Mail an {{CONTACT_EMAIL}}.
 
@@ -144,8 +142,6 @@ Uninstalling the app, or clearing its storage in Android's settings, deletes eve
 
 If the app ever handles your data differently, this page will say so first, with a new date.
 
-## Source and contact
-
-The source code is public, so every claim on this page can be checked: {{SOURCE_URL}}
+## Contact
 
 Questions can be sent by email to {{CONTACT_EMAIL}}.
