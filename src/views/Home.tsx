@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type JSX } from 'react';
+import { useEffect, useLayoutEffect, useRef, type JSX } from 'react';
 import clsx from 'clsx';
 import { animalById } from '../data.ts';
 import * as st from '../store.ts';
@@ -29,6 +29,9 @@ function Amount({ total, animate, delay }: { total: number; animate: boolean; de
   }, [total, animate, delay]);
   return <div className={clsx('amount', total < 0 && 'neg')} id="amt"><span id="amtn" ref={ref} /><small>ml</small></div>;
 }
+
+/** How many of the last added drinks lead the drink bar. */
+const RECENT = 4;
 
 /** Which reminders the home screen shows now: add yesterday's drinks (mornings), make a backup (monthly). */
 function banners(td: string, pending: number): { y: string; forgot: boolean; month: string; backupDue: boolean } {
@@ -61,9 +64,18 @@ export function Home(): JSX.Element {
   const { y, forgot, month, backupDue } = banners(td, pending);
   const dismiss = (k: string, v: string): void => st.dismiss(k, v);
 
-  // quick bar: the chosen drinks, then up to three recently drunk ones that aren't among them
-  const q = st.quickDrinks();
-  const recent = st.recentDrinks(10).filter((d) => !q.some((x) => x.id === d.id)).slice(0, 3);
+  // drink bar: the last four added, newest first, then the favourites (★ in the drink list) not among them
+  const recent = st.recentDrinks(RECENT);
+  const q = st.quickDrinks().filter((d) => !recent.some((x) => x.id === d.id));
+  // a newly added drink leads the bar: scroll back to it (e.g. after "all drinks" at the far end)
+  const bar = useRef<HTMLElement>(null);
+  const first = recent[0]?.id;
+  const shownFirst = useRef(first);
+  useEffect(() => {
+    if (first === shownFirst.current) return;
+    shownFirst.current = first;
+    bar.current?.scrollTo({ left: 0, behavior: 'smooth' });
+  }, [first]);
   const tile = (d: st.Drink, isRecent: boolean): JSX.Element => (
     <button key={(isRecent ? 'r-' : 'q-') + d.id} className={clsx('qd', isRecent && 'recent')} onClick={() => openAdd(d.id)}
       aria-label={isRecent ? t('home.recent', { name: d.name }) : undefined}>
@@ -102,8 +114,8 @@ export function Home(): JSX.Element {
         )}
         {st.saveProblem() && <div className="banner"><span className="b-ico">⚠️</span><span>{t('home.saveProblem')}</span></div>}
       </div>
-      <nav className="quick" id="quick" aria-label={t('home.drinks')}>
-        {q.map((d) => tile(d, false))}{recent.map((d) => tile(d, true))}
+      <nav className="quick" id="quick" ref={bar} aria-label={t('home.drinks')}>
+        {recent.map((d) => tile(d, true))}{recent.length > 0 && q.length > 0 && <span className="qd-sep" aria-hidden="true" />}{q.map((d) => tile(d, false))}
         <button className="qd more" id="quick-more" onClick={() => openCatalog()}><span className="ic"><span className="circle">＋</span></span><span className="nm">{t('home.allDrinks')}</span></button>
       </nav>
     </section>

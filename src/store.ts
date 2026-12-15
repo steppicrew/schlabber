@@ -35,7 +35,8 @@ export interface Entry {
 }
 export interface CustomDrink { id: string; name: string; cat: string; shape: Shape; color: string; pct: number; ml: number; abv?: number }
 export interface DrinkEdit { pct?: number; ml?: number }
-export interface LastChoice { ml: number; opt?: MilkId }
+/** What was chosen for a drink last time; at = when it was last added from this app (ms), for the drink bar. */
+export interface LastChoice { ml: number; opt?: MilkId; at?: number }
 export interface AdxMapping { d: string; ml: number }
 export interface PushSettings { on: boolean; id: string; from: number; to: number; every: number; sent: string }
 export interface Settings {
@@ -207,7 +208,7 @@ export function sanitize(input: unknown): Data {
     if (plain(d.last)) {
       for (const [id, l] of Object.entries(d.last).slice(0, 300)) {
         if (!idOk(id) || !known(id) || !plain(l)) continue;
-        out.drinks.last[id] = { ml: int(l.ml, 10, 3000, 250), opt: milk(l.opt) };
+        out.drinks.last[id] = { ml: int(l.ml, 10, 3000, 250), opt: milk(l.opt), at: typeof l.at === 'number' && l.at > 0 ? l.at : undefined };
       }
     }
     if (Array.isArray(d.quick)) {
@@ -494,28 +495,31 @@ export function addEntry({ d, ml, day, t: at, opt }: { d: string; ml: number; da
   if (!dr) throw new Error(t('errors.unknownDrink'));
   const e: Entry = { id: newId(), day, d, n: dr.name, t: at, ml: Math.round(ml), pct: dr.pct, opt: dr.milk ? opt : undefined, r: 1 };
   S.entries.push(e);
-  remember(e);
+  remember(e, true);
   changed('upsert', e);
   S.entries.sort((x, y) => x.t - y.t);
   save();
   return e;
 }
-/** The drinks last drunk here, newest first, each once; entries from other apps don't count. */
+/** The drinks last added here, newest first, each once; entries from other apps don't count.
+ *  Ordered by when they were added (LastChoice.at); data from before that is ordered by drink time. */
 export function recentDrinks(n: number): Drink[] {
-  const out: Drink[] = [], seen = new Set<string>();
-  for (let i = S.entries.length - 1; i >= 0 && out.length < n; i--) {
+  const ids = Object.entries(S.drinks.last).filter(([, l]) => l.at).sort(([, a], [, b]) => b.at! - a.at!).map(([id]) => id);
+  for (let i = S.entries.length - 1; i >= 0 && ids.length < n + 20; i--) {
     const e = S.entries[i]!;
-    if (e.src || seen.has(e.d)) continue;
-    seen.add(e.d);
-    const d = drink(e.d);
-    if (d) out.push(d);
+    if (!e.src && !ids.includes(e.d)) ids.push(e.d);
   }
-  return out;
+  return ids.map(drink).filter((d): d is Drink => !!d).slice(0, n);
 }
 
 /** What was chosen for a drink last time, or null: the add sheet starts from it. */
 export const lastChoice = (id: string): LastChoice | null => S.drinks.last[id] || null;
-function remember(e: Entry): void { S.drinks.last[e.d] = { ml: e.ml, opt: e.opt }; }
+/** picked: added just now (not an edit of an older entry), which moves the drink to the front of the drink bar */
+function remember(e: Entry, picked = false): void {
+  // strictly after the previous pick, so two adds within one millisecond keep their order
+  const at = picked ? Math.max(Date.now(), ...Object.values(S.drinks.last).map((l) => (l.at ?? 0) + 1)) : S.drinks.last[e.d]?.at;
+  S.drinks.last[e.d] = { ml: e.ml, opt: e.opt, at };
+}
 
 export function updateEntry(id: string, patch: Partial<Pick<Entry, 'ml' | 'opt' | 'day' | 't'>>): void {
   const e = S.entries.find((x) => x.id === id);

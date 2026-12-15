@@ -99,9 +99,18 @@ describe('entries', () => {
     const now = Date.now();
     st.addEntry({ d: 'latte', ml: 400, day: st.today(), t: now - 2000, opt: 'hafer' });
     st.addEntry({ d: 'wasser', ml: 300, day: st.today(), t: now - 1000, opt: 'hafer' });
-    expect(st.lastChoice('latte')).toEqual({ ml: 400, opt: 'hafer' });
-    expect(st.lastChoice('wasser')).toEqual({ ml: 300, opt: undefined });   // no milk for water
+    expect(st.lastChoice('latte')).toMatchObject({ ml: 400, opt: 'hafer' });
+    expect(st.lastChoice('wasser')).toMatchObject({ ml: 300, opt: undefined });   // no milk for water
     expect(st.recentDrinks(5).map((d) => d.id)).toEqual(['wasser', 'latte']);
+  });
+  it('lists drinks by when they were added, not by when they were drunk', () => {
+    const now = Date.now();
+    st.addEntry({ d: 'wasser', ml: 300, day: st.today(), t: now - 1000 });
+    st.addEntry({ d: 'bier', ml: 500, day: st.addDays(st.today(), -1), t: now - 864e5 });   // added later, for yesterday
+    expect(st.recentDrinks(2).map((d) => d.id)).toEqual(['bier', 'wasser']);
+    const old = st.state().entries.find((e) => e.d === 'wasser')!;
+    st.updateEntry(old.id, { ml: 250 });   // editing an old entry does not move it forward
+    expect(st.recentDrinks(2).map((d) => d.id)).toEqual(['bier', 'wasser']);
   });
 
   it('counts hydration per day with the goal', () => {
