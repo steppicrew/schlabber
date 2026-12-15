@@ -1,0 +1,9 @@
+{
+  "name": "schlabber",
+  "private": true,
+  "type": "module",
+  "description": "Server-Teil der Erinnerungen (Netlify Functions). Die App selbst hat keine Abhängigkeiten.",
+  "dependencies": {
+    "@netlify/blobs": "11.1.4"
+  }
+}

@@ -1,0 +1,13 @@
+# Geheimnisse – nie ins Repo
+werkzeug/zugang.txt
+werkzeug/push-keys.json
+netlify/lib/token.js
+.env*
+
+# Erzeugtes
+dist/
+.netlify/
+node_modules/
+__pycache__/
+.DS_Store
+werkzeug/netlify-site.json

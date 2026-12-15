@@ -1,0 +1,11 @@
+# Used by werkzeug/deploy.py (netlify build/deploy run in this folder). dist/ is built from app/ by
+# deploy.py itself, so Netlify must not run any build command of its own.
+[build]
+  command = "true"
+  publish = "dist"
+  edge_functions = "netlify/edge-functions"
+
+# Reminders: /api/push (sign-up, behind the access gate) and push-tick (every 15 minutes).
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

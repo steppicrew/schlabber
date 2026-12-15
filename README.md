@@ -1,0 +1,59 @@
+# Schlabber 🐾 – die Trinkkatze
+
+Private Web-App (PWA) zum Trinken-Tracken für iPhone und Android: Eine Katze füllt sich mit allem, was
+du trinkst. Ziel erreicht → Katze glücklich. Eine Woche am Stück → Geschenk mit einem
+Überraschungs-Tier (18 Tiere).
+
+<img src="app/icons/icon-512.png" width="120" alt="App-Icon: Katze mit Limo">
+
+## Funktionen
+
+- **Tagesziel** aus Geschlecht, Alter, Größe, Gewicht und Aktivität
+- **46 Getränke** mit belegtem Wassergehalt (USDA FoodData Central bzw. Etikett), Alkohol zieht Wasser ab,
+  eigene Getränke möglich
+- **Nachtragen** für vergangene Tage, Einträge bearbeiten/löschen, „Neuer Tag beginnt um“ für Nachteulen
+- **Serien und Belohnungen**: zufälliges Tier pro voller Woche, gesperrte Tiere bleiben verschwommen
+- **Rückblick**: Kalender, Tage/Wochen/Monate, volle Wochen, längste Serie
+- **Erinnerungen** per Web Push, datensparsam (der Server kennt nur die Uhrzeiten)
+- **Offline** nach dem ersten Öffnen, Dunkelmodus, Sicherung per Datei
+
+Alle Trinkdaten bleiben auf dem jeweiligen Gerät. Details: [PRD.md](PRD.md) · Bedienung: [ANLEITUNG.md](ANLEITUNG.md)
+
+## Aufbau
+
+```
+app/          die App: index.html, css/, js/ (ES-Module, keine Abhängigkeiten), sw.js, Icons, _headers
+netlify/      edge-functions/ (Zugangsschutz), functions/ (Erinnerungen), lib/
+werkzeug/     zugang.py (Zugangscode), deploy.py (prüfen, hochladen, live testen), push_keys.mjs
+dev/          serve.py (lokale Vorschau mit denselben Sicherheits-Headern), gallery.html (Tiere & Icons)
+```
+
+## Lokal ausprobieren
+
+```bash
+python3 -I dev/serve.py        # http://127.0.0.1:8765
+```
+
+## Eigene Instanz hochladen (Netlify)
+
+Voraussetzungen: Python 3, Node.js, [Netlify CLI](https://docs.netlify.com/cli/get-started/) mit `netlify login`.
+
+```bash
+npm ci --ignore-scripts                    # @netlify/blobs für die Erinnerungen
+python3 -I werkzeug/zugang.py neu          # Zugangscode erzeugen (bleibt lokal)
+python3 -I werkzeug/deploy.py              # Projekt anlegen, prüfen, hochladen, live testen
+```
+
+`deploy.py` legt die Push-Schlüssel beim ersten Mal selbst an. Nie per Drag-and-Drop bei Netlify
+hochladen, sonst fehlt der Zugangsschutz.
+
+## Sicherheit
+
+- Zugangscode vor jeder Datei (Edge Function, Rate-Limit, nur Hash auf dem Server)
+- Strenge CSP ohne `unsafe-inline`, keine Fremd-Skripte, kein Tracking
+- Sicherungsdateien werden geprüft (Größe, `__proto__`, nur bekannte Felder)
+- **Nie im Repo:** `werkzeug/zugang.txt` (Code), `werkzeug/push-keys.json` (Push-Schlüssel),
+  `netlify/lib/token.js` (Code-Hash). Alles in `.gitignore`, `deploy.py` scannt vor jedem Upload.
+
+---
+Privates Projekt. Nährwertdaten: USDA FoodData Central (gemeinfrei).
