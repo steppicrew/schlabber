@@ -139,10 +139,12 @@ function updateHome(animate = true) {
   if (st.saveProblem()) b.push(html`<div class="banner"><span class="b-ico">⚠️</span><span>Speichern klappt gerade nicht. Ist der Speicher voll oder privates Surfen an?</span></div>`);
   setHTML($('#banners'), html`${b}`);
 
-  // quick bar
+  // quick bar: the chosen drinks, then up to three recently drunk ones that aren't among them
   const q = st.quickDrinks();
-  setHTML($('#quick'), html`${q.map((d) => html`<button class="qd" data-act="add" data-id="${d.id}">
-      <span class="ic">${icon(d)}<span class="plus">+</span></span><span class="nm">${d.name}</span></button>`)}
+  const recent = st.recentDrinks(10).filter((d) => !q.some((x) => x.id === d.id)).slice(0, 3);
+  const tile = (d, cls = '') => html`<button class="qd ${cls}" data-act="add" data-id="${d.id}" ${cls ? html`aria-label="Zuletzt: ${d.name}"` : ''}>
+      <span class="ic">${icon(d)}<span class="plus">+</span></span><span class="nm">${d.name}</span><span class="ml">${fmt(st.lastChoice(d.id)?.ml ?? d.ml)} ml</span></button>`;
+  setHTML($('#quick'), html`${q.map((d) => tile(d))}${recent.map((d) => tile(d, 'recent'))}
     <button class="qd more" data-act="catalog"><span class="ic"><span class="circle">＋</span></span><span class="nm">Alle Getränke</span></button>`);
 }
 
@@ -274,17 +276,19 @@ function afterAdd(e, before, pendingBefore) {
 /* ================================================================== catalog */
 function openCatalog({ day = null } = {}) {
   let q = '';
+  const recent = st.recentDrinks(6);
+  const row = (d) => html`<button class="row" data-act="cat-pick" data-id="${d.id}">${icon(d)}
+          <span class="grow"><span class="t">${d.name}</span><span class="s">${fmt(st.lastChoice(d.id)?.ml ?? d.ml)} ml</span></span>
+          <span class="pct ${d.pct < 0 ? 'neg' : ''}">${pctTxt(d.pct)}</span></button>`;
   const draw = () => {
     const list = st.allDrinks().filter((d) => !q || d.name.toLowerCase().includes(q));
     setHTML(sheetBody(), html`
       <div class="sheet-head"><div class="grow"><h2>${day && day !== st.today() ? `Nachtragen · ${dateLabel(day)}` : 'Getränk wählen'}</h2></div>
         <button class="close" data-act="sheet-close" aria-label="Schließen">✕</button></div>
       <input class="input search" type="search" id="cat-q" placeholder="Suchen …" value="${q}" autocomplete="off">
-      <div id="cat-list">${CATEGORIES.map((c) => {
+      <div id="cat-list">${!q && recent.length ? html`<div class="cat-title">Zuletzt</div>${recent.map((d) => row(d))}` : ''}${CATEGORIES.map((c) => {
         const ds = list.filter((d) => d.cat === c.id);
-        return ds.length ? html`<div class="cat-title">${c.name}</div>${ds.map((d) => html`<button class="row" data-act="cat-pick" data-id="${d.id}">${icon(d)}
-          <span class="grow"><span class="t">${d.name}</span><span class="s">${fmt(d.ml)} ml</span></span>
-          <span class="pct ${d.pct < 0 ? 'neg' : ''}">${pctTxt(d.pct)}</span></button>`)}` : '';
+        return ds.length ? html`<div class="cat-title">${c.name}</div>${ds.map((d) => row(d))}` : '';
       })}${list.length ? '' : html`<p class="empty-note">Nichts gefunden.</p>`}</div>
       <button class="btn soft" data-act="drink-new">＋ Eigenes Getränk anlegen</button>`);
     const inp = $('#cat-q');

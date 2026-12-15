@@ -378,6 +378,19 @@ export function addEntry({ d, ml, day, t, opt }) {
   save();
   return e;
 }
+/** The drinks last drunk here, newest first, each once; entries from other apps don't count. */
+export function recentDrinks(n) {
+  const out = [], seen = new Set();
+  for (let i = S.entries.length - 1; i >= 0 && out.length < n; i--) {
+    const e = S.entries[i];
+    if (e.src || seen.has(e.d)) continue;
+    seen.add(e.d);
+    const d = drink(e.d);
+    if (d) out.push(d);
+  }
+  return out;
+}
+
 /** What was chosen for a drink last time, or null: the add sheet starts from it. */
 export const lastChoice = (id) => S.drinks.last[id] || null;
 function remember(e) { S.drinks.last[e.d] = { ml: e.ml, opt: e.opt }; }
