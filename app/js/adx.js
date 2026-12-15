@@ -8,6 +8,7 @@
 // In a browser everything here is a no-op.
 import * as st from './store.js';
 import { isNative, plugin } from './native.js';
+import { t } from './i18n.js';
 
 const Adx = plugin('Adx');
 
@@ -49,7 +50,7 @@ function streamOf(sender, key) {
   return senders.find((x) => x.packageName === sender)?.streams.find((s) => s.key === key) || null;
 }
 export function subLabel(stream, sub) {
-  return stream?.subs.find((s) => s.key === sub)?.label || sub || stream?.name || 'Getränk';
+  return stream?.subs.find((s) => s.key === sub)?.label || sub || stream?.name || t('common.drink');
 }
 
 /** The mapping for (sender, stream, sub): the user's choice, else the guess. */
@@ -115,10 +116,12 @@ export async function revoke(packageName) {
 /* ------------------------------------------------------------------ sending */
 const VOLUME = 'drinks.volume';
 const HYDRATION = 'drinks.hydration';
-const VIA = { key: 'schlabber.via', label: 'Aus App', type: 'string' };
+// Names and labels go out in the active language; a language change re-describes the streams (flush).
+const via = () => ({ key: 'schlabber.via', label: t('adx.via'), type: 'string' });
+const VIA_KEY = 'schlabber.via';
 
 /** Apps known to take Schlabber's data, suggested with a Play link while none is installed. */
-export const KNOWN_RECEIVERS = [{ packageName: 'de.steppicrew.kladde', label: 'Kladde', about: 'Tagebuch und Tracker' }];
+export const KNOWN_RECEIVERS = [{ packageName: 'de.steppicrew.kladde', label: 'Kladde', aboutKey: 'adx.kladdeAbout' }];
 
 /** The drinks as subs: every drink with an entry, plus the quick list, named as Schlabber names them. */
 function subs() {
@@ -131,31 +134,40 @@ function subs() {
 function streams() {
   const list = subs();
   return [
-    { key: VOLUME, name: 'Getrunken', kind: 'quantity', unit: 'ml', subs: list, attrs: ['intake.volume_ml', 'intake.abv_pct', VIA] },
-    { key: HYDRATION, name: 'Wasserwirkung', kind: 'quantity', unit: 'ml', subs: list, attrs: [VIA] },
+    { key: VOLUME, name: t('adx.stream.volume'), kind: 'quantity', unit: 'ml', subs: list, attrs: ['intake.volume_ml', 'intake.abv_pct', via()] },
+    { key: HYDRATION, name: t('adx.stream.hydration'), kind: 'quantity', unit: 'ml', subs: list, attrs: [via()] },
   ];
 }
 
 /** One entry change as ops for both streams. Hydration below zero (strong spirits) is sent as 0. */
 function opsFor({ op, e }) {
   if (op === 'delete') return [VOLUME, HYDRATION].map((stream) => ({ op, stream, id: e.id, rev: e.r }));
-  const via = e.src ? { [VIA.key]: e.src.a } : {};
+  const from = e.src ? { [VIA_KEY]: e.src.a } : {};
   const abv = st.drink(e.d)?.abv;
   const base = { op, id: e.id, rev: e.r, at: e.t, sub: e.d.slice(0, 64) };
   return [
-    { ...base, stream: VOLUME, value: e.ml, attrs: { 'intake.volume_ml': e.ml, ...(abv > 0 ? { 'intake.abv_pct': abv } : {}), ...via } },
-    { ...base, stream: HYDRATION, value: Math.max(0, st.hyd(e.ml, e.pct)), attrs: via },
+    { ...base, stream: VOLUME, value: e.ml, attrs: { 'intake.volume_ml': e.ml, ...(abv > 0 ? { 'intake.abv_pct': abv } : {}), ...from } },
+    { ...base, stream: HYDRATION, value: Math.max(0, st.hyd(e.ml, e.pct)), attrs: from },
   ];
 }
 
-let subsJson = '';
-/** Hands every pending change to the native outbox; a new drink goes out as a describe first. */
+/*
+ * What the receivers were last told about the streams (names, attr labels, drink labels – all in the
+ * active language). Kept across starts, so a new drink, a renamed one or another language (also a
+ * changed system language between starts) goes out as a describe before the next ops.
+ */
+const DESC_KEY = 'schlabber-adx-described';
+let describedJson = '';
+const describedNow = () => JSON.stringify(streams());
+function rememberDescribed(json) { describedJson = json; try { localStorage.setItem(DESC_KEY, json); } catch { /* private mode */ } }
+
+/** Hands every pending change to the native outbox; a changed description goes out first. */
 function flush() {
   const ops = st.takeChanges().flatMap(opsFor);
-  const json = JSON.stringify(subs());
-  if (json !== subsJson) {
-    if (subsJson) streams().forEach((stream) => Adx.describe({ stream }).catch((e) => console.warn('ADX describe failed', e)));
-    subsJson = json;
+  const json = describedNow();
+  if (json !== describedJson) {
+    if (describedJson) streams().forEach((stream) => Adx.describe({ stream }).catch((e) => console.warn('ADX describe failed', e)));
+    rememberDescribed(json);
   }
   if (ops.length) Adx.enqueue({ ops }).catch((e) => console.warn('ADX enqueue failed', e));
 }
@@ -204,9 +216,11 @@ export async function sendNow(target) {
 export function startAdx(applied) {
   if (!isNative() || !Adx) return;
   onApplied = applied;
-  subsJson = JSON.stringify(subs());
+  try { describedJson = localStorage.getItem(DESC_KEY) || ''; } catch { /* private mode */ }
+  if (!describedJson) rememberDescribed(describedNow());   // first start: nothing was described yet
   st.recordChanges();
   st.onChange(flush);
+  flush();   // describes again if names changed since the last start (e.g. the system language)
   Adx.addListener('inbox', () => pull());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { pull(); refreshTargets().catch(() => {}); } });
   pull();

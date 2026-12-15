@@ -1,4 +1,17 @@
 // Static data: drink catalog, animals and their SVG drawings. No user data in here.
+// Names and texts are German here; getters return the active language's text from the catalogue
+// (i18n/en.js: drink.<id>, drink.<id>.note, drink.<id>.src, cat.<id>, shape.<id>, milk.<id>,
+// animal.<id>, animal.<id>.desc), falling back to the German.
+import { t, tr } from './i18n.js';
+
+/** Replaces each listed field by a getter for `${prefix}.${id}` (+ `.field` except for name). */
+function localize(o, prefix, fields, id = o.id) {
+  for (const f of fields) {
+    const de = o[f];
+    Object.defineProperty(o, f, { get: () => tr(f === 'name' ? `${prefix}.${id}` : `${prefix}.${id}.${f}`, de), enumerable: true, configurable: true });
+  }
+  return o;
+}
 
 /* How much of a drink counts as water ("Hydrierung"):
  *   Hydrierung = Wassergehalt − Alkohol-Effekt
@@ -23,14 +36,16 @@ export const CATEGORIES = [
   { id: 'soft', name: 'Softdrinks' },
   { id: 'alkohol', name: 'Alkohol' },
   { id: 'andere', name: 'Andere' },
-];
+].map((c) => localize(c, 'cat', ['name']));
 
 export const SHAPES = ['glass', 'mug', 'togo', 'latte', 'cappu', 'espresso', 'bowl', 'bottle', 'beer', 'wine', 'flute', 'shot', 'can'];
-export const SHAPE_NAMES = {
+const SHAPE_DE = {
   glass: 'Glas', mug: 'Tasse', togo: 'To-go-Becher', latte: 'Latte-Glas', cappu: 'Cappuccino-Tasse',
   espresso: 'Espresso-Tasse', bowl: 'Schale', bottle: 'Flasche', beer: 'Bierkrug', wine: 'Weinglas',
   flute: 'Sektglas', shot: 'Shotglas', can: 'Dose',
 };
+export const SHAPE_NAMES = Object.defineProperties({}, Object.fromEntries(
+  Object.entries(SHAPE_DE).map(([k, de]) => [k, { get: () => tr(`shape.${k}`, de), enumerable: true }])));
 export const COLORS = ['#5BC8F5', '#F2C94C', '#E2556F', '#8BC34A', '#A0522D', '#4E342E', '#FFA726', '#F48FB1',
   '#9575CD', '#26A69A', '#EF5350', '#3E2723', '#F5F5F0', '#B0BEC5'];
 
@@ -39,8 +54,14 @@ export const COLORS = ['#5BC8F5', '#F2C94C', '#E2556F', '#8BC34A', '#A0522D', '#
 const D = (id, cat, name, shape, color, water, ml, more = {}) => {
   const abv = more.abv || 0;
   const pct = hydrationPct(water, abv);
-  const note = [more.note, abv ? `${water} % Wasser, Alkohol −${Math.round(alcoholEffect(abv))} %` : ''].filter(Boolean).join(' · ');
-  return { id, cat, name, shape, color, water, pct, ml, ...more, note };
+  const d = localize({ id, cat, name, shape, color, water, pct, ml, ...more }, 'drink', ['name', 'src']);
+  const noteDe = more.note;
+  Object.defineProperty(d, 'note', {
+    get: () => [noteDe && tr(`drink.${id}.note`, noteDe), abv ? t('drink.alcNote', { water, minus: Math.round(alcoholEffect(abv)) }) : '']
+      .filter(Boolean).join(' · '),
+    enumerable: true, configurable: true,
+  });
+  return d;
 };
 const USDA = 'USDA FoodData Central';
 
@@ -115,7 +136,7 @@ export const OLD_DEFAULT_PCT = {
 export const MILK_OPTIONS = [
   { id: 'kuh', name: 'Kuhmilch' },
   { id: 'hafer', name: 'Hafermilch' },
-];
+].map((o) => localize(o, 'milk', ['name']));
 
 export const DEFAULT_QUICK = ['wasser', 'sprudel', 'tee-kraeuter', 'kaffee-milch', 'latte', 'schorle-apfel', 'bier'];
 
@@ -459,6 +480,8 @@ export const ANIMALS = [
       <ellipse class="belly" cx="120" cy="222" rx="54" ry="34"/>`,
   },
 ];
+
+ANIMALS.forEach((a) => localize(a, 'animal', ['name', 'desc']));
 
 export const animalById = (id) => ANIMALS.find((a) => a.id === id) || ANIMALS[0];
 

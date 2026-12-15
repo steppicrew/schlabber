@@ -1,8 +1,10 @@
 // Small UI toolkit: escaping templates, icons, bottom sheet, toast, confetti, sound.
+import { num, numDigits } from './i18n.js';
 
 class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
 /** Trusted markup (our own SVG). Never pass user text here. */
 export const raw = (s) => new Raw(String(s));
+export const isRaw = (v) => v instanceof Raw;
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 const part = (v) => (v instanceof Raw ? v.s : Array.isArray(v) ? v.map(part).join('') : v == null || v === false ? '' : esc(v));
@@ -17,10 +19,10 @@ export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export const setHTML = (el, tpl) => { el.innerHTML = tpl instanceof Raw ? tpl.s : esc(tpl); };
 
 /* ------------------------------------------------------------------ format */
-const nf = new Intl.NumberFormat('de-DE');
-export const fmt = (n) => nf.format(n);
-export const ml = (n) => `${nf.format(n)}\u00a0ml`;
-export const liters = (n, digits = 2) => `${(n / 1000).toLocaleString('de-DE', { maximumFractionDigits: digits })}\u00a0L`;
+// Numbers follow the active language (i18n.js): 1.250 ml in German, 1,250 ml in English.
+export const fmt = (n) => num(n);
+export const ml = (n) => `${num(n)}\u00a0ml`;
+export const liters = (n, digits = 2) => `${numDigits(n / 1000, digits)}\u00a0L`;
 export const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + ml(Math.abs(n));
 export const pctTxt = (p) => (p < 0 ? '−' : '') + Math.abs(p) + ' %';
 

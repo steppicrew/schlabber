@@ -1,5 +1,6 @@
 // State, persistence, validation and all calculations. Data never leaves the device.
 import { ANIMALS, CATEGORIES, DEFAULT_QUICK, DRINKS, OLD_DEFAULT_PCT, SHAPES, alcoholPct, safeColor } from './data.js';
+import { LANGS, setLang, t } from './i18n.js';
 
 const KEY = 'schlabber.v1';
 export const MAX_IMPORT = 2 * 1024 * 1024;
@@ -38,7 +39,8 @@ function fresh() {
     // Android app only: drinks from other apps (ADX). map: "<app>|<stream>|<sub>" → { d, ml };
     // gone: "<app>|<stream>|<id>" of received entries deleted here, so the sender can't bring them back.
     adx: { map: {}, gone: [] },
-    settings: { dayStart: 0, sound: true, lastBackup: 0, dismissed: {}, push: freshPush() },
+    // lang: '' follows the system language, else 'de' or 'en'
+    settings: { dayStart: 0, sound: true, lang: '', lastBackup: 0, dismissed: {}, push: freshPush() },
   };
 }
 
@@ -47,6 +49,7 @@ export function load() {
   try { raw = localStorage.getItem(KEY); } catch { /* private mode */ }
   try { S = raw ? sanitize(safeParse(raw)) : fresh(); } catch { S = fresh(); }
   if (S.v < DATA_VERSION) { migrateEntries(S); S.v = DATA_VERSION; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* ignore */ } }
+  setLang(S.settings.lang);
   try { navigator.storage?.persist?.(); } catch { /* optional */ }
   return S;
 }
@@ -59,7 +62,8 @@ export function save() {
 }
 export const saveProblem = () => saveFailed;
 
-export function resetAll() { S = fresh(); save(); }
+/** Deletes everything except the language choice. */
+export function resetAll() { const lang = S.settings.lang; S = fresh(); S.settings.lang = lang; save(); }
 
 /* ------------------------------------------------------------------ validation */
 /** JSON.parse that drops prototype-polluting keys. */
@@ -74,7 +78,7 @@ const plain = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
 
 /** Build a clean state from untrusted input: only known fields, clamped numbers. Throws if hopeless. */
 export function sanitize(input) {
-  if (!plain(input)) throw new Error('Kein gültiges Format.');
+  if (!plain(input)) throw new Error(t('errors.format'));
   const out = fresh();
   out.v = input.v === DATA_VERSION ? DATA_VERSION : 1;
   const p = input.profile;
@@ -144,7 +148,7 @@ export function sanitize(input) {
       ids.add(id);
       out.entries.push({
         id, day: e.day, d: e.d,
-        n: str(e.n, 30) || 'Getränk',
+        n: str(e.n, 30) || t('common.drink'),
         t: int(e.t, 0, 4102444800000, parseKey(e.day).getTime()),
         ml: int(e.ml, 1, 3000, 250),
         pct: int(e.pct, -400, 200, 100),
@@ -176,6 +180,7 @@ export function sanitize(input) {
   if (plain(s)) {
     out.settings.dayStart = int(s.dayStart, 0, 5, 0);
     out.settings.sound = s.sound !== false;
+    out.settings.lang = LANGS.includes(s.lang) ? s.lang : '';
     out.settings.lastBackup = int(s.lastBackup, 0, 4102444800000, 0);
     if (plain(s.dismissed)) {
       for (const [k, v] of Object.entries(s.dismissed).slice(0, 50)) {
@@ -209,10 +214,10 @@ function migrateEntries(state) {
 
 /** Merge a validated backup into the current state. Nothing already here is lost. */
 export function importBackup(text) {
-  if (typeof text !== 'string' || text.length > MAX_IMPORT) throw new Error('Die Sicherung ist zu groß (max. 2 MB).');
+  if (typeof text !== 'string' || text.length > MAX_IMPORT) throw new Error(t('errors.tooBig'));
   let obj;
-  try { obj = safeParse(text.trim()); } catch { throw new Error('Das ist keine gültige Schlabber-Sicherung.'); }
-  if (!plain(obj) || obj.app !== 'schlabber' || !plain(obj.data)) throw new Error('Das ist keine gültige Schlabber-Sicherung.');
+  try { obj = safeParse(text.trim()); } catch { throw new Error(t('errors.invalid')); }
+  if (!plain(obj) || obj.app !== 'schlabber' || !plain(obj.data)) throw new Error(t('errors.invalid'));
   const b = sanitize(obj.data);
   if (b.v < DATA_VERSION) migrateEntries(b);
   const before = S.entries.length;
@@ -323,6 +328,8 @@ export function drink(id) {
   const c = S.drinks.custom.find((x) => x.id === id);
   return c ? { ...c, custom: true } : null;
 }
+/** An entry's name: its drink's current name in the active language, else the name it was saved with. */
+export const entryName = (e) => drink(e.d)?.name || e.n;
 export const allDrinks = () => [...DRINKS.map((d) => drink(d.id)), ...S.drinks.custom.map((c) => drink(c.id))];
 export const quickDrinks = () => S.drinks.quick.map(drink).filter(Boolean);
 export const hyd = (ml, pct) => Math.round((ml * pct) / 100);
@@ -369,7 +376,7 @@ const newId = () => {
 
 export function addEntry({ d, ml, day, t, opt }) {
   const dr = drink(d);
-  if (!dr) throw new Error('Unbekanntes Getränk');
+  if (!dr) throw new Error(t('errors.unknownDrink'));
   const e = { id: newId(), day, d, n: dr.name, t, ml: Math.round(ml), pct: dr.pct, opt: dr.milk ? opt : undefined, r: 1 };
   S.entries.push(e);
   remember(e);
@@ -511,7 +518,7 @@ export function editBuiltin(id, patch) {
 export function resetBuiltin(id) { delete S.drinks.edits[id]; save(); }
 export function saveCustom(c) {
   const clean = sanitize({ drinks: { custom: [{ ...c, id: c.id || 'eigen-' + newId().slice(0, 10) }] } }).drinks.custom[0];
-  if (!clean) throw new Error('Bitte einen Namen eingeben.');
+  if (!clean) throw new Error(t('errors.name'));
   const i = S.drinks.custom.findIndex((x) => x.id === clean.id);
   if (i >= 0) S.drinks.custom[i] = clean; else { S.drinks.custom.push(clean); S.drinks.quick.push(clean.id); }
   save();
@@ -531,6 +538,7 @@ export function setProfile(p, goalMl) {
 export function setSetting(k, v) {
   if (k === 'dayStart') S.settings.dayStart = int(v, 0, 5, 0);
   else if (k === 'sound') S.settings.sound = !!v;
+  else if (k === 'lang') { S.settings.lang = LANGS.includes(v) ? v : ''; setLang(S.settings.lang); }
   save();
 }
 export function dismiss(k, v) { S.settings.dismissed[k] = v; save(); }

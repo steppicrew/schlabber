@@ -3,6 +3,7 @@
 // them from IndexedDB (snapshot below) and writes the notification text itself.
 import * as st from './store.js';
 import { isNative } from './native.js';
+import { locale, t as tr } from './i18n.js';
 import * as local from './remind-native.js';
 
 const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -23,24 +24,24 @@ async function api(body) {
   });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) {
-    if (r.status === 429) throw new Error('Zu viele Geräte angemeldet.');
+    if (r.status === 429) throw new Error(tr('errors.tooMany'));
     const detail = [data.error, data.status, data.reason].filter(Boolean).join(' ');
-    throw new Error(`Der Server hat die Anfrage abgelehnt (${body.action}: ${detail || r.status}).`);
+    throw new Error(tr('errors.server', { detail: `${body.action}: ${detail || r.status}` }));
   }
   return data;
 }
 const b64uToBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 const swReady = () => Promise.race([navigator.serviceWorker.ready,
-  new Promise((_, rej) => setTimeout(() => rej(new Error('Die App ist noch nicht offline-bereit. Kurz warten und nochmal versuchen.')), 8000))]);
+  new Promise((_, rej) => setTimeout(() => rej(new Error(tr('errors.notReady'))), 8000))]);
 
 export async function enable() {
   if (isNative()) return local.enable();
-  if (pushState() !== 'ok') throw new Error('Mitteilungen sind hier nicht möglich.');
+  if (pushState() !== 'ok') throw new Error(tr('errors.noNotif'));
   const perm = await Notification.requestPermission();
-  if (perm !== 'granted') throw new Error('Mitteilungen wurden nicht erlaubt. Ändern: iPhone-Einstellungen → Mitteilungen → Schlabber.');
+  if (perm !== 'granted') throw new Error(tr('errors.notAllowed'));
   const reg = await swReady();
   const { key } = await fetch('api/push', { cache: 'no-store', credentials: 'same-origin' }).then((r) => r.json());
-  if (!key) throw new Error('Erinnerungen sind auf dem Server noch nicht eingerichtet.');
+  if (!key) throw new Error(tr('errors.noServer'));
   let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(key) });
   const p = st.state().settings.push;
@@ -93,7 +94,7 @@ export async function snapshot() {
   const s = st.state();
   if (!s.settings.push.on) return;
   const t = st.today();
-  const snap = { date: t, total: st.totalOn(t), goal: st.goalOn(t), name: s.profile?.name || '', dayStart: s.settings.dayStart };
+  const snap = { date: t, total: st.totalOn(t), goal: st.goalOn(t), name: s.profile?.name || '', dayStart: s.settings.dayStart, lang: locale() };
   const json = JSON.stringify(snap);
   if (json === last) return;
   try {
