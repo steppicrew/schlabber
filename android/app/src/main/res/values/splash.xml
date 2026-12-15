@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page's background (app/css/app.css), so start-up doesn't flash another colour. -->
+    <color name="splash_background">#F6FAFD</color>
+    <bool name="light_system_bars">true</bool>
+</resources>
