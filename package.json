@@ -1,6 +1,8 @@
 {
   "name": "schlabber",
   "private": true,
+  "version": "1.0.0",
+  "androidVersionCode": 1,
   "type": "module",
   "description": "Server-Teil der Web-Erinnerungen (Netlify Functions) und Android-Hülle (Capacitor). Die Web-App selbst hat keine Abhängigkeiten.",
   "dependencies": {

@@ -37,6 +37,17 @@ Netzwerk.
   muss Schlabber vorher ebenfalls erlauben. Ausschalten stoppt das Senden; was schon angekommen ist, bleibt dort
   und unterliegt der Datenschutzerklärung dieser App.
 
+## Health Connect
+
+Nur wenn du es einschaltest und in Health Connect erlaubst, schreibt Schlabber deine Einträge als „Flüssigkeitszufuhr“
+in Health Connect, Androids Speicher für Gesundheitsdaten auf deinem Gerät: pro Eintrag die Uhrzeit und die
+Wassermenge, die er dir bringt. Ändert oder löschst du einen Eintrag, ändert bzw. löscht Schlabber ihn dort ebenfalls.
+Schlabber fragt nur nach der Erlaubnis zum Schreiben von Flüssigkeitszufuhr, liest nichts aus Health Connect und gibt
+nichts davon weiter. Andere Apps, denen du in Health Connect das Lesen erlaubst, können diese Einträge lesen. Die
+Erlaubnis kannst du in Health Connect jederzeit zurücknehmen und dort auch löschen, was Schlabber geschrieben hat.
+Die Verwendung von Informationen aus Health Connect hält sich an die Health-Connect-Berechtigungsrichtlinie
+einschließlich der Anforderungen zur eingeschränkten Nutzung.
+
 ## Erinnerungen
 
 Schaltest du Erinnerungen ein, fragt die App nach der Erlaubnis für Mitteilungen und plant sie auf deinem Gerät
@@ -110,6 +121,16 @@ uses ADX (App Data Exchange), which works on the device only, without any networ
   effect and, for an entry that came from another app, that app's package name. The receiving app has to approve
   Schlabber first. Turning it off stops sending; what has already arrived stays there and is covered by that
   app's privacy policy.
+
+## Health Connect
+
+Only if you turn it on and allow it in Health Connect, Schlabber writes your entries as "hydration" to Health
+Connect, Android's store for health data on your device: for each entry its time and the amount of water it gives
+you. If you change or delete an entry, Schlabber changes or deletes it there too. Schlabber asks only for permission
+to write hydration, reads nothing from Health Connect and shares none of it. Other apps you allow in Health Connect
+to read hydration can read these entries. You can take the permission back in Health Connect at any time and delete
+there what Schlabber wrote. The use of information received from Health Connect will adhere to the Health Connect
+Permissions policy, including the Limited Use requirements.
 
 ## Reminders
 
