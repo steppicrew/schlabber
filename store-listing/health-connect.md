@@ -21,7 +21,8 @@ Category: the closest offered, e.g. "Nutrition / hydration tracking", else "Fitn
 > This is an optional feature and off by default. Only when the user turns on "Write to Health
 > Connect" in Schlabber's settings and grants the permission does Schlabber write each drink the user
 > logs to Health Connect as a hydration record (time and amount of water). When the user edits or
-> deletes an entry in Schlabber, the matching record in Health Connect is updated or deleted. This
+> deletes an entry in Schlabber, the matching record in Health Connect is updated or deleted; drinks
+> that provide no water (e.g. spirits) are not written. Turning the switch off stops writing. This
 > lets users see their hydration in Health Connect and in other health apps they choose. Schlabber
 > does not request any read permission and never reads data from Health Connect. No data leaves the
 > device: the app has no internet permission.
