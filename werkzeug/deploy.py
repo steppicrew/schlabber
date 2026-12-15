@@ -20,7 +20,7 @@ KEYS_FILE = os.path.join(HERE, 'push-keys.json')
 NAMES = ['schlabber', 'schlabber-trinkkatze', 'schlabber-katze']
 
 REQUIRED = ['index.html', 'sw.js', 'manifest.webmanifest', '_headers', 'robots.txt', 'css/app.css',
-            'js/app.js', 'js/data.js', 'js/store.js', 'js/ui.js', 'js/push.js', 'js/native.js', 'js/config.js',
+            'js/app.js', 'js/data.js', 'js/store.js', 'js/ui.js', 'js/push.js', 'js/native.js', 'js/config.js', 'js/remind-native.js',
             'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'apple-touch-icon.png']
 GATE_FILES = ['edge-functions/zugang.js', 'edge-functions/zugang-pruefen.js', 'lib/tor.js', 'lib/token.js',
               'lib/push-core.mjs', 'functions/push.mjs', 'functions/push-tick.mjs']

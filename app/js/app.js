@@ -621,7 +621,9 @@ function renderSettings() {
 
 function reminderCard(p) {
   const state = push.pushState();
-  const note = html`<p class="small-note">Auf dem Server liegen nur deine Erinnerungszeiten, eine verschlüsselte Push-Adresse und ob dein Ziel heute erreicht ist. Keine Getränke, keine Mengen, kein Name – den Text der Mitteilung schreibt dein iPhone selbst.</p>`;
+  const note = isNative()
+    ? html`<p class="small-note">Dein Handy plant die Erinnerungen selbst, ohne Server. Für heute hören sie auf, sobald Schlabber weiß, dass dein Ziel erreicht ist.</p>`
+    : html`<p class="small-note">Auf dem Server liegen nur deine Erinnerungszeiten, eine verschlüsselte Push-Adresse und ob dein Ziel heute erreicht ist. Keine Getränke, keine Mengen, kein Name – den Text der Mitteilung schreibt dein iPhone selbst.</p>`;
   if (state === 'needs-homescreen') return html`<p>Öffne Schlabber über das Icon auf dem Home-Bildschirm (nicht in Safari), dann kannst du hier Erinnerungen einschalten.</p>`;
   if (state === 'unsupported') return html`<p>Dieser Browser kann keine Mitteilungen anzeigen.</p>`;
   if (state === 'denied' && !p.on) return html`<p>Mitteilungen sind für Schlabber gesperrt. Erlauben kannst du sie unter iPhone-Einstellungen → Mitteilungen → Schlabber.</p>`;
@@ -854,7 +856,7 @@ const tick = () => {
   const d = st.today();
   if (d !== lastDay) { lastDay = d; if (view === 'home') { homeShown.total = null; updateHome(false); } }
 };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); pushTick(); } });
 setInterval(tick, 60000);
 
 // Service worker: offline + update hint.

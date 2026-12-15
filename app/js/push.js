@@ -1,13 +1,16 @@
-// Reminders via Web Push. The server only learns: push address, time zone, reminder window and
+// Reminders via Web Push (in the Android app: local notifications, see remind-native.js). The server only learns: push address, time zone, reminder window and
 // whether today's goal is reached. Amounts and names stay on the phone: the service worker reads
 // them from IndexedDB (snapshot below) and writes the notification text itself.
 import * as st from './store.js';
+import { isNative } from './native.js';
+import * as local from './remind-native.js';
 
 const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const standalone = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
 
 /** 'ok' | 'denied' | 'needs-homescreen' | 'unsupported' */
 export function pushState() {
+  if (isNative()) return local.pushState();
   if (!supported()) return /iPhone|iPad/.test(navigator.userAgent) && !standalone() ? 'needs-homescreen' : 'unsupported';
   if (Notification.permission === 'denied') return 'denied';
   return 'ok';
@@ -31,6 +34,7 @@ const swReady = () => Promise.race([navigator.serviceWorker.ready,
   new Promise((_, rej) => setTimeout(() => rej(new Error('Die App ist noch nicht offline-bereit. Kurz warten und nochmal versuchen.')), 8000))]);
 
 export async function enable() {
+  if (isNative()) return local.enable();
   if (pushState() !== 'ok') throw new Error('Mitteilungen sind hier nicht möglich.');
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') throw new Error('Mitteilungen wurden nicht erlaubt. Ändern: iPhone-Einstellungen → Mitteilungen → Schlabber.');
@@ -45,17 +49,19 @@ export async function enable() {
 }
 
 export async function disable() {
+  if (isNative()) return local.disable();
   const p = st.state().settings.push;
   st.setPush({ on: false, sent: '' });
   try { const sub = await (await swReady()).pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch { /* already gone */ }
   if (p.id) await api({ action: 'delete', id: p.id }).catch(() => {});
 }
 
-export const sendTest = () => api({ action: 'test', id: st.state().settings.push.id });
+export const sendTest = () => (isNative() ? local.sendTest() : api({ action: 'test', id: st.state().settings.push.id }));
 
 let busy = false;
 /** Tells the server the current window and whether today's goal is reached (only when something changed). */
 export async function sync(force = false) {
+  if (isNative()) return local.sync(force);
   const p = st.state().settings.push;
   if (!p.on || !supported() || busy) return;
   const t = st.today();
@@ -83,6 +89,7 @@ function idb() {
 }
 let last = '';
 export async function snapshot() {
+  if (isNative()) return local.snapshot();
   const s = st.state();
   if (!s.settings.push.on) return;
   const t = st.today();
