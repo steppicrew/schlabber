@@ -4,9 +4,9 @@ import * as st from './store.ts';
 import * as push from './push.ts';
 import * as adx from './adx.ts';
 import * as health from './health.ts';
-import { isNative } from './native.ts';
+import { isNative, plugin, type Listener } from './native.ts';
 import { t } from './i18n/index.ts';
-import { toast, useUi } from './ui.ts';
+import { back, toast, useUi } from './ui.ts';
 import { App } from './App.tsx';
 
 st.load();
@@ -24,6 +24,15 @@ pushTick();
 adx.startAdx(() => {});
 // Hydration to Health Connect (Android app only, if switched on in the settings).
 health.startHealth();
+
+// Android's back button: closes the sheet or tour, returns to the previous view, and only on the home
+// screen puts the app away. A backButton listener replaces Capacitor's default (close the app).
+interface AppPlugin {
+  addListener(event: 'backButton', fn: () => void): Promise<Listener>;
+  minimizeApp(): Promise<void>;
+}
+const app = plugin<AppPlugin>('App');
+void app?.addListener('backButton', () => { if (!back()) void app.minimizeApp(); });
 
 // A new day at midnight or when coming back to the app: the home screen jumps to the new day.
 const tick = (): void => {

@@ -15,7 +15,7 @@ export function Drinks(): JSX.Element {
   const quick = new Set(st.state().drinks.quick);
   return (
     <section className="view">
-      <TopBar title={t('drinks.title')} back="settings" right={<button className="icon-btn" onClick={() => openDrinkEdit(null)} aria-label={t('drinks.newAria')}>＋</button>} />
+      <TopBar title={t('drinks.title')} right={<button className="icon-btn" onClick={() => openDrinkEdit(null)} aria-label={t('drinks.newAria')}>＋</button>} />
       <div className="scroll">
         <p className="lead">{t('drinks.lead')}</p>
         <div className="sec-title">{t('drinks.quick')}</div>

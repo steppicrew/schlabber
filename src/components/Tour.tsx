@@ -6,7 +6,7 @@ import clsx from 'clsx';
 import * as st from '../store.ts';
 import { t } from '../i18n/index.ts';
 import { isNative } from '../native.ts';
-import { useUi } from '../ui.ts';
+import { onBack, useUi } from '../ui.ts';
 
 export const TOUR_DONE = '1';
 
@@ -107,6 +107,10 @@ export function Tour(): JSX.Element | null {
     window.addEventListener('resize', place);
     return () => window.removeEventListener('resize', place);
   }, [step, place]);
+  useEffect(() => {
+    if (!step) return;
+    return onBack(() => { end(); return true; });   // Android's back button ends the tour
+  }, [step, end]);
   useEffect(() => {
     if (!step || index === null) return;
     const key = (e: KeyboardEvent): void => {

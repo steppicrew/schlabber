@@ -7,7 +7,7 @@ import { fmt, liters, th } from '../lib/format.ts';
 import { confetti } from '../lib/effects.ts';
 import { AnimalView, MonthSelect } from '../components/common.tsx';
 import { BackIcon } from '../components/icons.tsx';
-import { go } from '../ui.ts';
+import { go, onBack } from '../ui.ts';
 
 const STEPS = 8;
 type Draft = Omit<st.Profile, 'sex'> & { sex: st.Sex | null };
@@ -27,6 +27,9 @@ export function Onboard(): JSX.Element {
     const timer = setTimeout(() => setFilled(true), 300);
     return () => { clearTimeout(timer); setFilled(false); };
   }, [step]);
+
+  // Android's back button goes one question back; on the first page it puts the app away
+  useEffect(() => onBack(() => { if (step === 0) return false; setStep(step - 1); return true; }), [step]);
 
   const rec = st.calcGoal({ ...p, sex: p.sex ?? 'd' });
   const shownGoal = goal ?? rec;

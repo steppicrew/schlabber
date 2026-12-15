@@ -19,6 +19,8 @@ interface Toast { id: number; text: string; action: ToastAction | null; ms: numb
 
 interface UiStore {
   view: View;
+  /** the views to return to, oldest first: back (the arrow or Android's back button) pops one */
+  trail: View[];
   /** History view: shown month (first day), selected day, chart mode and how far back the chart is paged. */
   month: string;
   sel: string;
@@ -35,18 +37,45 @@ interface UiStore {
 }
 
 export const useUi = create<UiStore>()(() => ({
-  view: 'home', month: '', sel: '', mode: 'tage', off: 0, sheet: null, toast: null, day: '', homeHold: { rev: -1, ms: 0 }, tour: null,
+  view: 'home', trail: [], month: '', sel: '', mode: 'tage', off: 0, sheet: null, toast: null, day: '', homeHold: { rev: -1, ms: 0 }, tour: null,
 }));
 
 let ids = 0;
 
-/** Switches view; opening the history starts at today. An open sheet closes at once. */
+/** Switches view; opening the history starts at today. An open sheet closes at once.
+ *  Home clears the trail; any other view remembers where it was opened from. */
 export function go(view: View): void {
   closeSheet(true);
+  const { view: from, trail } = useUi.getState();
+  const next = view === 'home' ? [] : view === from ? trail : [...trail.filter((v) => v !== view), from];
   if (view === 'history') {
     const t = today();
-    useUi.setState({ view, sel: t, month: t.slice(0, 7) + '-01', off: 0 });
-  } else useUi.setState({ view });
+    useUi.setState({ view, trail: next, sel: t, month: t.slice(0, 7) + '-01', off: 0 });
+  } else useUi.setState({ view, trail: next });
+}
+
+/** One step back to the view this one was opened from (home if none). */
+export function goBack(): void {
+  const { trail } = useUi.getState();
+  closeSheet(true);
+  useUi.setState({ view: trail.at(-1) ?? 'home', trail: trail.slice(0, -1) });
+}
+
+/** Something on screen that takes the back button before the views do (the tour, an onboarding step).
+ *  It returns true when it handled the press. The newest one is asked first. */
+type BackHandler = () => boolean;
+const backHandlers: BackHandler[] = [];
+export function onBack(fn: BackHandler): () => void {
+  backHandlers.push(fn);
+  return () => { const i = backHandlers.indexOf(fn); if (i >= 0) backHandlers.splice(i, 1); };
+}
+
+/** Android's back button: closes what is on top; false when there is nothing left (the app goes away). */
+export function back(): boolean {
+  for (let i = backHandlers.length - 1; i >= 0; i--) if (backHandlers[i]!()) return true;
+  if (useUi.getState().sheet) { closeSheet(); return true; }
+  if (useUi.getState().view !== 'home') { goBack(); return true; }
+  return false;
 }
 
 /** Opens a bottom sheet with the given content; an open one is replaced at once. */

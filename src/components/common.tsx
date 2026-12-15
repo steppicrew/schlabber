@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, type JSX, type ReactNode } from 'react';
 import { animalSVG, drinkIconBody, levelY, type Animal, type IconSpec } from '../data.ts';
 import { locale, t } from '../i18n/index.ts';
-import { go, type View } from '../ui.ts';
+import { goBack } from '../ui.ts';
 import { BackIcon } from './icons.tsx';
 
 const FALLBACK_ICON: IconSpec = { shape: 'glass', color: '#B0BEC5' };
@@ -12,10 +12,11 @@ export const DrinkIcon = ({ d }: { d?: IconSpec | null }): JSX.Element => (
   <svg className="dicon" viewBox="0 0 48 56" aria-hidden="true" dangerouslySetInnerHTML={{ __html: drinkIconBody(d || FALLBACK_ICON) }} />
 );
 
-export function TopBar({ title, back = 'home', right }: { title: string; back?: View; right?: ReactNode }): JSX.Element {
+/** A view's header; the arrow returns to the view it was opened from, like Android's back button. */
+export function TopBar({ title, right }: { title: string; right?: ReactNode }): JSX.Element {
   return (
     <header className="top">
-      <button className="icon-btn" onClick={() => go(back)} aria-label={t('common.back')}><BackIcon /></button>
+      <button className="icon-btn" onClick={goBack} aria-label={t('common.back')}><BackIcon /></button>
       <h1>{title}</h1>{right ?? <span className="spacer" />}
     </header>
   );
