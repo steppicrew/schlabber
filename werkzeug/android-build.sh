@@ -33,6 +33,7 @@ if [ "$TARGET" != debug ]; then
 fi
 
 python3 -I werkzeug/konfig.py --check
+python3 -I werkzeug/privacy.py --check
 VERSION="$(node -p "require('./package.json').version")"
 CODE="$(node -p "require('./package.json').androidVersionCode")"
 echo "Schlabber $VERSION (versionCode $CODE), ADX $ADX_COMMIT"

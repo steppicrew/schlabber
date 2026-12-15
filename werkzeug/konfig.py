@@ -1,11 +1,10 @@
 """Render the app's public facts from .env into the files that need them.
 
-    python3 -I werkzeug/konfig.py           # write PRIVACY.md, app/js/config.js and the public page
-    python3 -I werkzeug/konfig.py --check   # exit 1 if any is out of date
+    python3 -I werkzeug/konfig.py           # write app/js/config.js
+    python3 -I werkzeug/konfig.py --check   # exit 1 if it is out of date
 
-The keys and their meaning are in .env.example. PRIVACY.md and config.js are committed here, so the
-app and its deploy work from a plain clone. This repo is private, so the policy anyone can open is
-index.md in the public repo checked out at PRIVACY_PAGE_DIR (GitHub Pages); commit and push it there.
+The keys and their meaning are in .env.example. config.js is committed, so the app and its deploy
+work from a plain clone. The privacy policy has its own generator: werkzeug/privacy.py.
 """
 import os
 import re
@@ -14,8 +13,6 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ENV_FILE = os.path.join(ROOT, '.env')
-TEMPLATE = os.path.join(HERE, 'privacy.template.md')
-PRIVACY = os.path.join(ROOT, 'PRIVACY.md')
 CONFIG_JS = os.path.join(ROOT, 'app', 'js', 'config.js')
 KEYS = ('CONTACT_EMAIL', 'PRIVACY_URL')
 
@@ -49,36 +46,6 @@ def config() -> dict[str, str]:
     return out
 
 
-def page_dir() -> str | None:
-    """The public privacy repo's checkout, or None when PRIVACY_PAGE_DIR is unset."""
-    value = os.environ.get('PRIVACY_PAGE_DIR') or read_env(ENV_FILE).get('PRIVACY_PAGE_DIR', '')
-    if not value:
-        return None
-    path = value if os.path.isabs(value) else os.path.join(ROOT, value)
-    if not os.path.isdir(os.path.join(path, '.git')):
-        raise SystemExit(f'PRIVACY_PAGE_DIR ist kein Git-Checkout: {path}')
-    return os.path.normpath(path)
-
-
-def render_policy(values: dict[str, str]) -> str:
-    with open(TEMPLATE, encoding='utf-8') as f:
-        text = f.read()
-    for key, value in values.items():
-        text = text.replace('{{' + key + '}}', value)
-    left = re.findall(r'\{\{[A-Z_]+\}\}', text)
-    if left:
-        raise SystemExit(f'Unbekannte Platzhalter in privacy.template.md: {", ".join(sorted(set(left)))}')
-    return text
-
-
-GENERATED = '<!-- Erzeugt von werkzeug/konfig.py aus werkzeug/privacy.template.md und .env. Dort ändern, nicht hier. -->\n\n'
-
-
-def render_page(policy: str) -> str:
-    """The public page: the same policy with a title for GitHub Pages (Jekyll)."""
-    return '---\ntitle: Schlabber · Datenschutz / Privacy\n---\n\n' + GENERATED + policy
-
-
 def js_string(value: str) -> str:
     return "'" + value.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
@@ -95,11 +62,7 @@ def render_config_js(values: dict[str, str]) -> str:
 
 def main(argv: list[str]) -> int:
     values = config()
-    policy = render_policy(values)
-    outputs = {PRIVACY: GENERATED + policy, CONFIG_JS: render_config_js(values)}
-    public = page_dir()
-    if public:
-        outputs[os.path.join(public, 'index.md')] = render_page(policy)
+    outputs = {CONFIG_JS: render_config_js(values)}
     stale: list[str] = []
     for path, text in outputs.items():
         current = open(path, encoding='utf-8').read() if os.path.isfile(path) else None
