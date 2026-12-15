@@ -365,3 +365,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .rev-b { opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s; pointer-events: none; }
 .rev-b.show { opacity: 1; transform: none; pointer-events: auto; }
 .small-note { font-size: 13px !important; margin-top: 10px; }
+
+/* Drinks from other apps (Android app): sender drink → Schlabber drink + amount */
+.adx-row { display: grid; grid-template-columns: 1fr 84px auto; gap: 6px 10px; }
+.adx-row .grow { grid-column: 1 / -1; }
+.adx-row select.input { width: 100%; min-width: 0; }
+.adx-ml { width: 84px; min-height: 40px; text-align: right; }
+.btn.adx-revoke { width: auto; flex: none; padding-inline: 16px; }

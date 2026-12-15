@@ -34,6 +34,9 @@ function fresh() {
     entries: [],
     drinks: { quick: [...DEFAULT_QUICK], edits: {}, custom: [] },
     animals: { unlocked: ['katze'], active: 'katze', granted: 0 },
+    // Android app only: drinks from other apps (ADX). map: "<app>|<stream>|<sub>" → { d, ml };
+    // gone: "<app>|<stream>|<id>" of received entries deleted here, so the sender can't bring them back.
+    adx: { map: {}, gone: [] },
     settings: { dayStart: 0, sound: true, lastBackup: 0, dismissed: {}, push: freshPush() },
   };
 }
@@ -138,8 +141,19 @@ export function sanitize(input) {
         ml: int(e.ml, 1, 3000, 250),
         pct: int(e.pct, -400, 200, 100),
         opt: ['kuh', 'hafer'].includes(e.opt) ? e.opt : undefined,
+        src: cleanSrc(e.src),
       });
     }
+  }
+  const x = input.adx;
+  if (plain(x)) {
+    if (plain(x.map)) {
+      for (const [k, m] of Object.entries(x.map).slice(0, 2000)) {
+        if (typeof k !== 'string' || k.length > 300 || !plain(m) || !idOk(m.d)) continue;
+        out.adx.map[k] = { d: m.d, ml: int(m.ml, 10, 2000, 250) };
+      }
+    }
+    if (Array.isArray(x.gone)) out.adx.gone = x.gone.filter((k) => typeof k === 'string' && k.length <= 300).slice(-MAX_GONE);
   }
   const a = input.animals;
   if (plain(a)) {
@@ -201,6 +215,7 @@ export function importBackup(text) {
   S.goals = [...goals].sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([from, ml]) => ({ from, ml }));
   for (const c of b.drinks.custom) if (!S.drinks.custom.some((x) => x.id === c.id)) S.drinks.custom.push(c);
   for (const [id, e] of Object.entries(b.drinks.edits)) if (!S.drinks.edits[id]) S.drinks.edits[id] = e;
+  for (const [k, m] of Object.entries(b.adx.map)) if (!S.adx.map[k]) S.adx.map[k] = m;
   S.animals.unlocked = [...new Set([...S.animals.unlocked, ...b.animals.unlocked])];
   S.animals.granted = Math.max(S.animals.granted, b.animals.granted);
   S.entries.sort((x, y) => x.t - y.t);
@@ -214,6 +229,69 @@ export function exportBackup() {
   const data = { ...S, settings: { ...S.settings, push: undefined } };   // reminder sign-up is per phone
   return JSON.stringify({ app: 'schlabber', v: 1, exported: new Date().toISOString(), data });
 }
+
+/* ------------------------------------------------------------------ drinks from other apps (ADX) */
+const MAX_GONE = 5000;
+const adxText = (v, max) => (typeof v === 'string' && v.length > 0 && v.length <= max ? v : null);
+/** Where a received entry came from: app package, stream, the sender's id and sub, count, explicit volume. */
+function cleanSrc(v) {
+  if (!plain(v)) return undefined;
+  const a = adxText(v.a, 200), s = adxText(v.s, 64), i = adxText(v.i, 128);
+  if (!a || !s || !i) return undefined;
+  const out = { a, s, i };
+  const u = adxText(v.u, 64);
+  if (u) out.u = u;
+  if (typeof v.v === 'number' && v.v > 0) out.v = num(v.v, 0, 3000, 1);
+  if (typeof v.ml === 'number' && v.ml > 0) out.ml = int(v.ml, 1, 3000, 250);
+  return out;
+}
+export const adxMapKey = (a, s, u) => `${a}|${s}|${u || ''}`;
+const adxEntryKey = (src) => `${src.a}|${src.s}|${src.i}`;
+const srcMl = (src, m) => src.ml ?? Math.round(m.ml * (src.v || 1));
+
+/**
+ * Applies ops from the inbox (app/js/adx.js) in order. resolve(op) names the Schlabber drink and the
+ * amount per unit for an upsert ({d, ml}), or with `total` the whole amount when the sender sends one.
+ * Returns how many entries were added, changed or removed.
+ */
+export function applyAdx(ops, resolve) {
+  const gone = new Set(S.adx.gone);
+  let n = 0;
+  for (const op of ops) {
+    const key = `${op.sender}|${op.stream}|${op.id}`;
+    const i = S.entries.findIndex((e) => e.src && adxEntryKey(e.src) === key);
+    if (op.op === 'delete') {
+      if (i >= 0) { S.entries.splice(i, 1); n++; }
+      continue;
+    }
+    if (gone.has(key)) continue;
+    const m = resolve(op);
+    const dr = drink(m.d) || drink('wasser');
+    const src = cleanSrc({ a: op.sender, s: op.stream, i: op.id, u: op.sub, v: op.value, ml: op.attrs?.['intake.volume_ml'] ?? m.total });
+    if (!src) continue;
+    const t = int(op.at, 0, 4102444800000, Date.now());
+    const fields = { day: dayOf(t), d: dr.id, n: dr.name, t, ml: Math.min(3000, srcMl(src, m)), pct: dr.pct, opt: undefined, src };
+    if (i >= 0) Object.assign(S.entries[i], fields);
+    else S.entries.push({ id: newId(), ...fields });
+    n++;
+  }
+  if (n) { S.entries.sort((x, y) => x.t - y.t); save(); }
+  return n;
+}
+
+/** Sets what a sender's drink counts as and updates the entries already received for it. */
+export function setAdxMap(a, s, u, m) {
+  const dr = drink(m.d);
+  if (!dr) return;
+  const clean = { d: dr.id, ml: int(m.ml, 10, 2000, 250) };
+  S.adx.map[adxMapKey(a, s, u)] = clean;
+  for (const e of S.entries) {
+    if (!e.src || e.src.a !== a || e.src.s !== s || (e.src.u || '') !== (u || '')) continue;
+    Object.assign(e, { d: dr.id, n: dr.name, pct: dr.pct, ml: Math.min(3000, srcMl(e.src, clean)) });
+  }
+  save();
+}
+export const adxMap = (a, s, u) => S.adx.map[adxMapKey(a, s, u)] || null;
 
 /* ------------------------------------------------------------------ drinks */
 export function drink(id) {
@@ -286,11 +364,13 @@ export function removeEntry(id) {
   const i = S.entries.findIndex((x) => x.id === id);
   if (i < 0) return null;
   const [e] = S.entries.splice(i, 1);
+  if (e.src) S.adx.gone = [...S.adx.gone.filter((k) => k !== adxEntryKey(e.src)), adxEntryKey(e.src)].slice(-MAX_GONE);
   save();
   return e;
 }
 export function restoreEntry(e) {
   if (S.entries.some((x) => x.id === e.id)) return;
+  if (e.src) S.adx.gone = S.adx.gone.filter((k) => k !== adxEntryKey(e.src));
   S.entries.push(e);
   S.entries.sort((x, y) => x.t - y.t);
   save();

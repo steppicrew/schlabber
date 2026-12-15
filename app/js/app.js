@@ -4,6 +4,7 @@ import * as st from './store.js';
 import * as push from './push.js';
 import { isNative } from './native.js';
 import { CONFIG } from './config.js';
+import * as adx from './adx.js';
 import { $, $$, ICON, blub, celebrate, closeSheet, confetti, countTo, fmt, html, liters, ml, openSheet, pctTxt, raw, setHTML, sheetBody, signed, toast } from './ui.js';
 
 const app = $('#app');
@@ -587,6 +588,7 @@ function renderSettings() {
           <select class="input" id="set-daystart">${[0, 1, 2, 3, 4, 5].map((h) => html`<option value="${h}" ${s.settings.dayStart === h ? 'selected' : ''}>${h}:00</option>`)}</select></label>
         <label class="set-row"><span class="grow"><span class="t">Töne</span><span class="s">Kleines „Blub“ beim Eintragen</span></span><input type="checkbox" class="toggle" id="set-sound" ${s.settings.sound ? 'checked' : ''}></label>
       </div>
+      ${isNative() ? html`<div class="sec-title">Andere Apps</div><div class="card">${adxCard()}</div>` : ''}
       <div class="sec-title">Erinnerungen</div>
       <div class="card">${reminderCard(s.settings.push)}</div>
       <div class="sec-title">Deine Daten</div>
@@ -598,6 +600,7 @@ function renderSettings() {
       </div>
       <p class="foot-note">Schlabber 🐾 · ${s.entries.length} Einträge · privat, ohne Tracking<br>Das Tagesziel ist eine Orientierung, kein ärztlicher Rat.<br>Von <a class="link" href="https://github.com/zissis2019" target="_blank" rel="noopener noreferrer">zissis2019</a> · <a class="link" href="${CONFIG.privacy}" target="_blank" rel="noopener noreferrer">Datenschutz</a> · <a class="link" href="mailto:${CONFIG.contact}">Kontakt</a></p>
     </div></section>`);
+  bindAdxCard();
   $('#set-daystart').onchange = (e) => st.setSetting('dayStart', +e.target.value);
   $('#set-sound').onchange = (e) => st.setSetting('sound', e.target.checked);
   const tog = $('#set-push');
@@ -617,6 +620,55 @@ function renderSettings() {
       rerender();
     };
   });
+}
+
+/** Apps that send drinks to Schlabber (ADX), and what each of their drinks counts as here. */
+function adxCard() {
+  const list = adx.knownSenders();
+  if (!list.length) {
+    return html`<p>Andere Apps auf diesem Handy können Getränke an Schlabber schicken, zum Beispiel Steppi's Beer Counter. Verbinde sie in der anderen App; hier legst du danach fest, was ihre Getränke bei Schlabber zählen.</p>`;
+  }
+  const drinks = st.allDrinks();
+  return list.map((sender) => {
+    const on = sender.state === 'APPROVED';
+    const rows = sender.streams.filter((x) => x.accepted).flatMap((stream) => {
+      const subs = new Map(stream.subs.map((x) => [x.key, x.label || x.key]));
+      for (const e of S().entries) if (e.src && e.src.a === sender.packageName && e.src.s === stream.key && !subs.has(e.src.u || '')) subs.set(e.src.u || '', adx.subLabel(stream, e.src.u));
+      if (!subs.size) subs.set('', stream.name);
+      return [...subs].map(([sub, label]) => {
+        const m = adx.mappingFor(sender.packageName, stream.key, sub);
+        const data = html`data-a="${sender.packageName}" data-s="${stream.key}" data-u="${sub}"`;
+        return html`<div class="set-row adx-row"><span class="grow"><span class="t">${label}</span>${label === stream.name ? '' : html`<span class="s">${stream.name}</span>`}</span>
+          <select class="input" data-adx="d" ${data} aria-label="Getränk bei Schlabber">${drinks.map((d) => html`<option value="${d.id}" ${d.id === m.d ? 'selected' : ''}>${d.name}</option>`)}</select>
+          <input class="input adx-ml" type="number" inputmode="numeric" min="10" max="2000" step="10" value="${m.ml}" data-adx="ml" ${data} aria-label="Menge in ml"><span class="s">ml</span></div>`;
+      });
+    });
+    return html`<div class="set-row"><span class="grow"><span class="t">${sender.label}</span><span class="s">${on ? 'Verbunden – trägt Getränke bei Schlabber ein' : 'Getrennt – Bisheriges bleibt'}</span></span>
+        ${on ? html`<button class="btn ghost small adx-revoke" data-act="adx-revoke" data-pkg="${sender.packageName}" data-label="${sender.label}">Trennen</button>` : ''}</div>
+      ${rows}`;
+  });
+}
+
+function bindAdxCard() {
+  $$('[data-adx]').forEach((el) => {
+    el.onchange = () => {
+      const { a, s, u } = el.dataset;
+      const row = el.closest('.adx-row');
+      const d = $('[data-adx="d"]', row).value;
+      let ml = +$('[data-adx="ml"]', row).value;
+      if (el.dataset.adx === 'd') ml = st.drink(d)?.ml || ml;   // a new drink starts with its usual glass
+      st.setAdxMap(a, s, u, { d, ml });
+      toast('Gespeichert – gilt auch für Bisheriges');
+      rerender();
+    };
+  });
+}
+
+function openAdxRevoke(pkg, label) {
+  openSheet(html`<div class="center"><h2 class="big-title">${label} trennen?</h2>
+    <p class="lead">${label} kann dann keine Getränke mehr bei Schlabber eintragen. Was es schon geschickt hat, bleibt. Neu verbinden geht in ${label}.</p>
+    <button class="btn danger" data-act="adx-revoke-go">Trennen</button></div>`);
+  sheetActions = { 'adx-revoke-go': async () => { await adx.revoke(pkg).catch(() => {}); closeSheet(true); toast(`${label} ist getrennt`); rerender(); } };
 }
 
 function reminderCard(p) {
@@ -736,7 +788,7 @@ function openRestore() {
 }
 function openWipe() {
   openSheet(html`<div class="center"><h2 class="big-title">Alles löschen?</h2>
-    <p class="lead">Alle Einträge, dein Profil und deine Tiere werden von diesem iPhone gelöscht. Das lässt sich nicht rückgängig machen.</p>
+    <p class="lead">Alle Einträge, dein Profil und deine Tiere werden von diesem ${isNative() ? 'Handy' : 'iPhone'} gelöscht. Das lässt sich nicht rückgängig machen.</p>
     <button class="btn" data-act="backup-file">Vorher sichern</button>
     <button class="btn danger" data-act="wipe-go">Ja, endgültig löschen</button></div>`);
   sheetActions = { 'wipe-go': async () => { await push.disable().catch(() => {}); st.resetAll(); closeSheet(true); show('onboard'); } };
@@ -821,6 +873,7 @@ const ACTIONS = {
   'backup-text': () => backupText(),
   restore: () => openRestore(),
   wipe: () => openWipe(),
+  'adx-revoke': (el) => openAdxRevoke(el.dataset.pkg, el.dataset.label),
   'push-test': async (el) => {
     el.disabled = true;
     try { await push.sync(true); await push.sendTest(); toast('Gesendet – sollte gleich erscheinen 🐾'); }
@@ -849,6 +902,9 @@ const pushTick = () => { push.snapshot(); push.sync().catch(() => {}); };
 st.onChange(pushTick);
 show(S().profile ? 'home' : 'onboard');
 pushTick();
+// Drinks from other apps (Android app only): new entries refresh the view, new senders the settings.
+adx.onSenders(() => { if (view === 'settings') rerender(); });
+adx.startAdx(() => { if (view === 'home') { homeShown.total = null; updateHome(false); } else if (view !== 'onboard') rerender(); });
 
 // Refresh at midnight / when coming back to the app.
 let lastDay = st.today();
