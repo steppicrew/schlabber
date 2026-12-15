@@ -12,6 +12,7 @@
     "@netlify/blobs": "11.1.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.6.8"
+    "@capacitor/cli": "7.6.8",
+    "googleapis": "176.0.0"
   }
 }
