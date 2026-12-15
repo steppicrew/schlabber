@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
+    <string name="connect_title">Getränke von %1$s empfangen?</string>
+    <string name="connect_text">%1$s möchte diese Getränke in Schlabber eintragen. Es kann nur seine eigenen Einträge anlegen, ändern und löschen und nichts aus Schlabber lesen. Trennen kannst du es jederzeit in Schlabber unter Einstellungen → Andere Apps.</string>
+    <string name="connect_cancel">Abbrechen</string>
+    <string name="connect_allow">Erlauben</string>
+</resources>

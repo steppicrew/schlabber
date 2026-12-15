@@ -19,6 +19,7 @@ import de.steppicrew.adx.AdxStreamProposal;
 import de.steppicrew.adx.AdxSub;
 import de.steppicrew.adx.receiver.AdxConnectSession;
 import de.steppicrew.adx.receiver.AdxStreamGrant;
+import de.steppicrew.schlabber.R;
 
 /**
  * The approval screen another app opens to send drinks to Schlabber (ADX
@@ -41,10 +42,8 @@ public class ConnectActivity extends Activity {
         box.setPadding(pad, pad, pad, dp(12));
 
         String label = session.getSenderLabel();
-        box.addView(text("Getränke von " + label + " empfangen?", 20, true));
-        box.addView(text(label + " möchte diese Getränke in Schlabber eintragen. Es kann nur seine eigenen "
-            + "Einträge anlegen, ändern und löschen und nichts aus Schlabber lesen. Trennen kannst du es "
-            + "jederzeit in Schlabber unter Einstellungen → Andere Apps.", 15, false));
+        box.addView(text(getString(R.string.connect_title, label), 20, true));
+        box.addView(text(getString(R.string.connect_text, label), 15, false));
 
         Map<String, CheckBox> boxes = new LinkedHashMap<>();
         for (AdxStreamProposal stream : session.getRequest().getStreams()) {
@@ -63,10 +62,10 @@ public class ConnectActivity extends Activity {
         buttons.setOrientation(LinearLayout.HORIZONTAL);
         buttons.setPadding(0, dp(16), 0, 0);
         Button cancel = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        cancel.setText("Abbrechen");
+        cancel.setText(R.string.connect_cancel);
         cancel.setOnClickListener(v -> session.cancel());
         Button allow = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        allow.setText("Erlauben");
+        allow.setText(R.string.connect_allow);
         allow.setOnClickListener(v -> {
             Map<String, AdxStreamGrant> grants = new LinkedHashMap<>();
             for (AdxStreamProposal stream : session.getRequest().getStreams()) {

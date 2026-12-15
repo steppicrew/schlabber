@@ -4,4 +4,9 @@
     <string name="title_activity_main">Schlabber</string>
     <string name="package_name">de.steppicrew.schlabber</string>
     <string name="custom_url_scheme">de.steppicrew.schlabber</string>
+    <!-- ADX approval screen (ConnectActivity); German in values-de. %1$s is the sending app's name. -->
+    <string name="connect_title">Receive drinks from %1$s?</string>
+    <string name="connect_text">%1$s wants to log these drinks in Schlabber. It can only create, change and delete its own entries and cannot read anything from Schlabber. You can disconnect it any time in Schlabber under Settings → Other apps.</string>
+    <string name="connect_cancel">Cancel</string>
+    <string name="connect_allow">Allow</string>
 </resources>
