@@ -5,6 +5,8 @@ import { LANGS, t, type Lang } from '../i18n/index.ts';
 import { liters } from '../lib/format.ts';
 import * as push from '../push.ts';
 import * as adx from '../adx.ts';
+import * as health from '../health.ts';
+import { HealthCard } from './HealthCard.tsx';
 import { isNative } from '../native.ts';
 import { CONFIG } from '../generated/config.ts';
 import { TopBar } from '../components/common.tsx';
@@ -44,6 +46,7 @@ export function Settings(): JSX.Element {
               {(['', ...LANGS] as const).map((l) => <option key={l} value={l}>{l ? LANG_NAMES[l] : t('settings.langSystem')}</option>)}</select></label>
         </div>
         {isNative() && <><div className="sec-title">{t('settings.otherApps')}</div><div className="card"><AdxCard /></div></>}
+        {health.supported() && <><div className="sec-title">{t('settings.health')}</div><div className="card"><HealthCard /></div></>}
         <div className="sec-title">{t('settings.reminders')}</div>
         <div className="card"><ReminderCard p={s.settings.push} /></div>
         <div className="sec-title">{t('settings.data')}</div>

@@ -3,6 +3,7 @@ import './styles/app.scss';
 import * as st from './store.ts';
 import * as push from './push.ts';
 import * as adx from './adx.ts';
+import * as health from './health.ts';
 import { isNative } from './native.ts';
 import { t } from './i18n/index.ts';
 import { toast, useUi } from './ui.ts';
@@ -20,6 +21,8 @@ pushTick();
 
 // Drinks from other apps (Android app only); they arrive without the count-up (saved quietly).
 adx.startAdx(() => {});
+// Hydration to Health Connect (Android app only, if switched on in the settings).
+health.startHealth();
 
 // A new day at midnight or when coming back to the app: the home screen jumps to the new day.
 const tick = (): void => {
