@@ -32,7 +32,8 @@ function fresh() {
     profile: null,
     goals: [],
     entries: [],
-    drinks: { quick: [...DEFAULT_QUICK], edits: {}, custom: [] },
+    // last: what was chosen the last time a drink was saved here ({ ml, opt }), offered again next time
+    drinks: { quick: [...DEFAULT_QUICK], edits: {}, custom: [], last: {} },
     animals: { unlocked: ['katze'], active: 'katze', granted: 0 },
     // Android app only: drinks from other apps (ADX). map: "<app>|<stream>|<sub>" → { d, ml };
     // gone: "<app>|<stream>|<id>" of received entries deleted here, so the sender can't bring them back.
@@ -120,6 +121,13 @@ export function sanitize(input) {
         if (typeof e.pct === 'number') clean.pct = int(e.pct, -400, 200, 100);
         if (typeof e.ml === 'number') clean.ml = int(e.ml, 10, 2000, 250);
         if (Object.keys(clean).length) out.drinks.edits[id] = clean;
+      }
+    }
+    if (plain(d.last)) {
+      const known = (id) => DRINKS.some((x) => x.id === id) || out.drinks.custom.some((x) => x.id === id);
+      for (const [id, l] of Object.entries(d.last).slice(0, 300)) {
+        if (!idOk(id) || !known(id) || !plain(l)) continue;
+        out.drinks.last[id] = { ml: int(l.ml, 10, 3000, 250), opt: ['kuh', 'hafer'].includes(l.opt) ? l.opt : undefined };
       }
     }
     if (Array.isArray(d.quick)) {
@@ -364,15 +372,21 @@ export function addEntry({ d, ml, day, t, opt }) {
   if (!dr) throw new Error('Unbekanntes Getränk');
   const e = { id: newId(), day, d, n: dr.name, t, ml: Math.round(ml), pct: dr.pct, opt: dr.milk ? opt : undefined, r: 1 };
   S.entries.push(e);
+  remember(e);
   changed('upsert', e);
   S.entries.sort((x, y) => x.t - y.t);
   save();
   return e;
 }
+/** What was chosen for a drink last time, or null: the add sheet starts from it. */
+export const lastChoice = (id) => S.drinks.last[id] || null;
+function remember(e) { S.drinks.last[e.d] = { ml: e.ml, opt: e.opt }; }
+
 export function updateEntry(id, patch) {
   const e = S.entries.find((x) => x.id === id);
   if (!e) return;
   Object.assign(e, patch);
+  if (!e.src) remember(e);
   bump(e);
   changed('upsert', e);
   S.entries.sort((x, y) => x.t - y.t);

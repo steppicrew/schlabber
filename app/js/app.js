@@ -166,15 +166,18 @@ function openAdd(drinkId, { day = null, entry = null } = {}) {
   if (!d) return;
   const t = st.today();
   const now = new Date();
+  const last = entry ? null : st.lastChoice(d.id);   // a new entry starts from what was chosen last time
   const f = {
-    ml: entry ? entry.ml : d.ml,
-    opt: entry ? entry.opt : d.milk ? 'kuh' : undefined,
+    ml: entry ? entry.ml : last?.ml ?? d.ml,
+    opt: entry ? entry.opt : d.milk ? last?.opt ?? 'kuh' : undefined,
     day: entry ? entry.day : day || t,
     time: entry ? timeOf(entry.t) : timeOf(now),
     pct: entry ? entry.pct : d.pct,
   };
   const presets = d.shape === 'shot' ? [20, 40] : d.shape === 'espresso' ? [30, 60] : d.shape === 'flute' ? [100, 150, 200] :
     [100, 150, 200, 250, 300, 330, 400, 500, 750];
+  // The amount the sheet opens with (remembered or the entry's) stays pickable as a chip.
+  const preset = presets.includes(f.ml) ? presets : [...presets, f.ml].sort((a, b) => a - b);
   const minDay = st.addDays(t, -366);
 
   const draw = () => {
@@ -186,7 +189,7 @@ function openAdd(drinkId, { day = null, entry = null } = {}) {
       <div class="stepper"><button data-act="ml-step" data-n="-50" aria-label="50 ml weniger">−</button>
         <output id="mlout">${fmt(f.ml)}<small> ml</small></output>
         <button data-act="ml-step" data-n="50" aria-label="50 ml mehr">+</button></div>
-      <div class="chips">${presets.map((p) => html`<button class="chip ${p === f.ml ? 'on' : ''}" data-act="ml-set" data-n="${p}">${p}</button>`)}</div>
+      <div class="chips">${preset.map((p) => html`<button class="chip ${p === f.ml ? 'on' : ''}" data-act="ml-set" data-n="${p}">${p}</button>`)}</div>
       ${d.milk ? html`<div class="opt-title">Milch</div><div class="chips">${MILK_OPTIONS.map((o) => html`<button class="chip ${f.opt === o.id ? 'on' : ''}" data-act="opt" data-o="${o.id}">${o.name}</button>`)}</div>` : ''}
       <div class="opt-title">Wann</div>
       <div class="chips"><button class="chip ${isToday ? 'on' : ''}" data-act="day" data-d="${t}">Heute</button>
