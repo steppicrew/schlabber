@@ -1,8 +1,8 @@
 {
   "name": "schlabber",
   "private": true,
-  "version": "1.0.3",
-  "androidVersionCode": 4,
+  "version": "1.0.4",
+  "androidVersionCode": 5,
   "type": "module",
   "description": "Schlabber: Web-App (React, TypeScript, Vite), Server-Teil der Web-Erinnerungen (Netlify Functions) und Android-Hülle (Capacitor).",
   "dependencies": {
