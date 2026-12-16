@@ -6,7 +6,7 @@
 Outputs:
   PRIVACY.md                    all languages, for reading in the repo
   docs/privacy/<lang>.html      one page per language (GitHub Pages of this repo, served from main:/docs)
-  docs/privacy/index.html       the URL in Play Console: sends a visitor to their language, else English
+  docs/privacy/index.html       the URL in Play Console: the English page (no redirect, Google refuses those)
 
 German and English are in POLICY.json; every other language is werkzeug/privacy/i18n/<code>.json
 ({label, labels, policy}), merged in after them. Keep the facts in sync across all of them. CONTACT_EMAIL comes
@@ -129,34 +129,29 @@ p,li{color:var(--fg)}
 ul{padding-left:1.2em}
 a{color:var(--accent)}
 .meta{color:var(--muted);font-size:.9rem;margin:0 0 20px}
-nav{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);
+nav{margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted);
 display:flex;flex-wrap:wrap;column-gap:14px;row-gap:4px}
-nav a{white-space:nowrap}
+nav a,nav b{white-space:nowrap}
+nav b{color:var(--fg)}
 """.strip()
 
 
-def page_html(doc: Document, lang: str, contact: str, redirect: bool = False) -> str:
+def page_html(doc: Document, lang: str, contact: str) -> str:
+    """One language's page, the languages linked at the top. No redirects (Google refuses them for the policy URL)."""
     p, labels = doc['policies'][lang], doc['labels'][lang]
     sections = '\n'.join(f'<h2>{inline_html(h)}</h2>\n{blocks_html(b, contact)}' for h, b in p['sections'])
-    others = ''.join(
-        f'<a href="./{code}.html" hreflang="{code}" lang="{code}">{html.escape(name)}</a>'
-        for code, name in doc['languages'].items() if code != lang
+    langs = ''.join(
+        f'<b lang="{code}" aria-current="page">{html.escape(name)}</b>' if code == lang
+        else f'<a href="./{code}.html" hreflang="{code}" lang="{code}">{html.escape(name)}</a>'
+        for code, name in doc['languages'].items()
     )
-    script = ''
-    if redirect:
-        supported = json.dumps(sorted(doc['languages']))
-        script = (
-            '<script>(function(){var s=' + supported + ';var l=navigator.languages||[navigator.language||"en"];'
-            'for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().split("-")[0];if(c==="no"||c==="nn")c="nb";'
-            'if(c!=="' + DEFAULT + '"&&s.indexOf(c)!==-1){location.replace("./"+c+".html");return;}}})();</script>\n'
-        )
     return (
         f'<!doctype html>\n<!-- {GENERATED} -->\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        f'<title>{html.escape(p["title"])}</title>\n<style>{STYLE}</style>\n{script}</head>\n<body>\n<main>\n'
+        f'<title>{html.escape(p["title"])}</title>\n<style>{STYLE}</style>\n</head>\n<body>\n<main>\n'
+        f'<nav aria-label="{html.escape(labels["languages"])}">{langs}</nav>\n'
         f'<h1>{html.escape(p["title"])}</h1>\n<p class="meta">{html.escape(labels["updated"])}: {doc["effectiveDate"]}</p>\n'
-        f'{blocks_html(list(p["intro"]), contact)}\n{sections}\n'
-        f'<nav aria-label="{html.escape(labels["languages"])}">{others}</nav>\n</main>\n</body>\n</html>\n'
+        f'{blocks_html(list(p["intro"]), contact)}\n{sections}\n</main>\n</body>\n</html>\n'
     )
 
 
@@ -177,7 +172,7 @@ def main(argv: list[str]) -> int:
     doc = load()
     contact, page_dir = settings()
     outputs: dict[str, str] = {PRIVACY_MD: markdown(doc, contact)}
-    outputs[os.path.join(page_dir, 'index.html')] = page_html(doc, DEFAULT, contact, redirect=True)
+    outputs[os.path.join(page_dir, 'index.html')] = page_html(doc, DEFAULT, contact)
     for lang in doc['languages']:
         outputs[os.path.join(page_dir, f'{lang}.html')] = page_html(doc, lang, contact)
     outputs[os.path.join(page_dir, '.nojekyll')] = ''

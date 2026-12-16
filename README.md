@@ -76,7 +76,7 @@ werkzeug/android-build.sh debug            # baut dist/, cap sync, → [D] Schla
 Datenschutzerklärung: öffentlich unter https://steppicrew.github.io/schlabber/privacy/ (GitHub Pages aus `docs/`),
 Kopie in [PRIVACY.md](PRIVACY.md). Der Text steht pro Sprache in `werkzeug/privacy/POLICY.json` (eine Sprache
 mehr = ein Eintrag mehr); `werkzeug/privacy.py` erzeugt daraus PRIVACY.md und je Sprache eine Seite in
-`docs/privacy/`, deren `index.html` zur Sprache des Browsers weiterleitet.
+`docs/privacy/`; `index.html` ist die englische Fassung (ohne Weiterleitung: die lehnt Google ab), oben die Links zu allen Sprachen.
 
 Webseite: https://steppicrew.github.io/schlabber/ – `werkzeug/website.py` baut sie aus den Play-Texten in
 `store-listing/` (je Sprache eine Seite in `docs/`).
