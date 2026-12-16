@@ -5,8 +5,10 @@ export const PawIcon = (): JSX.Element => (
   <svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4" /><ellipse cx="5.5" cy="10.5" rx="2.2" ry="2.8" /><ellipse cx="9.3" cy="6.2" rx="2.2" ry="2.9" /><ellipse cx="14.7" cy="6.2" rx="2.2" ry="2.9" /><ellipse cx="18.5" cy="10.5" rx="2.2" ry="2.8" /></svg>
 );
 
+/** The history: a calendar with a drop. */
 export const CalIcon = (): JSX.Element => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 9q4.5-3 9 0t9 0M3 14q4.5-3 9 0t9 0M3 19q4.5-3 9 0t9 0" /><path d="M12 2.5c-1.8 2-2.6 3.3-2.6 4.4a2.6 2.6 0 0 0 5.2 0c0-1.1-.8-2.4-2.6-4.4Z" fill="currentColor" stroke="none" /></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+    <path d="M12 12.2c-1.6 1.8-2.3 2.9-2.3 3.9a2.3 2.3 0 0 0 4.6 0c0-1-.7-2.1-2.3-3.9Z" fill="currentColor" stroke="none" /></svg>
 );
 
 export const GearIcon = (): JSX.Element => (
