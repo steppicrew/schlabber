@@ -1,6 +1,7 @@
 Nyt i Schlabber:
-• Schlabber Pro: eksport som tabel (CSV) og rapport (PDF) for en uge, måned, år eller vilkårlig periode – køb én gang, alle fremtidige Pro-funktioner inkluderet
-• Backups kan beskyttes med en adgangskode
-• Ny telefon: gendan en backup allerede ved første start, og slå påmindelser og Health Connect til igen
-• Sojamælk og en favoritstjerne direkte i tilføj-dialogen
-• Alle tekster på 24 sprog
+• Påmindelser kommer mere præcist og viser altid den aktuelle mængde
+• Del dine sejre: mål nået eller et nyt dyr som billede til Signal, WhatsApp m.fl.
+• Anbefal Schlabber med QR-kode eller link
+• Backup og CSV-eksport åbner delemenuen
+• Schlabber Pro: eksport som CSV og PDF – køb én gang
+• Liggende og tablets, backup med adgangskode, sojamælk, 24 sprog

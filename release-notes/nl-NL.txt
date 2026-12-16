@@ -1,6 +1,7 @@
 Nieuw in Schlabber:
-• Schlabber Pro: exporteren als tabel (CSV) en rapport (PDF) voor een week, maand, jaar of willekeurige periode – één keer kopen, elke toekomstige Pro-functie inbegrepen
-• Back-ups kunnen met een wachtwoord worden beveiligd
-• Nieuwe telefoon: herstel een back-up meteen bij de eerste start en zet herinneringen en Health Connect weer aan
-• Sojamelk, en een favorietenster direct in het toevoegvenster
-• Alle teksten in 24 talen
+• Herinneringen komen stipter en noemen altijd de actuele hoeveelheid
+• Deel successen: doel gehaald of een nieuw dier als afbeelding voor Signal, WhatsApp enz.
+• Schlabber aanbevelen via QR-code of link
+• Back-up en CSV-export openen het deelmenu
+• Schlabber Pro: export als CSV en PDF – eenmalig kopen
+• Liggend en tablets, back-up met wachtwoord, sojamelk, 24 talen

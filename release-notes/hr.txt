@@ -1,6 +1,7 @@
 Novo u Schlabberu:
-• Schlabber Pro: izvoz kao tablica (CSV) i izvještaj (PDF) za tjedan, mjesec, godinu ili bilo koje razdoblje – kupi jednom, sve buduće Pro značajke uključene
-• Sigurnosne kopije mogu se zaštititi lozinkom
-• Novi mobitel: vrati kopiju odmah pri prvom pokretanju i ponovno uključi podsjetnike i Health Connect
-• Sojino mlijeko i zvjezdica za omiljena izravno u dijalogu za dodavanje
-• Svi tekstovi na 24 jezika
+• Podsjetnici stižu točnije i uvijek navode trenutačnu količinu
+• Podijeli uspjehe: cilj postignut ili nova životinja kao slika za Signal, WhatsApp i sl.
+• Preporuči Schlabber QR kodom ili poveznicom
+• Sigurnosna kopija i CSV izvoz otvaraju izbornik za dijeljenje
+• Schlabber Pro: izvoz u CSV i PDF – jednokratna kupnja
+• Vodoravno i tableti, kopija s lozinkom, sojino mlijeko, 24 jezika

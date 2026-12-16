@@ -1,6 +1,7 @@
 Uutta Schlabberissa:
-• Schlabber Pro: vienti taulukkona (CSV) ja raporttina (PDF) viikolta, kuukaudelta, vuodelta tai mieleiseltä ajanjaksolta – osta kerran, kaikki tulevat Pro-ominaisuudet mukana
-• Varmuuskopiot voi suojata salasanalla
-• Uusi puhelin: palauta varmuuskopio heti ensimmäisellä käynnistyksellä ja ota muistutukset ja Health Connect taas käyttöön
-• Soijamaito ja suosikkitähti suoraan lisäysikkunassa
-• Kaikki tekstit 24 kielellä
+• Muistutukset tulevat täsmällisemmin ja kertovat aina nykyisen määrän
+• Jaa onnistumiset: tavoite saavutettu tai uusi eläin kuvana Signaliin, WhatsAppiin ym.
+• Suosittele Schlabberia QR-koodilla tai linkillä
+• Varmuuskopio ja CSV-vienti avaavat jakovalikon
+• Schlabber Pro: vienti CSV- ja PDF-muodossa – kertaosto
+• Vaakasuunta ja tabletit, salasanasuojattu varmuuskopio, soijamaito, 24 kieltä

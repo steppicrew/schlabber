@@ -1,6 +1,7 @@
 Novità in Schlabber:
-• Schlabber Pro: esporta come tabella (CSV) e report (PDF) per settimana, mese, anno o qualsiasi periodo – acquisto unico, tutte le future funzioni Pro incluse
-• I backup si possono proteggere con una password
-• Nuovo telefono: ripristina un backup già al primo avvio e riattiva promemoria e Health Connect
-• Latte di soia e stella dei preferiti direttamente nella finestra di aggiunta
-• Tutti i testi in 24 lingue
+• I promemoria arrivano più puntuali e mostrano sempre la quantità attuale
+• Condividi i traguardi: obiettivo raggiunto o nuovo animale come immagine per Signal, WhatsApp e altri
+• Consiglia Schlabber con codice QR o link
+• Backup ed esportazione CSV aprono il menu di condivisione
+• Schlabber Pro: esporta in CSV e PDF, acquisto unico
+• Orizzontale e tablet, backup con password, latte di soia, 24 lingue

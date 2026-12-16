@@ -1,6 +1,7 @@
-Nouveau dans Schlabber :
-• Schlabber Pro : export en tableau (CSV) et en rapport (PDF) pour une semaine, un mois, une année ou toute période – un seul achat, toutes les futures fonctions Pro incluses
-• Sauvegardes protégeables par mot de passe
-• Nouveau téléphone : restaurer une sauvegarde dès le premier démarrage et réactiver rappels et Health Connect
-• Lait de soja, et étoile de favori directement dans l’ajout
-• Tous les textes en 24 langues
+Nouveautés de Schlabber :
+• Les rappels arrivent plus ponctuellement et indiquent toujours la quantité actuelle
+• Partage tes réussites : objectif atteint ou nouvel animal en image pour Signal, WhatsApp, etc.
+• Recommande Schlabber par QR code ou lien
+• La sauvegarde et l’export CSV ouvrent le menu de partage
+• Schlabber Pro : export CSV et PDF – un seul achat
+• Paysage et tablettes, sauvegarde avec mot de passe, lait de soja, 24 langues

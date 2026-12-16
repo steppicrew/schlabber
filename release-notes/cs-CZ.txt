@@ -1,6 +1,7 @@
 Novinky ve Schlabberu:
-• Schlabber Pro: export jako tabulka (CSV) a zpráva (PDF) za týden, měsíc, rok nebo libovolné období – kup jednou, všechny budoucí funkce Pro v ceně
-• Zálohy lze chránit heslem
-• Nový telefon: obnov zálohu hned při prvním spuštění a znovu zapni připomínky a Health Connect
-• Sójové mléko a hvězdička oblíbených přímo v okně přidání
-• Všechny texty ve 24 jazycích
+• Připomínky chodí přesněji a vždy uvádějí aktuální množství
+• Sdílej úspěchy: splněný cíl nebo nové zvíře jako obrázek pro Signal, WhatsApp a další
+• Doporuč Schlabber QR kódem nebo odkazem
+• Záloha dat a export CSV otevírají nabídku sdílení
+• Schlabber Pro: export do CSV a PDF – jednorázový nákup
+• Na šířku a tablety, záloha s heslem, sójové mléko, 24 jazyků

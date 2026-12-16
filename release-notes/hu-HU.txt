@@ -1,6 +1,7 @@
 Újdonságok a Schlabberben:
-• Schlabber Pro: exportálás táblázatként (CSV) és jelentésként (PDF) egy hétre, hónapra, évre vagy tetszőleges időszakra – egyszer megveszed, minden jövőbeli Pro funkció benne van
-• A mentések jelszóval védhetők
-• Új telefon: állíts vissza egy mentést már az első indításkor, és kapcsold vissza az emlékeztetőket és a Health Connectet
-• Szójatej és kedvenccsillag közvetlenül a hozzáadási ablakban
-• Minden szöveg 24 nyelven
+• Az emlékeztetők pontosabban érkeznek, és mindig az aktuális mennyiséget mutatják
+• Oszd meg a sikereidet: teljesített cél vagy új állat képként Signalra, WhatsAppra stb.
+• Ajánld a Schlabbert QR-kóddal vagy linkkel
+• A biztonsági mentés és a CSV-export a megosztás menüt nyitja meg
+• Schlabber Pro: export CSV-be és PDF-be – egyszeri vásárlás
+• Fekvő mód és tabletek, jelszavas mentés, szójatej, 24 nyelv

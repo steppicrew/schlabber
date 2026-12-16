@@ -1,6 +1,7 @@
 New in Schlabber:
-• Schlabber Pro: export as a table (CSV) and a report (PDF) for a week, month, year or any period – buy once, every future Pro feature included
-• Backups can be protected with a password
-• New phone: restore a backup right at the first start and switch reminders and Health Connect back on
-• Soy milk, and a favourite star right in the add dialog
-• All texts in 24 languages
+• Reminders arrive more punctually and always show the current amount
+• Share achievements: goal reached or a new animal as a picture for Signal, WhatsApp & co.
+• Recommend Schlabber by QR code or link
+• Backup and CSV export open the share menu
+• Schlabber Pro: export as CSV and PDF – buy once
+• Landscape and tablets, password-protected backups, soy milk, 24 languages

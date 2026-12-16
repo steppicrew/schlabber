@@ -1,6 +1,7 @@
-Nou în Schlabber:
-• Schlabber Pro: export ca tabel (CSV) și raport (PDF) pentru o săptămână, o lună, un an sau orice perioadă – cumperi o dată, toate funcțiile Pro viitoare incluse
-• Copiile de siguranță pot fi protejate cu parolă
-• Telefon nou: restaurează o copie chiar la prima pornire și repornește mementourile și Health Connect
-• Lapte de soia și steluța de favorit direct la adăugare
-• Toate textele în 24 de limbi
+Noutăți în Schlabber:
+• Mementourile vin mai punctual și arată mereu cantitatea actuală
+• Împărtășește reușitele: obiectiv atins sau un animal nou ca imagine pentru Signal, WhatsApp etc.
+• Recomandă Schlabber prin cod QR sau link
+• Copia de siguranță și exportul CSV deschid meniul de partajare
+• Schlabber Pro: export CSV și PDF – cumperi o dată
+• Orizontal și tablete, copie cu parolă, lapte de soia, 24 de limbi

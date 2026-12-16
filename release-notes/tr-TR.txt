@@ -1,6 +1,7 @@
-Schlabber’da yeni:
-• Schlabber Pro: bir hafta, ay, yıl ya da istediğin dönem için tablo (CSV) ve rapor (PDF) olarak dışa aktarma – bir kez satın al, gelecekteki tüm Pro özellikleri dahil
-• Yedekler parolayla korunabilir
-• Yeni telefon: ilk açılışta hemen bir yedeği geri yükle, hatırlatıcıları ve Health Connect’i yeniden aç
-• Soya sütü ve ekleme penceresinde doğrudan favori yıldızı
-• Tüm metinler 24 dilde
+Schlabber’da yenilikler:
+• Hatırlatmalar daha zamanında gelir ve her zaman güncel miktarı gösterir
+• Başarılarını paylaş: ulaşılan hedef ya da yeni hayvan, Signal, WhatsApp vb. için resim olarak
+• Schlabber’ı QR kod veya bağlantıyla öner
+• Yedekleme ve CSV dışa aktarma paylaşım menüsünü açar
+• Schlabber Pro: CSV ve PDF olarak dışa aktarma – tek seferlik satın alma
+• Yatay mod ve tabletler, şifreli yedek, soya sütü, 24 dil

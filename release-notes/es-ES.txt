@@ -1,6 +1,7 @@
 Novedades en Schlabber:
-• Schlabber Pro: exportar como tabla (CSV) e informe (PDF) de una semana, un mes, un año o cualquier periodo; compra única, con todas las futuras funciones Pro
-• Las copias de seguridad se pueden proteger con contraseña
-• Móvil nuevo: restaura una copia ya en el primer inicio y vuelve a activar recordatorios y Health Connect
-• Bebida de soja y estrella de favorito en el propio diálogo de añadir
-• Todos los textos en 24 idiomas
+• Los recordatorios llegan más puntuales y muestran siempre la cantidad actual
+• Comparte tus logros: objetivo cumplido o un animal nuevo como imagen para Signal, WhatsApp y más
+• Recomienda Schlabber con código QR o enlace
+• La copia de seguridad y la exportación CSV abren el menú de compartir
+• Schlabber Pro: exporta en CSV y PDF, pago único
+• Horizontal y tabletas, copias con contraseña, leche de soja, 24 idiomas

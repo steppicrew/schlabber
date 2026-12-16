@@ -1,6 +1,7 @@
 Neu in Schlabber:
-• Schlabber Pro: Export als Tabelle (CSV) und Bericht (PDF) für Woche, Monat, Jahr oder einen Zeitraum – einmal kaufen, alle künftigen Pro-Funktionen inklusive
-• Sicherung auf Wunsch mit Passwort geschützt
-• Neues Handy: Sicherung schon beim ersten Start einspielen, Erinnerungen und Health Connect gleich wieder einschalten
-• Sojamilch, Favoriten-Stern direkt beim Hinzufügen
-• Alle Texte in 24 Sprachen
+• Erinnerungen kommen pünktlicher und nennen immer die aktuelle Menge
+• Erfolge teilen: Ziel geschafft oder neues Tier als Bild für Signal, WhatsApp & Co.
+• Schlabber weiterempfehlen per QR-Code oder Link
+• Datensicherung und CSV-Export öffnen das Teilen-Menü
+• Schlabber Pro: Export als CSV und PDF – einmal kaufen
+• Querformat und Tablets, Sicherung mit Passwort, Sojamilch, 24 Sprachen
