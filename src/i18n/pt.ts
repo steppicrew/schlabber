@@ -229,6 +229,7 @@ const pt: Catalogue = {
   'adx.revoke': 'Desligar',
   'adx.mapSaved': 'Guardado – aplica-se também a registos anteriores',
   'adx.mapFold': 'Associar bebidas ({n})',
+  'adx.targetsFold': 'Ligadas: {on} · não ligadas: {off}',
   'adx.backfillQueued': 'A enviar registos anteriores',
   'adx.backfillNone': 'Nada para enviar',
   'adx.revokeTitle': 'Desligar {label}?',

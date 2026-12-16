@@ -229,6 +229,7 @@ const zh: Catalogue = {
   'adx.revoke': '断开连接',
   'adx.mapSaved': '已保存——也适用于以前的记录',
   'adx.mapFold': '饮品对应（{n}）',
+  'adx.targetsFold': '已连接：{on}・未连接：{off}',
   'adx.backfillQueued': '正在发送以前的记录',
   'adx.backfillNone': '没有要发送的内容',
   'adx.revokeTitle': '断开{label}？',

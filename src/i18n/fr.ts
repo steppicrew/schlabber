@@ -229,6 +229,7 @@ const fr: Catalogue = {
   'adx.revoke': 'Déconnecter',
   'adx.mapSaved': 'Enregistré – vaut aussi pour les anciennes entrées',
   'adx.mapFold': 'Associer les boissons ({n})',
+  'adx.targetsFold': 'Connectées : {on} · non connectées : {off}',
   'adx.backfillQueued': 'Envoi des anciennes entrées',
   'adx.backfillNone': 'Rien à envoyer',
   'adx.revokeTitle': 'Déconnecter {label} ?',

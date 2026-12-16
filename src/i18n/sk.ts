@@ -234,6 +234,7 @@ const sk: Catalogue = {
   'adx.revoke': 'Odpojiť',
   'adx.mapSaved': 'Uložené – platí aj pre staršie záznamy',
   'adx.mapFold': 'Priradiť nápoje ({n})',
+  'adx.targetsFold': 'Pripojené: {on} · nepripojené: {off}',
   'adx.backfillQueued': 'Posielajú sa staršie záznamy',
   'adx.backfillNone': 'Nie je čo poslať',
   'adx.revokeTitle': 'Odpojiť {label}?',

@@ -229,6 +229,7 @@ const sv: Catalogue = {
   'adx.revoke': 'Koppla från',
   'adx.mapSaved': 'Sparat – gäller även tidigare poster',
   'adx.mapFold': 'Koppla drycker ({n})',
+  'adx.targetsFold': 'Anslutna: {on} · inte anslutna: {off}',
   'adx.backfillQueued': 'Skickar tidigare poster',
   'adx.backfillNone': 'Inget att skicka',
   'adx.revokeTitle': 'Koppla från {label}?',

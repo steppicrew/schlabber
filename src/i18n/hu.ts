@@ -229,6 +229,7 @@ const hu: Catalogue = {
   'adx.revoke': 'Leválasztás',
   'adx.mapSaved': 'Mentve – a korábbi bejegyzésekre is érvényes',
   'adx.mapFold': 'Italok hozzárendelése ({n})',
+  'adx.targetsFold': 'Csatlakoztatva: {on} · nincs csatlakoztatva: {off}',
   'adx.backfillQueued': 'Korábbi bejegyzések küldése',
   'adx.backfillNone': 'Nincs mit küldeni',
   'adx.revokeTitle': 'Leválasztod: {label}?',

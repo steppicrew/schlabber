@@ -229,6 +229,7 @@ const da: Catalogue = {
   'adx.revoke': 'Afbryd',
   'adx.mapSaved': 'Gemt – gælder også tidligere registreringer',
   'adx.mapFold': 'Tildel drikke ({n})',
+  'adx.targetsFold': 'Forbundet: {on} · ikke forbundet: {off}',
   'adx.backfillQueued': 'Sender tidligere registreringer',
   'adx.backfillNone': 'Intet at sende',
   'adx.revokeTitle': 'Afbryd {label}?',

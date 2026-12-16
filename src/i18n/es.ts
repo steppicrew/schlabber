@@ -229,6 +229,7 @@ const es: Catalogue = {
   'adx.revoke': 'Desconectar',
   'adx.mapSaved': 'Guardado; vale también para entradas anteriores',
   'adx.mapFold': 'Asignar bebidas ({n})',
+  'adx.targetsFold': 'Conectadas: {on} · sin conectar: {off}',
   'adx.backfillQueued': 'Enviando entradas anteriores',
   'adx.backfillNone': 'Nada que enviar',
   'adx.revokeTitle': '¿Desconectar {label}?',

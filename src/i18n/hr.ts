@@ -233,6 +233,7 @@ const hr: Catalogue = {
   'adx.revoke': 'Odspoji',
   'adx.mapSaved': 'Spremljeno – vrijedi i za starije unose',
   'adx.mapFold': 'Dodijeli pića ({n})',
+  'adx.targetsFold': 'Povezano: {on} · nije povezano: {off}',
   'adx.backfillQueued': 'Šalju se stariji unosi',
   'adx.backfillNone': 'Nema ništa za slanje',
   'adx.revokeTitle': 'Odspojiti {label}?',

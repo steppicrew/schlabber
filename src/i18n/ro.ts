@@ -229,6 +229,7 @@ const ro: Catalogue = {
   'adx.revoke': 'Deconectează',
   'adx.mapSaved': 'Salvat – se aplică și intrărilor vechi',
   'adx.mapFold': 'Asociază băuturile ({n})',
+  'adx.targetsFold': 'Conectate: {on} · neconectate: {off}',
   'adx.backfillQueued': 'Se trimit intrările vechi',
   'adx.backfillNone': 'Nimic de trimis',
   'adx.revokeTitle': 'Deconectezi {label}?',

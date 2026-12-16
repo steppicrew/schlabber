@@ -229,6 +229,7 @@ const ja: Catalogue = {
   'adx.revoke': '接続を解除',
   'adx.mapSaved': '保存しました。過去の記録にも適用されます',
   'adx.mapFold': '飲み物の割り当て（{n}）',
+  'adx.targetsFold': '接続中：{on}・未接続：{off}',
   'adx.backfillQueued': '過去の記録を送信中',
   'adx.backfillNone': '送るものはありません',
   'adx.revokeTitle': '{label}との接続を解除する？',

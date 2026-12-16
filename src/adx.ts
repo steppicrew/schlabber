@@ -226,11 +226,14 @@ export async function refreshTargets(): Promise<void> {
   if (JSON.stringify([targets, receivers]) !== JSON.stringify([now.targets, now.receivers])) useAdx.setState({ targets, receivers });
 }
 
+/** Schlabber itself in any variant (store, debug): never a target of its own drinks. */
+export const isSelf = (pkg: string): boolean => pkg.startsWith('de.steppicrew.schlabber');
+
 /** Installed apps that can receive Schlabber's entries and aren't connected: the home screen suggests them,
  *  except those the user said never to ask about again. */
 export function unconnectedReceivers(a: AdxStore = useAdx.getState(), never: readonly string[] = st.state().settings.adxNever): Receiver[] {
   const active = new Set(a.targets.filter((x) => x.state !== 'DISCONNECTED' && x.state !== 'REVOKED').map((x) => x.packageName));
-  return a.receivers.filter((r) => r.supported && !active.has(r.packageName) && !never.includes(r.packageName) && !r.packageName.startsWith('de.steppicrew.schlabber'));
+  return a.receivers.filter((r) => r.supported && !active.has(r.packageName) && !never.includes(r.packageName) && !isSelf(r.packageName));
 }
 
 /** A short fingerprint of a set of apps: another app brings a dismissed suggestion back at once. */

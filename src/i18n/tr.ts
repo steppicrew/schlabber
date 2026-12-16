@@ -229,6 +229,7 @@ const trCat: Catalogue = {
   'adx.revoke': 'Bağlantıyı kes',
   'adx.mapSaved': 'Kaydedildi – eski kayıtlar için de geçerli',
   'adx.mapFold': 'İçecekleri eşleştir ({n})',
+  'adx.targetsFold': 'Bağlı: {on} · bağlı değil: {off}',
   'adx.backfillQueued': 'Eski kayıtlar gönderiliyor',
   'adx.backfillNone': 'Gönderilecek bir şey yok',
   'adx.revokeTitle': '{label} bağlantısı kesilsin mi?',

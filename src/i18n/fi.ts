@@ -229,6 +229,7 @@ const fi: Catalogue = {
   'adx.revoke': 'Katkaise yhteys',
   'adx.mapSaved': 'Tallennettu – koskee myös aiempia merkintöjä',
   'adx.mapFold': 'Yhdistä juomat ({n})',
+  'adx.targetsFold': 'Yhdistetty: {on} · ei yhdistetty: {off}',
   'adx.backfillQueued': 'Lähetetään aiempia merkintöjä',
   'adx.backfillNone': 'Ei lähetettävää',
   'adx.revokeTitle': 'Katkaistaanko yhteys: {label}?',

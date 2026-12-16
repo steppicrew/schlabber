@@ -229,6 +229,7 @@ const bg: Catalogue = {
   'adx.revoke': 'Прекъсни връзката',
   'adx.mapSaved': 'Запазено – важи и за по-старите записи',
   'adx.mapFold': 'Свързване на напитки ({n})',
+  'adx.targetsFold': 'Свързани: {on} · несвързани: {off}',
   'adx.backfillQueued': 'По-старите записи се изпращат',
   'adx.backfillNone': 'Няма нищо за изпращане',
   'adx.revokeTitle': 'Прекъсване на връзката с {label}?',

@@ -380,6 +380,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .card h3.adx-h { margin-top: 18px; }
 .adx-fold .t { font-weight: 600; color: var(--muted); }
 .chev { display: inline-block; transition: transform .2s; }
+.adx-fold .chev { color: var(--muted); font-size: 22px; line-height: 1; }
 .chev.open { transform: rotate(90deg); }
 
 /* Quick bar: the amount one tap starts with; recently drunk drinks get a dashed outline */
@@ -457,3 +458,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
   .print-report td:last-child { color: #1FAE68; font-weight: 800; }
   .rep-foot { margin-top: 12pt; font-size: 8.5pt; color: #5E6E7E; }
 }
+
+/* a send target: name and state, its buttons beside it (in the folded list) */
+.set-row.adx-target { flex-wrap: wrap; gap: 6px 8px; }
+.set-row.adx-target .btn { width: auto; flex: none; padding-inline: 14px; }

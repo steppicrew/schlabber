@@ -229,6 +229,7 @@ const uk: Catalogue = {
   'adx.revoke': 'Відключити',
   'adx.mapSaved': 'Збережено — діє і для попередніх записів',
   'adx.mapFold': 'Зіставити напої ({n})',
+  'adx.targetsFold': 'Підключено: {on} · не підключено: {off}',
   'adx.backfillQueued': 'Попередні записи надсилаються',
   'adx.backfillNone': 'Нічого надсилати',
   'adx.revokeTitle': 'Відключити {label}?',

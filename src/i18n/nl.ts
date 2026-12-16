@@ -229,6 +229,7 @@ const nl: Catalogue = {
   'adx.revoke': 'Loskoppelen',
   'adx.mapSaved': 'Opgeslagen – geldt ook voor eerdere invoeren',
   'adx.mapFold': 'Drankjes koppelen ({n})',
+  'adx.targetsFold': 'Verbonden: {on} · niet verbonden: {off}',
   'adx.backfillQueued': 'Eerdere invoeren worden verstuurd',
   'adx.backfillNone': 'Niets te versturen',
   'adx.revokeTitle': '{label} loskoppelen?',

@@ -229,6 +229,7 @@ const nb: Catalogue = {
   'adx.revoke': 'Koble fra',
   'adx.mapSaved': 'Lagret – gjelder også tidligere oppføringer',
   'adx.mapFold': 'Tilordne drikker ({n})',
+  'adx.targetsFold': 'Tilkoblet: {on} · ikke tilkoblet: {off}',
   'adx.backfillQueued': 'Sender tidligere oppføringer',
   'adx.backfillNone': 'Ingenting å sende',
   'adx.revokeTitle': 'Koble fra {label}?',

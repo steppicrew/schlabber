@@ -229,6 +229,7 @@ const cs: Catalogue = {
   'adx.revoke': 'Odpojit',
   'adx.mapSaved': 'Uloženo – platí i pro dřívější záznamy',
   'adx.mapFold': 'Přiřadit nápoje ({n})',
+  'adx.targetsFold': 'Připojeno: {on} · nepřipojeno: {off}',
   'adx.backfillQueued': 'Posílám dřívější záznamy',
   'adx.backfillNone': 'Není co poslat',
   'adx.revokeTitle': 'Odpojit {label}?',

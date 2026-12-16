@@ -229,6 +229,7 @@ const el: Catalogue = {
   'adx.revoke': 'Αποσύνδεση',
   'adx.mapSaved': 'Αποθηκεύτηκε – ισχύει και για παλαιότερες καταχωρίσεις',
   'adx.mapFold': 'Αντιστοίχιση ποτών ({n})',
+  'adx.targetsFold': 'Συνδεδεμένες: {on} · μη συνδεδεμένες: {off}',
   'adx.backfillQueued': 'Αποστολή παλαιότερων καταχωρίσεων',
   'adx.backfillNone': 'Τίποτα για αποστολή',
   'adx.revokeTitle': 'Αποσύνδεση {label};',

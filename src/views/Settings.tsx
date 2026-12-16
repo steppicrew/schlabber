@@ -138,7 +138,7 @@ function AdxTargets(): JSX.Element {
   const targets = adx.useAdx((s) => s.targets);
   const receivers = adx.useAdx((s) => s.receivers);
   const [busy, setBusy] = useState('');
-  const rows = new Map<string, TargetRow>(receivers.map((r) => [r.packageName, { ...r, state: 'DISCONNECTED', queued: 0 }]));
+  const rows = new Map<string, TargetRow>(receivers.filter((r) => !adx.isSelf(r.packageName)).map((r) => [r.packageName, { ...r, state: 'DISCONNECTED', queued: 0 }]));
   for (const x of targets) {
     const had = rows.get(x.packageName);
     if (x.state !== 'DISCONNECTED' || had) rows.set(x.packageName, { ...had, ...x, label: x.label || had?.label || x.packageName });
@@ -156,22 +156,22 @@ function AdxTargets(): JSX.Element {
     setBusy('');
   };
   const stop = async (pkg: string): Promise<void> => { await adx.stopSending(pkg).catch(() => {}); toast(t('adx.stopped')); };
+  const list = [...rows.values()];
+  const isOn = (r: TargetRow): boolean => r.state !== 'DISCONNECTED' && r.state !== 'REVOKED';
+  const on = list.filter(isOn).length;
   return (
-    <>{[...rows.values()].map((r) => {
-      const on = r.state !== 'DISCONNECTED' && r.state !== 'REVOKED';
-      const waiting = on && r.queued > 0 ? t('adx.waiting', { n: r.queued }) : '';
+    <Fold id="targets" label={t('adx.targetsFold', { on, off: list.length - on })}>{list.map((r) => {
+      const waiting = isOn(r) && r.queued > 0 ? t('adx.waiting', { n: r.queued }) : '';
       return (
-        <Fragment key={r.packageName}>
-          <div className="set-row"><span className="grow"><span className="t">{r.label}</span><span className="s">{targetState(r.state)}{waiting}</span></span></div>
-          <div className="btns">{on ? <>
+        <div key={r.packageName} className="set-row adx-target"><span className="grow"><span className="t">{r.label}</span><span className="s">{targetState(r.state)}{waiting}</span></span>
+          {isOn(r) ? <>
             {r.state === 'CONNECTED'
               ? <button className="btn soft small" onClick={() => void adxBackfill(r.packageName)}>{t('adx.backfill')}</button>
               : <button className="btn soft small" disabled={busy === r.packageName} onClick={() => void connect(r.packageName)}>{t('adx.reconnect')}</button>}
             <button className="btn ghost small" onClick={() => void stop(r.packageName)}>{t('adx.off')}</button>
           </> : <button className="btn soft small" onClick={() => void connect(r.packageName)} disabled={r.supported === false || busy === r.packageName}>{t('adx.connect')}</button>}</div>
-        </Fragment>
       );
-    })}</>
+    })}</Fold>
   );
 }
 
@@ -193,22 +193,22 @@ function AdxSenders(): JSX.Element {
         <Fragment key={sender.packageName}>
           <div className="set-row"><span className="grow"><span className="t">{sender.label}</span><span className="s">{on ? t('adx.senderOn') : t('adx.senderOff')}</span></span>
             {on && <button className="btn ghost small adx-revoke" onClick={() => openAdxRevoke(sender.packageName, sender.label)}>{t('adx.revoke')}</button>}</div>
-          {rows.length > 0 && <AdxMapFold pkg={sender.packageName} n={rows.length}>{rows}</AdxMapFold>}
+          {rows.length > 0 && <Fold id={`map-${sender.packageName}`} label={t('adx.mapFold', { n: rows.length })}>{rows}</Fold>}
         </Fragment>
       );
     })}</>
   );
 }
 
-/** A sender's drink assignments, folded away by default: they are set once and are noise among the settings. */
-function AdxMapFold({ pkg, n, children }: { pkg: string; n: number; children: ReactNode }): JSX.Element {
+/** A list folded away behind one summary row (closed at first): set once, it would be noise among the settings. */
+function Fold({ id, label, children }: { id: string; label: string; children: ReactNode }): JSX.Element {
   const [open, setOpen] = useState(false);
-  const id = `adxmap-${pkg.replace(/\W/g, '-')}`;
+  const domId = `fold-${id.replace(/\W/g, '-')}`;
   return (
     <>
-      <button className="set-row adx-fold" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span className="grow"><span className="t">{t('adx.mapFold', { n })}</span></span><span className={clsx('chev', open && 'open')}>›</span></button>
-      <div id={id} hidden={!open}>{children}</div>
+      <button className="set-row adx-fold" aria-expanded={open} aria-controls={domId} onClick={() => setOpen(!open)}>
+        <span className="grow"><span className="t">{label}</span></span><span className={clsx('chev', open && 'open')}>›</span></button>
+      <div id={domId} hidden={!open}>{children}</div>
     </>
   );
 }

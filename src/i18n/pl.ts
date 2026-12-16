@@ -229,6 +229,7 @@ const pl: Catalogue = {
   'adx.revoke': 'Odłącz',
   'adx.mapSaved': 'Zapisano – dotyczy też wcześniejszych wpisów',
   'adx.mapFold': 'Przypisz napoje ({n})',
+  'adx.targetsFold': 'Połączone: {on} · niepołączone: {off}',
   'adx.backfillQueued': 'Wysyłam wcześniejsze wpisy',
   'adx.backfillNone': 'Nie ma nic do wysłania',
   'adx.revokeTitle': 'Odłączyć {label}?',

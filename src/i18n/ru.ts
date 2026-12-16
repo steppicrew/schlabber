@@ -229,6 +229,7 @@ const ru: Catalogue = {
   'adx.revoke': 'Отключить',
   'adx.mapSaved': 'Сохранено — действует и для прежних записей',
   'adx.mapFold': 'Сопоставить напитки ({n})',
+  'adx.targetsFold': 'Подключено: {on} · не подключено: {off}',
   'adx.backfillQueued': 'Прежние записи отправляются',
   'adx.backfillNone': 'Нечего отправлять',
   'adx.revokeTitle': 'Отключить {label}?',

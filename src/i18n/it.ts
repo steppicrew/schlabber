@@ -229,6 +229,7 @@ const it: Catalogue = {
   'adx.revoke': 'Scollega',
   'adx.mapSaved': 'Salvato – vale anche per le voci precedenti',
   'adx.mapFold': 'Abbina le bevande ({n})',
+  'adx.targetsFold': 'Collegate: {on} · non collegate: {off}',
   'adx.backfillQueued': 'Invio delle voci precedenti',
   'adx.backfillNone': 'Niente da inviare',
   'adx.revokeTitle': 'Scollegare {label}?',
