@@ -1,4 +1,5 @@
 ext {
+    billingVersion = '9.1.0'
     minSdkVersion = 26
     compileSdkVersion = 37
     targetSdkVersion = 37

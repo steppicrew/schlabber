@@ -4,6 +4,7 @@ import * as st from '../store.ts';
 import { LANG_NAMES, LANGS, t, type Lang } from '../i18n/index.ts';
 import { liters } from '../lib/format.ts';
 import * as push from '../push.ts';
+import * as pro from '../pro.ts';
 import * as adx from '../adx.ts';
 import * as health from '../health.ts';
 import { HealthCard } from './HealthCard.tsx';
@@ -11,11 +12,12 @@ import { isNative } from '../native.ts';
 import { CONFIG } from '../generated/config.ts';
 import { TopBar } from '../components/common.tsx';
 import { go, toast } from '../ui.ts';
-import { lastBackupText, openAdxRevoke, openBackup, openGoal, openProfile, openRestore, openWipe } from '../sheets/index.ts';
+import { lastBackupText, openAdxRevoke, openBackup, openExport, openGoal, openProfile, openRestore, openWipe } from '../sheets/index.ts';
 import { startTour } from '../components/Tour.tsx';
 
 
 export function Settings(): JSX.Element {
+  const unlocked = pro.usePro((x) => x.unlocked);
   st.useData((s) => s.rev);
   const s = st.state();
   const p = s.profile;
@@ -51,7 +53,8 @@ export function Settings(): JSX.Element {
         <div className="sec-title">{t('settings.data')}</div>
         <div className="card">
           <p>{t('settings.dataLead')}{lastBackupText(s.settings.lastBackup)}</p>
-          <div className="btns"><button className="btn soft small" onClick={openBackup}>{t('settings.backup')}</button></div>
+          <div className="btns"><button className="btn soft small" onClick={openBackup}>{t('settings.backup')}</button>
+            <button className="btn soft small" onClick={openExport}>{t('settings.export')}{unlocked ? '' : ' · Pro'}</button></div>
           <div className="btns"><button className="btn ghost small" onClick={openRestore}>{t('settings.restore')}</button></div>
           <div className="btns"><button className="btn danger small" onClick={openWipe}>{t('settings.wipe')}</button></div>
         </div>

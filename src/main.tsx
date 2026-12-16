@@ -4,6 +4,7 @@ import * as st from './store.ts';
 import * as push from './push.ts';
 import * as adx from './adx.ts';
 import * as health from './health.ts';
+import { startPro } from './pro.ts';
 import { startSystemBars } from './systemBars.ts';
 import { isNative, plugin, type Listener } from './native.ts';
 import { t } from './i18n/index.ts';
@@ -26,6 +27,8 @@ pushTick();
 adx.startAdx(() => {});
 // Hydration to Health Connect (Android app only, if switched on in the settings).
 health.startHealth();
+// Schlabber Pro: what Play says was bought (Android app only).
+startPro();
 
 // Android's back button: closes the sheet or tour, returns to the previous view, and only on the home
 // screen puts the app away. A backButton listener replaces Capacitor's default (close the app).

@@ -9,7 +9,7 @@ import * as health from '../health.ts';
 import * as adx from '../adx.ts';
 import { isSealed, open as openSealed, seal } from '../lib/crypt.ts';
 import { closeSheet, openSheet, toast } from '../ui.ts';
-import { SheetHead } from './common.tsx';
+import { SheetHead, shareText } from './common.tsx';
 
 /** What is switched on on this phone, written into the backup. */
 function phoneState(): st.BackupPhone {
@@ -27,24 +27,8 @@ async function backupJson(password: string): Promise<string> {
 }
 
 /** Shares the backup as a file (or downloads it); true when done. */
-async function shareFile(text: string): Promise<boolean> {
-  const name = t('backup.fileName', { day: st.today() });
-  const file = new File([text], name, { type: 'application/json' });
-  try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: t('backup.title') });
-      toast(t('backup.created'));
-      return true;
-    }
-  } catch (e) { if (e instanceof Error && e.name === 'AbortError') return false; }
-  const url = URL.createObjectURL(file);
-  const a = document.createElement('a');
-  a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-  toast(t('backup.downloaded'));
-  return true;
-}
+const shareFile = (text: string): Promise<boolean> =>
+  shareText(text, t('backup.fileName', { day: st.today() }), 'application/json', t('backup.title'), t('backup.created'), t('backup.downloaded'));
 
 async function copyText(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); toast(t('backup.copied')); return true; }

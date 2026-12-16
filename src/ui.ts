@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { create } from 'zustand';
 import { today } from './store.ts';
+import type { Report } from './lib/export.ts';
 
 export type View = 'home' | 'history' | 'drinks' | 'animals' | 'settings';
 export type ChartMode = 'tage' | 'wochen' | 'monate';
@@ -34,10 +35,12 @@ interface UiStore {
   homeHold: { rev: number; ms: number };
   /** the step of the home screen tour being shown, or null */
   tour: number | null;
+  /** the PDF report laid out for printing (shown only in print), or null */
+  report: Report | null;
 }
 
 export const useUi = create<UiStore>()(() => ({
-  view: 'home', trail: [], month: '', sel: '', mode: 'tage', off: 0, sheet: null, toast: null, day: '', homeHold: { rev: -1, ms: 0 }, tour: null,
+  view: 'home', trail: [], month: '', sel: '', mode: 'tage', off: 0, sheet: null, toast: null, day: '', homeHold: { rev: -1, ms: 0 }, tour: null, report: null,
 }));
 
 let ids = 0;

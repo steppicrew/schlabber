@@ -6,6 +6,7 @@ import * as st from './store.ts';
 import { useUi } from './ui.ts';
 import { SheetHost, ToastHost } from './components/Overlay.tsx';
 import { Tour } from './components/Tour.tsx';
+import { Report } from './components/Report.tsx';
 import { Home } from './views/Home.tsx';
 import { History } from './views/History.tsx';
 import { Drinks } from './views/Drinks.tsx';
@@ -27,6 +28,7 @@ export function App(): JSX.Element {
       {hasProfile && view === 'home' && <Tour />}
       <SheetHost />
       <ToastHost />
+      <Report />
     </>
   );
 }

@@ -5,6 +5,8 @@ import * as st from '../store.ts';
 import { date as fmtDate, t, time as fmtTime } from '../i18n/index.ts';
 import { fmt, liters, ml, signed } from '../lib/format.ts';
 import { AnimalView, DrinkIcon, TopBar } from '../components/common.tsx';
+import { ExportIcon } from '../components/icons.tsx';
+import { openExport } from '../sheets/index.ts';
 import { useUi, type ChartMode } from '../ui.ts';
 import { dateLabel, openAdd, openCatalog } from '../sheets/index.ts';
 
@@ -47,7 +49,7 @@ export function History(): JSX.Element {
 
   return (
     <section className="view">
-      <TopBar title={t('history.title')} />
+      <TopBar title={t('history.title')} right={<button className="icon-btn" onClick={openExport} aria-label={t('export.title')}><ExportIcon /></button>} />
       <div className="scroll">
         <div className="card">
           <div className="cal-head"><button className="nav-btn" onClick={() => useUi.setState({ month: prevMonth })} aria-label={t('history.prevMonth')}>‹</button>

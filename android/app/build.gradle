@@ -82,6 +82,13 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    // Schlabber Pro (src/pro.ts). Billing drags in Google's datatransport/Firebase telemetry uploader;
+    // without the INTERNET permission it could never send, but an app that promises "no tracking"
+    // should not ship a dormant pipeline (as in the beer counter).
+    implementation("com.android.billingclient:billing:$billingVersion") {
+        exclude group: 'com.google.android.datatransport'
+        exclude group: 'com.google.firebase'
+    }
     // Receives drinks from other apps on the device (ADX, ../android-apx; app/js/adx.js).
     implementation 'de.steppicrew.adx:adx-receiver'
     // Sends the owner's entries to other apps on the device, e.g. Kladde (app/js/adx.js).

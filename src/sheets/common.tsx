@@ -45,3 +45,22 @@ export function afterAdd(e: st.Entry, before: number, pendingBefore: number, ope
   if (st.pendingRewards() > pendingBefore) setTimeout(openReward, crossed ? 3000 : 1200);
 }
 
+/** Shares a text as a file through Android's share sheet (or downloads it in a browser); true when done.
+ *  shared / downloaded: the toasts for the two ways. */
+export async function shareText(text: string, name: string, type: string, title: string, shared: string, downloaded: string): Promise<boolean> {
+  const file = new File([text], name, { type });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title });
+      toast(shared);
+      return true;
+    }
+  } catch (e) { if (e instanceof Error && e.name === 'AbortError') return false; }
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast(downloaded);
+  return true;
+}
