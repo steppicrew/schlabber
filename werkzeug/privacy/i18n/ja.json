@@ -32,7 +32,7 @@
       [
         "Health Connect",
         [
-          "あなたがオンにし、Health Connectで許可した場合に限り、Schlabberはあなたの記録を「水分補給」として、端末上の健康データ保存場所であるAndroidのHealth Connectに書き込みます。書き込むのは、各記録の時刻と、それによって得られる水分量です。記録を変更または削除すると、Schlabberはそちらでも変更または削除します。水分が得られない記録（蒸留酒など）は書き込まれません。オフにすると、Schlabberはそれ以上何も書き込みません。すでに書き込まれたデータは、Health Connectで削除するまで残ります。Schlabberが求めるのは水分補給の書き込み権限だけで、Health Connectから何も読み取らず、何も共有しません。Health Connectで水分補給の読み取りを許可したほかのアプリは、これらの記録を読み取ることができます。権限はいつでもHealth Connectで取り消すことができ、Schlabberが書き込んだデータもそこで削除できます。Health Connectから受け取った情報の使用は、限定使用の要件を含め、Health Connectの権限に関するポリシーに準拠します。"
+          "あなたがオンにし、Health Connectで許可した場合に限り、Schlabberはあなたの記録を「水分補給」として、端末上の健康データ保存場所であるAndroidのHealth Connectに書き込みます。書き込むのは、各記録の時刻と、それによって得られる水分量です。記録を変更または削除すると、Schlabberはそちらでも変更または削除します。水分が得られない記録（蒸留酒など）は書き込まれません。オフにすると、Schlabberはそれ以上何も書き込みません。すでに書き込まれたデータは、Health Connectで削除するまで残ります。読み取り：初回起動時またはプロフィールで「Health Connectから取り込む」をタップし、Health Connectで許可した場合に限り、Schlabberはあなたの最新の体重と身長を読み取り、1日の目標の計算に使うプロフィールに入力します。それ以外にSchlabberがHealth Connectから読み取るものはなく、何も共有しません。Health Connectで水分補給の読み取りを許可したほかのアプリは、これらの記録を読み取ることができます。権限はいつでもHealth Connectで取り消すことができ、Schlabberが書き込んだデータもそこで削除できます。Health Connectから受け取った情報の使用は、限定使用の要件を含め、Health Connectの権限に関するポリシーに準拠します。"
         ]
       ],
       [

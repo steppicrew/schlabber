@@ -32,7 +32,7 @@
       [
         "Health Connect",
         [
-          "只有在你开启此功能并在Health Connect中允许后，Schlabber才会把你的记录以“饮水量”写入Health Connect——Android在你设备上存储健康数据的地方：每条记录写入其时间以及它为你提供的水量。如果你修改或删除一条记录，Schlabber也会在那里相应地修改或删除。不为你提供水分的记录（例如烈酒）不会被写入。如果你关闭此功能，Schlabber将不再写入任何内容；已有内容会一直保留，直到你在Health Connect中将其删除。Schlabber只请求写入饮水量的权限，不从Health Connect读取任何内容，也不分享其中任何内容。你在Health Connect中允许读取饮水量的其他应用可以读取这些记录。你随时可以在Health Connect中撤回权限，并在那里删除Schlabber写入的内容。对从Health Connect获取的信息的使用将遵守Health Connect权限政策，包括其中的“有限使用”要求。"
+          "只有在你开启此功能并在Health Connect中允许后，Schlabber才会把你的记录以“饮水量”写入Health Connect——Android在你设备上存储健康数据的地方：每条记录写入其时间以及它为你提供的水量。如果你修改或删除一条记录，Schlabber也会在那里相应地修改或删除。不为你提供水分的记录（例如烈酒）不会被写入。如果你关闭此功能，Schlabber将不再写入任何内容；已有内容会一直保留，直到你在Health Connect中将其删除。读取：只有当你在首次启动时或在个人资料中点按“从Health Connect导入”并在Health Connect中允许后，Schlabber才会读取你最新的体重和身高，并填入你的个人资料，用于计算你的每日目标。除此之外，Schlabber不从Health Connect读取任何内容，也不分享其中任何内容。你在Health Connect中允许读取饮水量的其他应用可以读取这些记录。你随时可以在Health Connect中撤回权限，并在那里删除Schlabber写入的内容。对从Health Connect获取的信息的使用将遵守Health Connect权限政策，包括其中的“有限使用”要求。"
         ]
       ],
       [
