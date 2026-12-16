@@ -1,29 +1,43 @@
-// Languages: German (the original) and English. One flat catalogue per language in this folder; German
-// is also the fallback for a key English lacks. Drink, category and animal names live in data.ts in
-// German; their English names are in en.ts under drink.<id>, cat.<id>, animal.<id> and so on.
-import de from './de.ts';
-import en from './en.ts';
-import { lookup, type Catalogue, type Vars } from './types.ts';
+// The app's languages are listed in langs.ts; one flat catalogue per language in this folder. German is
+// the original and holds the drink, category and animal names (in data.ts); every other catalogue has
+// them under drink.<id>, cat.<id>, animal.<id> and so on. A key a catalogue lacks falls back to English,
+// then German.
+import { CATALOGUES, FALLBACK } from './catalogues.ts';
+import { LANG_LIST, type Lang } from './langs.ts';
+import { lookup, type Vars } from './types.ts';
 
-export type Lang = 'de' | 'en';
+export type { Lang } from './langs.ts';
+export { CATALOGUES, FALLBACK } from './catalogues.ts';
 /** '' follows the system language. */
 export type LangPref = Lang | '';
 
-const CATALOGUES: Record<Lang, Catalogue> = { de, en };
-export const LANGS: readonly Lang[] = ['de', 'en'];
+export const LANGS: readonly Lang[] = LANG_LIST.map((l) => l.code);
+export const LANG_NAMES = Object.fromEntries(LANG_LIST.map((l) => [l.code, l.label])) as Record<Lang, string>;
+const TAGS = Object.fromEntries(LANG_LIST.map((l) => [l.code, l.tag])) as Record<Lang, string>;
 export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v);
 let active: Lang = 'de';
 
-/** The language a preference stands for: '' follows the system (German if it asks for German, else English). */
+/** The app language for a system language tag ('nb-NO', 'pt-BR', 'zh-Hans-CN' …), or null. */
+export function langFor(asked: string): Lang | null {
+  const base = asked.toLowerCase().split(/[-_]/)[0] ?? '';
+  const code = base === 'no' || base === 'nn' ? 'nb' : base;
+  return isLang(code) ? code : null;
+}
+
+/** The language a preference stands for: '' follows the system (its first language the app has, else English). */
 export function resolve(pref: unknown): Lang {
   if (isLang(pref)) return pref;
   const asked: readonly string[] = typeof navigator === 'undefined' ? []
     : navigator.languages?.length ? navigator.languages : [navigator.language];
-  return asked.some((l) => typeof l === 'string' && l.toLowerCase().startsWith('de')) ? 'de' : 'en';
+  for (const a of asked) {
+    const l = typeof a === 'string' ? langFor(a) : null;
+    if (l) return l;
+  }
+  return 'en';
 }
 
 /** BCP-47 tag for Intl formatting. */
-export const tag = (): string => (active === 'de' ? 'de-DE' : 'en-GB');
+export const tag = (): string => TAGS[active];
 let nf = new Intl.NumberFormat('de-DE');
 
 /** Sets the active language from the user's preference; returns it. */
@@ -38,14 +52,14 @@ export const locale = (): Lang => active;
 
 /**
  * The text for a key in the active language, with {name} replaced from vars. A key whose value is an
- * object picks a plural form by vars.n: { one, other } (and optionally zero).
+ * object picks a plural form by vars.n with the language's plural rules (see types.ts).
  */
-export const t = (key: string, vars: Vars = {}): string => lookup(CATALOGUES[active], de, key, vars);
+export const t = (key: string, vars: Vars = {}): string => lookup(CATALOGUES[active], FALLBACK, key, vars, tag());
 
 /** The active language's text for a key, or the given German fallback (data names). */
 export const tr = (key: string, fallback: string): string => {
   if (active === 'de') return fallback;
-  const v = CATALOGUES[active][key];
+  const v = CATALOGUES[active][key] ?? CATALOGUES.en[key];
   return typeof v === 'string' ? v : fallback;
 };
 

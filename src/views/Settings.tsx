@@ -1,7 +1,7 @@
 import { Fragment, useState, type JSX } from 'react';
 import { ANIMALS } from '../data.ts';
 import * as st from '../store.ts';
-import { LANGS, t, type Lang } from '../i18n/index.ts';
+import { LANG_NAMES, LANGS, t, type Lang } from '../i18n/index.ts';
 import { liters } from '../lib/format.ts';
 import * as push from '../push.ts';
 import * as adx from '../adx.ts';
@@ -14,7 +14,6 @@ import { go, toast } from '../ui.ts';
 import { backupFile, backupText, lastBackupText, openAdxRevoke, openGoal, openProfile, openRestore, openWipe } from '../sheets/index.ts';
 import { startTour } from '../components/Tour.tsx';
 
-const LANG_NAMES: Record<Lang, string> = { de: 'Deutsch', en: 'English' };
 
 export function Settings(): JSX.Element {
   st.useData((s) => s.rev);

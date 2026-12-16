@@ -1,8 +1,8 @@
 // Service worker: offline cache and reminder notifications. Built by vite-plugin-pwa (injectManifest),
 // which fills self.__WB_MANIFEST with every built file and its revision. Not used in the Android app.
-import de from './i18n/de.ts';
-import en from './i18n/en.ts';
-import { lookup, type Catalogue } from './i18n/types.ts';
+import { CATALOGUES, FALLBACK } from './i18n/catalogues.ts';
+import { LANG_LIST, type Lang } from './i18n/langs.ts';
+import { lookup } from './i18n/types.ts';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: (string | { url: string; revision: string | null })[] };
 
@@ -66,14 +66,14 @@ const dayKey = (startHour: number): string => {
 };
 // Title and body vary; the title is never just "Schlabber" (iOS already shows the app name).
 // Same texts as the app (remind.*), in the language the app last wrote into the snapshot.
-const CATALOGUES: Record<string, { cat: Catalogue; tag: string }> = { de: { cat: de, tag: 'de-DE' }, en: { cat: en, tag: 'en-GB' } };
 const TITLES = ['remind.title1', 'remind.title2', 'remind.title3', 'remind.title4'];
 
 self.addEventListener('push', (e) => {
   e.waitUntil((async () => {
     const s = await readSnapshot();
-    const { cat, tag } = CATALOGUES[s?.lang ?? ''] ?? CATALOGUES.de!;   // snapshots from before the language setting were German
-    const tx = (key: string, vars = {}): string => lookup(cat, de, key, vars);
+    const lang: Lang = LANG_LIST.find((l) => l.code === s?.lang)?.code ?? 'de';   // snapshots from before the language setting were German
+    const tag = LANG_LIST.find((l) => l.code === lang)?.tag ?? 'de-DE';
+    const tx = (key: string, vars = {}): string => lookup(CATALOGUES[lang], FALLBACK, key, vars, tag);
     let title = tx(TITLES[Math.floor(Math.random() * TITLES.length)]!);
     let body = tx('remind.generic');
     if (s && s.name) title = title.startsWith('Schlabber') ? `${s.name}, ${title}` : `${s.name}, ${title.charAt(0).toLowerCase()}${title.slice(1)}`;
