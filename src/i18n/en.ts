@@ -30,6 +30,8 @@ const en: Catalogue = {
   'home.backupDue': 'Time to back up your data.',
   'home.backupNow': 'Back up now',
   'home.adxOffer': '{app} is on your phone: shall Schlabber send your drinks there?',
+  'home.adxNever': 'Never ask again',
+  'home.adxLater': 'Ask again in a month',
   'home.profileDue': 'A year has passed: are your weight ({kg} kg), height and activity still right? Your daily goal depends on them.',
   'home.profileCheck': 'Update',
   'home.profileOk': 'Still right',

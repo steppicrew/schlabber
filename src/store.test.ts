@@ -283,3 +283,15 @@ describe('yearly profile check', () => {
     expect(st.profileCheckDue()).toBe(false);
   });
 });
+
+describe('apps never to suggest', () => {
+  it('remembers them once each and keeps them across loads, dropping junk', () => {
+    localStorage.setItem('schlabber.v1', JSON.stringify({ v: 2, profile: null, goals: [], entries: [], settings: { adxNever: ['de.steppicrew.kladde', 'no package', 42] } }));
+    st.load();
+    expect(st.state().settings.adxNever).toEqual(['de.steppicrew.kladde']);
+    st.neverOffer('org.example.diary');
+    st.neverOffer('org.example.diary');
+    st.load();
+    expect(st.state().settings.adxNever).toEqual(['de.steppicrew.kladde', 'org.example.diary']);
+  });
+});

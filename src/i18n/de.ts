@@ -28,6 +28,8 @@ const de: Catalogue = {
   'home.backupDue': 'Zeit für eine Sicherung deiner Daten.',
   'home.backupNow': 'Jetzt sichern',
   'home.adxOffer': '{app} ist auf deinem Handy: Soll Schlabber deine Getränke dorthin schicken?',
+  'home.adxNever': 'Nie mehr fragen',
+  'home.adxLater': 'In einem Monat wieder fragen',
   'home.profileDue': 'Ein Jahr ist vergangen: Stimmen Gewicht ({kg} kg), Größe und Aktivität noch? Davon hängt dein Tagesziel ab.',
   'home.profileCheck': 'Anpassen',
   'home.profileOk': 'Passt noch',

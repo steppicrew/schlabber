@@ -226,17 +226,29 @@ export async function refreshTargets(): Promise<void> {
   if (JSON.stringify([targets, receivers]) !== JSON.stringify([now.targets, now.receivers])) useAdx.setState({ targets, receivers });
 }
 
-/** Installed apps that can receive Schlabber's entries and aren't connected yet: the home screen suggests them. */
-export function unconnectedReceivers(a: AdxStore = useAdx.getState()): Receiver[] {
+/** Installed apps that can receive Schlabber's entries and aren't connected: the home screen suggests them,
+ *  except those the user said never to ask about again. */
+export function unconnectedReceivers(a: AdxStore = useAdx.getState(), never: readonly string[] = st.state().settings.adxNever): Receiver[] {
   const active = new Set(a.targets.filter((x) => x.state !== 'DISCONNECTED' && x.state !== 'REVOKED').map((x) => x.packageName));
-  return a.receivers.filter((r) => r.supported && !active.has(r.packageName) && !r.packageName.startsWith('de.steppicrew.schlabber'));
+  return a.receivers.filter((r) => r.supported && !active.has(r.packageName) && !never.includes(r.packageName) && !r.packageName.startsWith('de.steppicrew.schlabber'));
 }
 
-/** A short fingerprint of a set of apps, so a dismissed suggestion comes back only for a new app. */
-export function appsKey(apps: { packageName: string }[]): string {
+/** A short fingerprint of a set of apps: another app brings a dismissed suggestion back at once. */
+function appsKey(apps: { packageName: string }[]): string {
   let h = 5381;
   for (const c of apps.map((x) => x.packageName).sort().join('|')) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
   return h.toString(36);
+}
+
+/** How long a dismissed suggestion to connect an app stays away. */
+const OFFER_PAUSE_DAYS = 30;
+/** What settings.dismissed.adxoffer stores when ✕ is tapped: the apps and the day ("key.YYYYMMDD", ≤ 20 chars). */
+export const offerDismissed = (apps: { packageName: string }[], today: string): string => `${appsKey(apps)}.${today.replaceAll('-', '')}`;
+/** Whether to suggest connecting these apps today, given what was stored when it was last dismissed. */
+export function offerDue(dismissed: string | undefined, apps: { packageName: string }[], today: string): boolean {
+  const m = dismissed?.match(/^(\w+)\.(\d{4})(\d{2})(\d{2})$/);
+  if (!m || m[1] !== appsKey(apps)) return true;
+  return st.addDays(`${m[2]}-${m[3]}-${m[4]}`, OFFER_PAUSE_DAYS) <= today;
 }
 
 /** Opens the receiver's approval screen; resolves with its answer. */

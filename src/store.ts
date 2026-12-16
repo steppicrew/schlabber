@@ -46,6 +46,8 @@ export interface Settings {
   lastBackup: number; dismissed: Record<string, string>; push: PushSettings;
   /** when the profile was last saved or confirmed (ms): a year later the home screen asks again */
   profileChecked: number;
+  /** apps (package names) the home screen must never again suggest connecting */
+  adxNever: string[];
 }
 export interface Data {
   v: number;
@@ -90,7 +92,7 @@ function fresh(): Data {
     drinks: { quick: [...DEFAULT_QUICK], edits: {}, custom: [], last: {} },
     animals: { unlocked: ['katze'], active: 'katze', granted: 0 },
     adx: { map: {}, gone: [] },
-    settings: { dayStart: 0, sound: true, lang: '', lastBackup: 0, dismissed: {}, push: freshPush(), profileChecked: 0 },
+    settings: { dayStart: 0, sound: true, lang: '', lastBackup: 0, dismissed: {}, push: freshPush(), profileChecked: 0, adxNever: [] },
   };
 }
 
@@ -267,6 +269,7 @@ export function sanitize(input: unknown): Data {
     }
     if (plain(s.push)) out.settings.push = cleanPush(s.push);
     out.settings.profileChecked = int(s.profileChecked, 0, 4102444800000, 0);
+    if (Array.isArray(s.adxNever)) out.settings.adxNever = [...new Set((s.adxNever as unknown[]).filter((x): x is string => typeof x === 'string' && PACKAGE.test(x)))].slice(0, 50);
   }
   // data from before the check: the profile counts as checked when the first drink was entered
   if (out.profile && !out.settings.profileChecked) out.settings.profileChecked = out.entries.reduce((m, e) => Math.min(m, e.t), Date.now());
@@ -674,3 +677,10 @@ export function setSetting<K extends 'dayStart' | 'sound' | 'lang'>(k: K, v: Set
   save();
 }
 export function dismiss(k: string, v: string): void { S.settings.dismissed[k] = v; save(); }
+const PACKAGE = /^[A-Za-z][\w]*(\.[A-Za-z][\w]*)+$/;
+/** "Never ask again": the home screen stops suggesting to connect this app. */
+export function neverOffer(pkg: string): void {
+  if (!PACKAGE.test(pkg) || S.settings.adxNever.includes(pkg)) return;
+  S.settings.adxNever = [...S.settings.adxNever, pkg].slice(-50);
+  save('quiet');
+}

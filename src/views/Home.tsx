@@ -65,9 +65,10 @@ export function Home(): JSX.Element {
   const pending = st.pendingRewards();
   const { y, forgot, month, backupDue } = banners(td, pending);
   const dismiss = (k: string, v: string): void => st.dismiss(k, v);
-  // Android: an installed app that can receive the drinks (e.g. Kladde) and isn't connected yet
-  const offers = adx.unconnectedReceivers(adx.useAdx());
-  const offer = offers.length && s.settings.dismissed.adxoffer !== adx.appsKey(offers) ? offers[0]! : null;
+  // Android: an installed app that can receive the drinks (e.g. Kladde) and isn't connected; after ✕ it
+  // comes back a month later (or at once for another app), and never once the app is connected
+  const offers = adx.unconnectedReceivers(adx.useAdx(), s.settings.adxNever);
+  const offer = offers.length && adx.offerDue(s.settings.dismissed.adxoffer, offers, td) ? offers[0]! : null;
   const connectOffer = async (): Promise<void> => {
     if (!offer) return;
     try {
@@ -130,8 +131,8 @@ export function Home(): JSX.Element {
         )}
         {!pending && offer && (
           <div className="banner"><span className="b-ico">🔗</span><span>{t('home.adxOffer', { app: offer.label })}{' '}
-            <button className="link" onClick={() => void connectOffer()}>{t('adx.connect')}</button></span>
-            <button className="x" onClick={() => dismiss('adxoffer', adx.appsKey(offers))} aria-label={t('common.hide')}>✕</button></div>
+            <button className="link" onClick={() => void connectOffer()}>{t('adx.connect')}</button> · <button className="link" onClick={() => st.neverOffer(offer.packageName)}>{t('home.adxNever')}</button></span>
+            <button className="x" onClick={() => dismiss('adxoffer', adx.offerDismissed(offers, td))} aria-label={t('home.adxLater')}>✕</button></div>
         )}
         {st.saveProblem() && <div className="banner"><span className="b-ico">⚠️</span><span>{t('home.saveProblem')}</span></div>}
       </div>
