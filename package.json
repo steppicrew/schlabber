@@ -1,6 +1,7 @@
 {
   "name": "schlabber",
   "private": true,
+  "license": "MIT",
   "version": "1.0.8",
   "androidVersionCode": 9,
   "type": "module",

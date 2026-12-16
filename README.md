@@ -89,10 +89,14 @@ mehr = ein Eintrag mehr); `werkzeug/privacy.py` erzeugt daraus PRIVACY.md und je
 
 ## Mitwirkende
 
-- [zissis2019](https://github.com/zissis2019) – Idee, Web-App, Tiere und Getränkedaten
-- Android-App und ADX-Anbindung auf Grundlage der Web-App von zissis2019
+- [zissis2019](https://github.com/zissis2019) – Idee, Web-App, Tiere und Getränkedaten. Schlabber ist in
+  seinem (privaten) Repository entstanden; dieses hier setzt es fort, mit der ganzen Geschichte.
+- [steppicrew](https://github.com/steppicrew) – Android-App und ADX-Anbindung auf Grundlage der Web-App von
+  zissis2019
+
+Android-App: [Schlabber bei Google Play](https://play.google.com/store/apps/details?id=de.steppicrew.schlabber)
 
 Kontakt: schlabber@steppicrew.de
 
 ---
-Privates Projekt. Nährwertdaten: USDA FoodData Central (gemeinfrei).
+Lizenz: [MIT](LICENSE). Nährwertdaten: USDA FoodData Central (gemeinfrei).
