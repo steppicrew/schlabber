@@ -63,17 +63,18 @@ const base64 = (blob: Blob): Promise<string> => new Promise((resolve, reject) =>
   r.readAsDataURL(blob);
 });
 
-/** Shares a file: Android's share menu in the app, the Web Share API or a download in a browser. */
+/** Shares a file: Android's share menu in the app, the Web Share API or a download in a browser.
+ *  shared / downloaded: the toasts for the two ways ('' for none). */
 export async function shareFile(blob: Blob, name: string, title: string, shared: string, downloaded: string): Promise<boolean> {
   if (nativeShare) {
-    try { await nativeShare.file({ name, type: blob.type, data: await base64(blob), title }); toast(shared); return true; }
+    try { await nativeShare.file({ name, type: blob.type, data: await base64(blob), title }); if (shared) toast(shared); return true; }
     catch { toast(t('common.failed')); return false; }
   }
   const file = new File([blob], name, { type: blob.type });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title });
-      toast(shared);
+      if (shared) toast(shared);
       return true;
     }
   } catch (e) { if (e instanceof Error && e.name === 'AbortError') return false; }

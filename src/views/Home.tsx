@@ -9,6 +9,7 @@ import { AnimalView, DrinkIcon } from '../components/common.tsx';
 import { CalIcon, GearIcon, PawIcon } from '../components/icons.tsx';
 import { go, toast, useUi } from '../ui.ts';
 import { openAdd, openBackup, openCatalog, openProfile, openReward } from '../sheets/index.ts';
+import { shareGoal } from '../sheets/share.ts';
 import { useAutoTour } from '../components/Tour.tsx';
 import * as adx from '../adx.ts';
 
@@ -116,6 +117,10 @@ export function Home(): JSX.Element {
       <div id="banners">
         {pending > 0 && (
           <button className="banner reward" onClick={openReward}><span className="b-ico">🎁</span><span>{t('home.rewards', { n: pending })}</span><span>›</span></button>
+        )}
+        {happy && !pending && s.settings.dismissed.share !== td && (
+          <div className="banner"><span className="b-ico">🎉</span><span>{t('share.banner')} <button className="link" onClick={() => void shareGoal()}>{t('share.button')}</button></span>
+            <button className="x" onClick={() => dismiss('share', td)} aria-label={t('common.hide')}>✕</button></div>
         )}
         {forgot && (
           <div className="banner"><span className="b-ico">🕙</span><span>{t('home.forgot')} <button className="link" onClick={() => openCatalog(y)}>{t('home.addLater')}</button></span>

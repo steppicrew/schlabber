@@ -8,6 +8,7 @@ import { blub, confetti } from '../lib/effects.ts';
 import { AnimalView } from '../components/common.tsx';
 import { GiftIcon } from '../components/icons.tsx';
 import { closeSheet, go, openSheet } from '../ui.ts';
+import { shareAnimal } from './share.ts';
 
 export function openReward(): void {
   if (st.pendingRewards() < 1) return;
@@ -71,6 +72,7 @@ function Reveal({ id }: { id: string }): JSX.Element {
       <p className="lead" id="rev-d">{step >= 2 ? t('reward.new', { desc: a.desc }) : t('reward.soon')}</p>
       <div id="rev-b" className={clsx('rev-b', step >= 2 && 'show')}>
         <button className="btn" onClick={() => chooseAnimal(a.id)}>{t('reward.use')}</button>
+        <button className="btn soft" onClick={() => void shareAnimal(a.id)}>{t('share.button')}</button>
         <button className="btn danger" onClick={() => closeSheet()}>{t('reward.later')}</button></div>
     </div>
   );
