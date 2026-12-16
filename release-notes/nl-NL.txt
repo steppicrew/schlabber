@@ -1,7 +1,6 @@
-De eerste versie van Schlabber voor Android:
-• Een kat die zich vult met alles wat je drinkt
-• Meer dan 45 drankjes met hun echte watergehalte, eigen drankjes
-• Dagdoel op basis van je profiel en geboortejaar, groeit met je mee
-• Kalender, dagen op rij en dieren om te verzamelen
-• Herinneringen, Health Connect en uitwisseling met andere apps
-• Geen internettoestemming, geen reclame, geen account
+Nieuw in Schlabber:
+• Schlabber Pro: exporteren als tabel (CSV) en rapport (PDF) voor een week, maand, jaar of willekeurige periode – één keer kopen, elke toekomstige Pro-functie inbegrepen
+• Back-ups kunnen met een wachtwoord worden beveiligd
+• Nieuwe telefoon: herstel een back-up meteen bij de eerste start en zet herinneringen en Health Connect weer aan
+• Sojamelk, en een favorietenster direct in het toevoegvenster
+• Alle teksten in 24 talen

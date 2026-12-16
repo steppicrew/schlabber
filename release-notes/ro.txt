@@ -1,7 +1,6 @@
-Prima versiune Schlabber pentru Android:
-• O pisică ce se umple cu tot ce bei
-• Peste 45 de băuturi cu conținutul lor real de apă, băuturi proprii
-• Țintă zilnică din profil și anul nașterii, crește odată cu tine
-• Calendar, zile la rând și animale de adunat
-• Mementouri, Health Connect și schimb cu alte aplicații
-• Fără permisiune de internet, fără reclame, fără cont
+Nou în Schlabber:
+• Schlabber Pro: export ca tabel (CSV) și raport (PDF) pentru o săptămână, o lună, un an sau orice perioadă – cumperi o dată, toate funcțiile Pro viitoare incluse
+• Copiile de siguranță pot fi protejate cu parolă
+• Telefon nou: restaurează o copie chiar la prima pornire și repornește mementourile și Health Connect
+• Lapte de soia și steluța de favorit direct la adăugare
+• Toate textele în 24 de limbi

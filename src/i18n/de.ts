@@ -226,6 +226,7 @@ const de: Catalogue = {
   'adx.senderOff': 'Getrennt – Bisheriges bleibt',
   'adx.revoke': 'Trennen',
   'adx.mapSaved': 'Gespeichert – gilt auch für Bisheriges',
+  'adx.mapFold': 'Getränke zuordnen ({n})',
   'adx.backfillQueued': 'Frühere Einträge werden geschickt',
   'adx.backfillNone': 'Nichts zu schicken',
   'adx.revokeTitle': '{label} trennen?',

@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Záloha",
+        "Záloha a export",
         [
-          "Len keď o to požiadaš, Schlabber zapíše všetky svoje údaje do jedného súboru na miesto, ktoré si vyberieš; sám Schlabber ho nikam neposiela. Súbor nie je šifrovaný. Čo sa s ním stane potom, závisí od teba a od miesta, kam bol uložený. Obnovenie číta len súbor, ktorý vyberieš."
+          "Len keď o to požiadaš, Schlabber zapíše všetky svoje údaje do jedného súboru na miesto, ktoré si vyberieš; sám Schlabber ho nikam neposiela. Záloha si zaznamená aj to, čo bolo zapnuté (pripomienky, Health Connect, aplikácie, do ktorých Schlabber posiela údaje), aby ti to nové zariadenie mohlo znova ponúknuť; samotné povolenia neobsahuje. Ak chceš, chrániš súbor heslom: potom sa zašifruje na tvojom zariadení (AES-256) a bez hesla ho nikto neprečíta – ani my; zabudnuté heslo sa nedá obnoviť. Bez hesla súbor nie je šifrovaný. Obnovenie číta len súbor, ktorý vyberieš.",
+          "Takisto len keď o to požiadaš, Schlabber Pro vytvorí z tvojich záznamov za zvolené obdobie tabuľku (CSV) alebo správu (PDF) a odovzdá ju na miesto alebo do aplikácie, ktoré vyberieš. Čo sa so zálohou alebo exportom stane potom, závisí od teba a od miesta, kam boli uložené."
+        ]
+      ],
+      [
+        "Nákup Schlabber Pro",
+        [
+          "Schlabber Pro kupuješ cez Google Play. Platbu, účet a doklad o kúpe spracúva Google Play podľa [pravidiel ochrany súkromia spoločnosti Google](https://policies.google.com/privacy). Aplikácia pritom komunikuje len s aplikáciou Obchod Play na tvojom zariadení, nie s internetom, a dozvie sa len to, či bolo Pro kúpené – žiadne mená, žiadne platobné údaje. Google tým nedostáva tvoje nápoje ani tvoj profil."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Žiadne zdieľanie",
         [
-          "Tvoje údaje sa nikdy s nikým nezdieľajú, a to ani s vývojármi. Aplikácia pre Android neobsahuje žiadny kód tretích strán, ktorý by ich prijímal."
+          "Tvoje údaje sa nikdy s nikým nezdieľajú, a to ani s vývojármi. Aplikácia pre Android neobsahuje žiadny kód tretích strán, ktorý by ich prijímal; nákupná knižnica Google Play vidí len samotný nákup a jej telemetrická časť je odstránená."
         ]
       ],
       [

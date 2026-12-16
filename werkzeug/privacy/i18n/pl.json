@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Kopia zapasowa",
+        "Kopia zapasowa i eksport",
         [
-          "Tylko na twoje żądanie Schlabber zapisuje wszystkie swoje dane w jednym pliku w wybranym przez ciebie miejscu; sam Schlabber nigdzie go nie wysyła. Plik nie jest zaszyfrowany. To, co dzieje się z nim później, zależy od ciebie i od miejsca, w którym go zapisano. Przywracanie odczytuje wyłącznie wybrany przez ciebie plik."
+          "Tylko na twoje żądanie Schlabber zapisuje wszystkie swoje dane w jednym pliku w wybranym przez ciebie miejscu; sam Schlabber nigdzie go nie wysyła. Kopia zapisuje też, co było włączone (przypomnienia, Health Connect, aplikacje, do których Schlabber wysyła dane), aby nowe urządzenie mogło ci to ponownie zaproponować; nie zawiera ona samych uprawnień. Jeśli chcesz, chronisz plik hasłem: jest on wtedy szyfrowany na twoim urządzeniu (AES-256) i bez hasła nikt nie może go odczytać – nawet my; zapomnianego hasła nie da się odzyskać. Bez hasła plik nie jest zaszyfrowany. Przywracanie odczytuje wyłącznie wybrany przez ciebie plik.",
+          "Również tylko na twoje żądanie Schlabber Pro tworzy z twoich wpisów tabelę (CSV) lub raport (PDF) za wybrany przez ciebie okres i przekazuje go do wybranego przez ciebie miejsca lub aplikacji. To, co dzieje się później z kopią zapasową lub eksportem, zależy od ciebie i od miejsca, w którym je zapisano."
+        ]
+      ],
+      [
+        "Zakup Schlabber Pro",
+        [
+          "Schlabber Pro kupujesz przez Google Play. Płatność, konto i potwierdzenie zakupu obsługuje Google Play zgodnie z [polityką prywatności Google](https://policies.google.com/privacy). W tym celu aplikacja komunikuje się wyłącznie z aplikacją Sklep Play na twoim urządzeniu, a nie z internetem, i dowiaduje się jedynie, czy Pro zostało kupione – bez imion i nazwisk, bez danych płatniczych. Google nie otrzymuje przy tym twoich napojów ani twojego profilu."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Brak udostępniania",
         [
-          "Twoje dane nigdy nie są nikomu udostępniane, także deweloperom. Aplikacja na Androida nie zawiera kodu stron trzecich, który by je otrzymywał."
+          "Twoje dane nigdy nie są nikomu udostępniane, także deweloperom. Aplikacja na Androida nie zawiera kodu stron trzecich, który by je otrzymywał; biblioteka zakupów Google Play widzi wyłącznie sam zakup, a jej część telemetryczna została usunięta."
         ]
       ],
       [

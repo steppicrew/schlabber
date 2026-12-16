@@ -1,7 +1,6 @@
-Pierwsza wersja Schlabbera na Androida:
-• Kot, który napełnia się wszystkim, co pijesz
-• Ponad 45 napojów z prawdziwą zawartością wody, własne napoje
-• Cel dzienny z twojego profilu i roku urodzenia, rośnie razem z tobą
-• Kalendarz, dni z rzędu i zwierzaki do zebrania
-• Przypomnienia, Health Connect i wymiana z innymi aplikacjami
-• Bez uprawnień do internetu, bez reklam, bez konta
+Nowości w Schlabberze:
+• Schlabber Pro: eksport jako tabela (CSV) i raport (PDF) za tydzień, miesiąc, rok lub dowolny okres – kup raz, każda przyszła funkcja Pro w cenie
+• Kopie zapasowe można chronić hasłem
+• Nowy telefon: przywróć kopię zaraz przy pierwszym uruchomieniu i włącz ponownie przypomnienia oraz Health Connect
+• Mleko sojowe i gwiazdka ulubionych od razu w oknie dodawania
+• Wszystkie teksty w 24 językach

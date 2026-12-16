@@ -1,7 +1,6 @@
-První verze Schlabberu pro Android:
-• Kočička, která se plní vším, co vypiješ
-• Přes 45 nápojů se skutečným obsahem vody, vlastní nápoje
-• Denní cíl podle profilu a roku narození, roste s tebou
-• Kalendář, dny v řadě a zvířátka ke sbírání
-• Připomínky, Health Connect a výměna s jinými aplikacemi
-• Bez oprávnění k internetu, bez reklam, bez účtu
+Novinky ve Schlabberu:
+• Schlabber Pro: export jako tabulka (CSV) a zpráva (PDF) za týden, měsíc, rok nebo libovolné období – kup jednou, všechny budoucí funkce Pro v ceně
+• Zálohy lze chránit heslem
+• Nový telefon: obnov zálohu hned při prvním spuštění a znovu zapni připomínky a Health Connect
+• Sójové mléko a hvězdička oblíbených přímo v okně přidání
+• Všechny texty ve 24 jazycích

@@ -1,7 +1,6 @@
-Schlabberin ensimmäinen Android-versio:
-• Kissa, joka täyttyy kaikesta, mitä juot
-• Yli 45 juomaa todellisine vesipitoisuuksineen, omat juomat
-• Päivätavoite profiilistasi ja syntymävuodestasi, kasvaa kanssasi
-• Kalenteri, päiviä putkeen ja kerättäviä eläimiä
-• Muistutukset, Health Connect ja tiedonvaihto muiden sovellusten kanssa
-• Ei internet-oikeutta, ei mainoksia, ei tiliä
+Uutta Schlabberissa:
+• Schlabber Pro: vienti taulukkona (CSV) ja raporttina (PDF) viikolta, kuukaudelta, vuodelta tai mieleiseltä ajanjaksolta – osta kerran, kaikki tulevat Pro-ominaisuudet mukana
+• Varmuuskopiot voi suojata salasanalla
+• Uusi puhelin: palauta varmuuskopio heti ensimmäisellä käynnistyksellä ja ota muistutukset ja Health Connect taas käyttöön
+• Soijamaito ja suosikkitähti suoraan lisäysikkunassa
+• Kaikki tekstit 24 kielellä

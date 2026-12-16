@@ -1,7 +1,6 @@
-Den första versionen av Schlabber för Android:
-• En katt som fylls upp med allt du dricker
-• Fler än 45 drycker med sin verkliga vattenhalt, egna drycker
-• Dagsmål utifrån din profil och ditt födelseår, växer med dig
-• Kalender, dagar i rad och djur att samla
-• Påminnelser, Health Connect och utbyte med andra appar
-• Ingen internetbehörighet, ingen reklam, inget konto
+Nytt i Schlabber:
+• Schlabber Pro: exportera som tabell (CSV) och rapport (PDF) för en vecka, månad, ett år eller valfri period – köp en gång, alla framtida Pro-funktioner ingår
+• Säkerhetskopior kan skyddas med ett lösenord
+• Ny mobil: återställ en säkerhetskopia direkt vid första start och slå på påminnelser och Health Connect igen
+• Sojadryck, och en favoritstjärna direkt i dialogen för att lägga till
+• Alla texter på 24 språk

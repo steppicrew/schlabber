@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Sigurnosna kopija",
+        "Sigurnosna kopija i izvoz",
         [
-          "Samo kad to zatražiš, Schlabber zapisuje sve svoje podatke u jednu datoteku na mjesto koje odabereš; sam Schlabber je nikamo ne šalje. Datoteka nije šifrirana. Što se s njom događa nakon toga ovisi o tebi i o mjestu na koje je spremljena. Vraćanje čita samo datoteku koju odabereš."
+          "Samo kad to zatražiš, Schlabber zapisuje sve svoje podatke u jednu datoteku na mjesto koje odabereš; sam Schlabber je nikamo ne šalje. Kopija bilježi i što je bilo uključeno (podsjetnici, Health Connect, aplikacije kojima Schlabber šalje podatke), kako bi ti to novi uređaj mogao ponovno ponuditi; sama dopuštenja ne sadrži. Ako želiš, datoteku štitiš lozinkom: tada se šifrira na tvom uređaju (AES-256) i bez lozinke je nitko ne može pročitati – ni mi; zaboravljena lozinka ne može se vratiti. Bez lozinke datoteka nije šifrirana. Vraćanje čita samo datoteku koju odabereš.",
+          "Isto tako samo kad to zatražiš, Schlabber Pro izrađuje tablicu (CSV) ili izvještaj (PDF) tvojih unosa za razdoblje koje odabereš i predaje ga na mjesto ili u aplikaciju koju odabereš. Što se nakon toga događa s kopijom ili izvozom ovisi o tebi i o mjestu na koje je spremljen."
+        ]
+      ],
+      [
+        "Kupnja Schlabber Pro",
+        [
+          "Schlabber Pro kupuješ putem Google Playa. Plaćanje, korisnički račun i potvrdu o kupnji obrađuje Google Play prema [Googleovim pravilima o privatnosti](https://policies.google.com/privacy). Pritom aplikacija komunicira samo s aplikacijom Trgovina Play na tvom uređaju, a ne s internetom, i saznaje samo je li Pro kupljen – bez imena, bez podataka o plaćanju. Google time ne dobiva tvoja pića ni tvoj profil."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Nema dijeljenja",
         [
-          "Tvoji se podaci nikad ni s kim ne dijele, pa ni s programerima. Aplikacija za Android ne sadrži kod trećih strana koji bi ih primao."
+          "Tvoji se podaci nikad ni s kim ne dijele, pa ni s programerima. Aplikacija za Android ne sadrži kod trećih strana koji bi ih primao; biblioteka za kupnje Google Playa vidi samo samu kupnju, a njezin je telemetrijski dio uklonjen."
         ]
       ],
       [

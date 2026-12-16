@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Cópia de segurança",
+        "Cópia de segurança e exportação",
         [
-          "Só quando o pedes, o Schlabber escreve todos os seus dados num único ficheiro no local que escolheres; o próprio Schlabber não o envia para lado nenhum. O ficheiro não está encriptado. O que lhe acontece depois depende de ti e do local onde o guardaste. O restauro lê apenas o ficheiro que escolheres."
+          "Só quando o pedes, o Schlabber escreve todos os seus dados num único ficheiro no local que escolheres; o próprio Schlabber não o envia para lado nenhum. A cópia regista também o que tinhas ligado (lembretes, Health Connect, apps para as quais envia dados), para que um dispositivo novo to possa voltar a oferecer; não contém as permissões propriamente ditas. Se quiseres, proteges o ficheiro com uma palavra-passe: nesse caso é encriptado no teu dispositivo (AES-256) e ninguém o consegue ler sem a palavra-passe – nem nós; uma palavra-passe esquecida não pode ser recuperada. Sem palavra-passe, o ficheiro não está encriptado. O restauro lê apenas o ficheiro que escolheres.",
+          "Do mesmo modo, só quando o pedes, o Schlabber Pro cria uma tabela (CSV) ou um relatório (PDF) dos teus registos para o período que escolheres e entrega-o ao local ou à app que escolheres. O que acontece depois a uma cópia ou exportação depende de ti e do local onde a guardaste."
+        ]
+      ],
+      [
+        "Compra do Schlabber Pro",
+        [
+          "Compras o Schlabber Pro através do Google Play. O Google Play trata do pagamento, da conta e do recibo, ao abrigo da [Política de Privacidade da Google](https://policies.google.com/privacy). Para isso, a app comunica apenas com a app Play Store no teu dispositivo, não com a Internet, e só fica a saber se o Pro foi comprado – sem nomes, sem dados de pagamento. A Google não recebe por esta via as tuas bebidas nem o teu perfil."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Sem partilha",
         [
-          "Os teus dados nunca são partilhados com ninguém, incluindo os programadores. A app Android não contém código de terceiros que os receba."
+          "Os teus dados nunca são partilhados com ninguém, incluindo os programadores. A app Android não contém código de terceiros que os receba; a biblioteca de compras do Google Play vê apenas a compra em si, e a sua parte de telemetria foi removida."
         ]
       ],
       [

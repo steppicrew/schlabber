@@ -45,9 +45,16 @@
         ]
       ],
       [
-        "Sikkerhetskopi",
+        "Sikkerhetskopi og eksport",
         [
-          "Bare når du ber om det, skriver Schlabber alle sine data til én fil på stedet du velger; Schlabber selv sender den ingen steder. Filen er ikke kryptert. Hva som skjer med den etterpå, er opp til deg og stedet du lagret den. Ved gjenoppretting leses bare filen du velger."
+          "Bare når du ber om det, skriver Schlabber alle sine data til én fil på stedet du velger; Schlabber selv sender den ingen steder. Sikkerhetskopien registrerer også hva du hadde slått på (påminnelser, Health Connect, apper den sender til), slik at en ny enhet kan tilby deg det igjen; selve tillatelsene inneholder den ikke. Om du vil, beskytter du filen med et passord: den blir da kryptert på enheten din (AES-256), og ingen kan lese den uten passordet – heller ikke vi; et glemt passord kan ikke gjenopprettes. Uten passord er filen ikke kryptert. Ved gjenoppretting leses bare filen du velger.",
+          "Likeledes bare når du ber om det, lager Schlabber Pro en tabell (CSV) eller en rapport (PDF) over oppføringene dine for perioden du velger, og gir den videre til stedet eller appen du velger. Hva som skjer med en sikkerhetskopi eller eksport etterpå, er opp til deg og stedet du lagret den."
+        ]
+      ],
+      [
+        "Kjøp av Schlabber Pro",
+        [
+          "Du kjøper Schlabber Pro via Google Play. Google Play håndterer betaling, konto og kvittering, under [Googles personvernerklæring](https://policies.google.com/privacy). Til dette kommuniserer appen bare med Play Butikk-appen på enheten din, ikke med internett, og får bare vite om Pro er kjøpt – ingen navn, ingen betalingsopplysninger. Google får ikke drikkene eller profilen din gjennom dette."
         ]
       ],
       [
@@ -59,7 +66,7 @@
       [
         "Ingen deling",
         [
-          "Dataene dine deles aldri med noen, heller ikke med utviklerne. Android-appen inneholder ingen tredjepartskode som mottar dem."
+          "Dataene dine deles aldri med noen, heller ikke med utviklerne. Android-appen inneholder ingen tredjepartskode som mottar dem; Google Plays kjøpsbibliotek ser bare selve kjøpet, og telemetridelen av det er fjernet."
         ]
       ],
       [

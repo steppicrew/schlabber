@@ -1,7 +1,6 @@
-Android için Schlabber’ın ilk sürümü:
-• İçtiğin her şeyle dolan bir kedi
-• Gerçek su oranlarıyla 45’ten fazla içecek, kendi içeceklerin
-• Profilinden ve doğum yılından günlük hedef, seninle büyür
-• Takvim, üst üste günler ve toplanacak hayvanlar
-• Hatırlatıcılar, Health Connect ve diğer uygulamalarla veri alışverişi
-• İnternet izni yok, reklam yok, hesap yok
+Schlabber’da yeni:
+• Schlabber Pro: bir hafta, ay, yıl ya da istediğin dönem için tablo (CSV) ve rapor (PDF) olarak dışa aktarma – bir kez satın al, gelecekteki tüm Pro özellikleri dahil
+• Yedekler parolayla korunabilir
+• Yeni telefon: ilk açılışta hemen bir yedeği geri yükle, hatırlatıcıları ve Health Connect’i yeniden aç
+• Soya sütü ve ekleme penceresinde doğrudan favori yıldızı
+• Tüm metinler 24 dilde

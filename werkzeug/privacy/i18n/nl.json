@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Back-up",
+        "Back-up en export",
         [
-          "Alleen als je erom vraagt, schrijft Schlabber al zijn gegevens naar één bestand op de plek die je kiest; Schlabber zelf stuurt het nergens heen. Het bestand is niet versleuteld. Wat er daarna mee gebeurt, ligt bij jou en bij de plek waar je het hebt opgeslagen. Bij het herstellen wordt alleen het bestand gelezen dat je kiest."
+          "Alleen als je erom vraagt, schrijft Schlabber al zijn gegevens naar één bestand op de plek die je kiest; Schlabber zelf stuurt het nergens heen. De back-up legt ook vast wat je had aangezet (herinneringen, Health Connect, apps waarnaar het verstuurt), zodat een nieuw apparaat je dat opnieuw kan aanbieden; de toestemmingen zelf bevat hij niet. Als je wilt, beveilig je het bestand met een wachtwoord: het wordt dan op je apparaat versleuteld (AES-256), en zonder het wachtwoord kan niemand het lezen – ook wij niet; een vergeten wachtwoord kan niet worden hersteld. Zonder wachtwoord is het bestand niet versleuteld. Bij het herstellen wordt alleen het bestand gelezen dat je kiest.",
+          "Eveneens alleen als je erom vraagt, maakt Schlabber Pro een tabel (CSV) of een rapport (PDF) van je invoeren over de periode die je kiest en geeft het door aan de plek of app die je kiest. Wat er daarna met een back-up of export gebeurt, ligt bij jou en bij de plek waar je die hebt opgeslagen."
+        ]
+      ],
+      [
+        "Schlabber Pro kopen",
+        [
+          "Je koopt Schlabber Pro via Google Play. Google Play regelt de betaling, het account en het aankoopbewijs, onder het [privacybeleid van Google](https://policies.google.com/privacy). Daarvoor communiceert de app alleen met de Play Store-app op je apparaat, niet met het internet, en komt alleen te weten of Pro is gekocht – geen namen, geen betaalgegevens. Google krijgt hierdoor je drankjes of je profiel niet."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Geen delen",
         [
-          "Je gegevens worden nooit met iemand gedeeld, ook niet met de ontwikkelaars. De Android-app bevat geen code van derden die ze ontvangt."
+          "Je gegevens worden nooit met iemand gedeeld, ook niet met de ontwikkelaars. De Android-app bevat geen code van derden die ze ontvangt; de aankoopbibliotheek van Google Play ziet alleen de aankoop zelf, en het telemetriegedeelte ervan is verwijderd."
         ]
       ],
       [

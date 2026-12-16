@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Varmuuskopio",
+        "Varmuuskopio ja vienti",
         [
-          "Vain kun pyydät sitä, Schlabber kirjoittaa kaikki tietonsa yhteen tiedostoon valitsemaasi paikkaan; Schlabber itse ei lähetä sitä minnekään. Tiedostoa ei ole salattu. Se, mitä sille sen jälkeen tapahtuu, riippuu sinusta ja paikasta, johon tallensit sen. Palautus lukee vain valitsemasi tiedoston."
+          "Vain kun pyydät sitä, Schlabber kirjoittaa kaikki tietonsa yhteen tiedostoon valitsemaasi paikkaan; Schlabber itse ei lähetä sitä minnekään. Varmuuskopioon tallentuu myös se, mitä olit ottanut käyttöön (muistutukset, Health Connect, sovellukset, joihin se lähettää), jotta uusi laite voi tarjota niitä sinulle uudelleen; itse käyttöoikeuksia se ei sisällä. Halutessasi suojaat tiedoston salasanalla: se salataan silloin laitteellasi (AES-256), eikä kukaan voi lukea sitä ilman salasanaa – emme mekään; unohtunutta salasanaa ei voi palauttaa. Ilman salasanaa tiedostoa ei salata. Palautus lukee vain valitsemasi tiedoston.",
+          "Samoin vain pyynnöstäsi Schlabber Pro tekee merkinnöistäsi valitsemaltasi ajanjaksolta taulukon (CSV) tai raportin (PDF) ja antaa sen valitsemaasi paikkaan tai sovellukseen. Se, mitä varmuuskopiolle tai viennille sen jälkeen tapahtuu, riippuu sinusta ja paikasta, johon tallensit sen."
+        ]
+      ],
+      [
+        "Schlabber Pron ostaminen",
+        [
+          "Ostat Schlabber Pron Google Playn kautta. Google Play hoitaa maksun, tilin ja kuitin [Googlen tietosuojakäytännön](https://policies.google.com/privacy) mukaisesti. Tätä varten sovellus on yhteydessä vain laitteesi Play Kauppa -sovellukseen, ei internetiin, ja saa tietää vain, onko Pro ostettu – ei nimiä eikä maksutietoja. Google ei saa tämän kautta juomiasi eikä profiiliasi."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Ei tietojen jakamista",
         [
-          "Tietojasi ei koskaan jaeta kenellekään, ei myöskään kehittäjille. Android-sovellus ei sisällä kolmannen osapuolen koodia, joka vastaanottaisi niitä."
+          "Tietojasi ei koskaan jaeta kenellekään, ei myöskään kehittäjille. Android-sovellus ei sisällä kolmannen osapuolen koodia, joka vastaanottaisi niitä; Google Playn ostokirjasto näkee vain itse oston, ja sen telemetriaosa on poistettu."
         ]
       ],
       [

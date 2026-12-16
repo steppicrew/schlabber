@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Backup",
+        "Backup ed esportazione",
         [
-          "Solo quando lo richiedi, Schlabber scrive tutti i suoi dati in un unico file nel percorso che scegli; Schlabber stesso non lo invia da nessuna parte. Il file non è cifrato. Ciò che accade al file in seguito dipende da te e dal luogo in cui lo hai salvato. Il ripristino legge solo il file che scegli."
+          "Solo quando lo richiedi, Schlabber scrive tutti i suoi dati in un unico file nel percorso che scegli; Schlabber stesso non lo invia da nessuna parte. Il backup registra anche ciò che avevi attivato (promemoria, Health Connect, app a cui invia dati), così che un nuovo dispositivo possa riproportelo; non contiene i permessi stessi. Se vuoi, proteggi il file con una password: viene allora cifrato sul tuo dispositivo (AES-256) e nessuno può leggerlo senza la password – nemmeno noi; una password dimenticata non può essere recuperata. Senza password il file non è cifrato. Il ripristino legge solo il file che scegli.",
+          "Allo stesso modo, solo quando lo richiedi, Schlabber Pro crea una tabella (CSV) o un report (PDF) delle tue voci per il periodo che scegli e lo consegna al percorso o all'app che scegli. Ciò che accade in seguito a un backup o a un'esportazione dipende da te e dal luogo in cui lo hai salvato."
+        ]
+      ],
+      [
+        "Acquisto di Schlabber Pro",
+        [
+          "Acquisti Schlabber Pro tramite Google Play. Google Play gestisce pagamento, account e ricevuta, secondo le [norme sulla privacy di Google](https://policies.google.com/privacy). Per questo l'app comunica solo con l'app Play Store sul tuo dispositivo, non con Internet, e viene a sapere solo se Pro è stato acquistato – nessun nome, nessun dato di pagamento. In questo modo Google non riceve né le tue bevande né il tuo profilo."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Nessuna condivisione",
         [
-          "I tuoi dati non vengono mai condivisi con nessuno, sviluppatori compresi. L'app Android non contiene codice di terze parti che li riceva."
+          "I tuoi dati non vengono mai condivisi con nessuno, sviluppatori compresi. L'app Android non contiene codice di terze parti che li riceva; la libreria di acquisto di Google Play vede solo l'acquisto stesso, e la sua parte di telemetria è rimossa."
         ]
       ],
       [

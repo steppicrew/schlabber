@@ -33,9 +33,15 @@ Nur wenn du es einschaltest und in Health Connect erlaubst, schreibt Schlabber d
 
 Schaltest du Erinnerungen ein, fragt die App nach der Erlaubnis für Mitteilungen und plant sie auf deinem Gerät ein. Auch das geschieht nur auf dem Gerät.
 
-## Sicherung
+## Sicherung und Export
 
-Nur wenn du es auslöst, schreibt Schlabber alle Daten in eine Datei an den Ort, den du wählst; Schlabber selbst schickt sie nirgendwohin. Die Datei ist nicht verschlüsselt. Was danach mit ihr geschieht, liegt bei dir und dem Ort, an dem du sie gespeichert hast. Beim Einspielen liest Schlabber nur die Datei, die du auswählst.
+Nur wenn du es auslöst, schreibt Schlabber alle Daten in eine Datei an den Ort, den du wählst; Schlabber selbst schickt sie nirgendwohin. Die Sicherung enthält außerdem, was du eingeschaltet hattest (Erinnerungen, Health Connect, Apps, an die gesendet wird), damit ein neues Gerät es dir wieder anbieten kann; Berechtigungen selbst enthält sie nicht. Auf Wunsch schützt du die Datei mit einem Passwort: Dann ist sie auf deinem Gerät verschlüsselt (AES-256), und ohne das Passwort kann niemand sie lesen – auch wir nicht, ein vergessenes Passwort lässt sich nicht wiederherstellen. Ohne Passwort ist die Datei nicht verschlüsselt. Beim Einspielen liest Schlabber nur die Datei, die du auswählst.
+
+Ebenso nur auf deinen Wunsch erstellt Schlabber Pro eine Tabelle (CSV) oder einen Bericht (PDF) deiner Einträge für den gewählten Zeitraum und übergibt sie an den Ort oder die App, die du wählst. Was danach mit Sicherung oder Export geschieht, liegt bei dir und dem Ort, an dem du sie gespeichert hast.
+
+## Kauf von Schlabber Pro
+
+Schlabber Pro kaufst du über Google Play. Bezahlung, Konto und Beleg wickelt Google Play ab, nach der [Datenschutzerklärung von Google](https://policies.google.com/privacy). Die App spricht dafür nur mit der Play-Store-App auf deinem Gerät, nicht mit dem Internet, und erfährt dabei nur, ob Pro gekauft ist – keine Namen, keine Zahlungsdaten. Deine Getränke und dein Profil bekommt Google dabei nicht.
 
 ## Web-Version
 
@@ -43,7 +49,7 @@ Die Web-Version (PWA) speichert alles ebenso nur im Browser deines Geräts. Ausn
 
 ## Keine Weitergabe
 
-Deine Daten werden an niemanden weitergegeben, auch nicht an die Entwickler. Die Android-App enthält keinen Code Dritter, der sie empfängt.
+Deine Daten werden an niemanden weitergegeben, auch nicht an die Entwickler. Die Android-App enthält keinen Code Dritter, der sie empfängt; die Kaufbibliothek von Google Play bekommt nur den Kauf selbst zu sehen, und ihr Telemetrie-Teil ist entfernt.
 
 ## Du behältst die Kontrolle
 
@@ -88,9 +94,15 @@ Only if you turn it on and allow it in Health Connect, Schlabber writes your ent
 
 If you turn on reminders, the app asks for permission to show notifications and schedules them on your device. This too happens on your device only.
 
-## Backup
+## Backup and export
 
-Only when you ask for it, Schlabber writes all its data into one file at the place you pick; Schlabber itself sends it nowhere. The file is not encrypted. What happens to it after that is up to you and the place you saved it to. Restoring reads only the file you pick.
+Only when you ask for it, Schlabber writes all its data into one file at the place you pick; Schlabber itself sends it nowhere. The backup also records what you had switched on (reminders, Health Connect, apps it sends to), so a new device can offer it to you again; it contains no permissions themselves. If you like, you protect the file with a password: it is then encrypted on your device (AES-256), and nobody can read it without the password – not even us; a forgotten password cannot be recovered. Without a password the file is not encrypted. Restoring reads only the file you pick.
+
+Likewise only when you ask, Schlabber Pro makes a table (CSV) or a report (PDF) of your entries for the period you choose and hands it to the place or app you pick. What happens to a backup or export after that is up to you and the place you saved it to.
+
+## Buying Schlabber Pro
+
+You buy Schlabber Pro through Google Play. Google Play handles payment, account and receipt, under [Google's privacy policy](https://policies.google.com/privacy). For this the app talks only to the Play Store app on your device, not to the internet, and learns only whether Pro was bought – no names, no payment details. Google does not get your drinks or your profile from this.
 
 ## Web version
 
@@ -98,7 +110,7 @@ The web version (PWA) likewise keeps everything in your device's browser only. T
 
 ## No sharing
 
-Your data is never shared with anyone, including the developers. The Android app contains no third-party code that receives it.
+Your data is never shared with anyone, including the developers. The Android app contains no third-party code that receives it; Google Play's purchase library sees only the purchase itself, and its telemetry part is removed.
 
 ## You stay in control
 
@@ -143,9 +155,15 @@ Schlabber може да обменя напитки с други приложе
 
 Ако включиш напомнянията, приложението иска разрешение да показва известия и ги насрочва на устройството ти. И това се случва само на устройството ти.
 
-## Резервно копие
+## Резервно копие и експорт
 
-Само когато поискаш, Schlabber записва всичките си данни в един файл на мястото, което избереш; самият Schlabber не го изпраща никъде. Файлът не е криптиран. Какво става с него след това, зависи от теб и от мястото, където си го запазил(а). Възстановяването чете само файла, който избереш.
+Само когато поискаш, Schlabber записва всичките си данни в един файл на мястото, което избереш; самият Schlabber не го изпраща никъде. Копието отбелязва и какво е било включено (напомняния, Health Connect, приложения, към които Schlabber изпраща данни), за да може ново устройство да ти го предложи отново; самите разрешения не се съдържат в него. Ако искаш, защитаваш файла с парола: тогава той се криптира на устройството ти (AES-256) и никой не може да го прочете без паролата – дори ние; забравена парола не може да бъде възстановена. Без парола файлът не е криптиран. Възстановяването чете само файла, който избереш.
+
+Също само когато поискаш, Schlabber Pro създава таблица (CSV) или отчет (PDF) с твоите записи за избрания от теб период и го предава на мястото или в приложението, които избереш. Какво става с резервното копие или експорта след това, зависи от теб и от мястото, където са запазени.
+
+## Покупка на Schlabber Pro
+
+Купуваш Schlabber Pro чрез Google Play. Google Play обработва плащането, профила и разписката съгласно [Декларацията за поверителност на Google](https://policies.google.com/privacy). За целта приложението комуникира само с приложението Play Магазин на устройството ти, не с интернет, и научава само дали Pro е купен – без имена, без данни за плащане. Google не получава от това твоите напитки или профила ти.
 
 ## Уеб версия
 
@@ -153,7 +171,7 @@ Schlabber може да обменя напитки с други приложе
 
 ## Без споделяне
 
-Данните ти никога не се споделят с никого, включително с разработчиците. Приложението за Android не съдържа код на трети страни, който да ги получава.
+Данните ти никога не се споделят с никого, включително с разработчиците. Приложението за Android не съдържа код на трети страни, който да ги получава; библиотеката за покупки на Google Play вижда само самата покупка, а нейната телеметрична част е премахната.
 
 ## Контролът е твой
 
@@ -198,9 +216,15 @@ Jen pokud to zapneš a povolíš v Health Connect, zapisuje Schlabber tvoje záz
 
 Pokud zapneš připomínky, aplikace požádá o oprávnění zobrazovat oznámení a naplánuje je ve tvém zařízení. I to probíhá jen ve tvém zařízení.
 
-## Záloha
+## Záloha a export
 
-Jen když o to požádáš, zapíše Schlabber všechna svá data do jednoho souboru na místo, které vybereš; sám Schlabber ho nikam neposílá. Soubor není šifrovaný. Co se s ním stane potom, záleží na tobě a na místě, kam ho uložíš. Obnovení čte jen soubor, který vybereš.
+Jen když o to požádáš, zapíše Schlabber všechna svá data do jednoho souboru na místo, které vybereš; sám Schlabber ho nikam neposílá. Záloha si také zaznamená, co bylo zapnuté (připomínky, Health Connect, aplikace, do kterých Schlabber posílá data), aby ti to nové zařízení mohlo znovu nabídnout; samotná oprávnění neobsahuje. Pokud chceš, chráníš soubor heslem: pak se zašifruje na tvém zařízení (AES-256) a bez hesla ho nikdo nepřečte – ani my; zapomenuté heslo nelze obnovit. Bez hesla soubor šifrovaný není. Obnovení čte jen soubor, který vybereš.
+
+Rovněž jen když o to požádáš, vytvoří Schlabber Pro z tvých záznamů za zvolené období tabulku (CSV) nebo zprávu (PDF) a předá ji na místo nebo do aplikace, které vybereš. Co se se zálohou nebo exportem stane potom, záleží na tobě a na místě, kam je uložíš.
+
+## Nákup Schlabber Pro
+
+Schlabber Pro kupuješ přes Google Play. Platbu, účet a doklad o nákupu vyřizuje Google Play podle [zásad ochrany soukromí společnosti Google](https://policies.google.com/privacy). Aplikace přitom komunikuje jen s aplikací Obchod Play na tvém zařízení, ne s internetem, a dozví se jen to, zda bylo Pro koupeno – žádná jména, žádné platební údaje. Google tím nedostává tvoje nápoje ani tvůj profil.
 
 ## Webová verze
 
@@ -208,7 +232,7 @@ Webová verze (PWA) rovněž uchovává vše jen v prohlížeči tvého zaříze
 
 ## Žádné sdílení
 
-Tvoje data se nikdy s nikým nesdílejí, ani s vývojáři. Aplikace pro Android neobsahuje žádný kód třetích stran, který by je dostával.
+Tvoje data se nikdy s nikým nesdílejí, ani s vývojáři. Aplikace pro Android neobsahuje žádný kód třetích stran, který by je dostával; nákupní knihovna Google Play vidí jen samotný nákup a její telemetrická část je odstraněna.
 
 ## Vše máš pod kontrolou
 
@@ -253,9 +277,15 @@ Kun hvis du slår det til og tillader det i Health Connect, skriver Schlabber di
 
 Hvis du slår påmindelser til, beder appen om tilladelse til at vise notifikationer og planlægger dem på din enhed. Også dette sker kun på din enhed.
 
-## Backup
+## Backup og eksport
 
-Kun når du beder om det, skriver Schlabber alle sine data til én fil på det sted, du vælger; Schlabber selv sender den ingen steder hen. Filen er ikke krypteret. Hvad der derefter sker med den, afhænger af dig og det sted, du har gemt den. Ved gendannelse læses kun den fil, du vælger.
+Kun når du beder om det, skriver Schlabber alle sine data til én fil på det sted, du vælger; Schlabber selv sender den ingen steder hen. Backuppen registrerer også, hvad du havde slået til (påmindelser, Health Connect, apps, den sender til), så en ny enhed kan tilbyde dig det igen; selve tilladelserne indeholder den ikke. Hvis du vil, beskytter du filen med en adgangskode: den krypteres så på din enhed (AES-256), og ingen kan læse den uden adgangskoden – heller ikke vi; en glemt adgangskode kan ikke genskabes. Uden adgangskode er filen ikke krypteret. Ved gendannelse læses kun den fil, du vælger.
+
+Ligeledes kun når du beder om det, laver Schlabber Pro en tabel (CSV) eller en rapport (PDF) over dine registreringer for den periode, du vælger, og giver den videre til det sted eller den app, du vælger. Hvad der derefter sker med en backup eller eksport, afhænger af dig og det sted, du har gemt den.
+
+## Køb af Schlabber Pro
+
+Du køber Schlabber Pro via Google Play. Google Play håndterer betaling, konto og kvittering under [Googles privatlivspolitik](https://policies.google.com/privacy). Til det kommunikerer appen kun med Play Butik-appen på din enhed, ikke med internettet, og får kun at vide, om Pro er købt – ingen navne, ingen betalingsoplysninger. Google får ikke dine drikke eller din profil herigennem.
 
 ## Webversion
 
@@ -263,7 +293,7 @@ Webversionen (PWA) gemmer ligeledes alt kun i din enheds browser. Undtagelsen er
 
 ## Ingen deling
 
-Dine data deles aldrig med nogen, heller ikke med udviklerne. Android-appen indeholder ingen tredjepartskode, der modtager dem.
+Dine data deles aldrig med nogen, heller ikke med udviklerne. Android-appen indeholder ingen tredjepartskode, der modtager dem; Google Plays købsbibliotek ser kun selve købet, og dets telemetridel er fjernet.
 
 ## Du har kontrollen
 
@@ -308,9 +338,15 @@ Spørgsmål kan sendes pr. e-mail til schlabber@steppicrew.de.
 
 Αν ενεργοποιήσεις τις υπενθυμίσεις, η εφαρμογή ζητά άδεια να εμφανίζει ειδοποιήσεις και τις προγραμματίζει στη συσκευή σου. Και αυτό γίνεται μόνο στη συσκευή σου.
 
-## Αντίγραφο ασφαλείας
+## Αντίγραφο ασφαλείας και εξαγωγή
 
-Μόνο όταν το ζητήσεις, το Schlabber γράφει όλα τα δεδομένα του σε ένα αρχείο στη θέση που επιλέγεις· το ίδιο το Schlabber δεν το στέλνει πουθενά. Το αρχείο δεν είναι κρυπτογραφημένο. Τι θα γίνει με αυτό στη συνέχεια εξαρτάται από εσένα και από τη θέση όπου το αποθήκευσες. Η επαναφορά διαβάζει μόνο το αρχείο που επιλέγεις.
+Μόνο όταν το ζητήσεις, το Schlabber γράφει όλα τα δεδομένα του σε ένα αρχείο στη θέση που επιλέγεις· το ίδιο το Schlabber δεν το στέλνει πουθενά. Το αντίγραφο καταγράφει επίσης τι είχες ενεργοποιήσει (υπενθυμίσεις, Health Connect, εφαρμογές στις οποίες στέλνει), ώστε μια νέα συσκευή να μπορεί να σου το προτείνει ξανά· δεν περιέχει τις ίδιες τις άδειες. Αν θέλεις, προστατεύεις το αρχείο με κωδικό πρόσβασης: τότε κρυπτογραφείται στη συσκευή σου (AES-256) και κανείς δεν μπορεί να το διαβάσει χωρίς τον κωδικό – ούτε εμείς· ένας ξεχασμένος κωδικός δεν μπορεί να ανακτηθεί. Χωρίς κωδικό το αρχείο δεν είναι κρυπτογραφημένο. Η επαναφορά διαβάζει μόνο το αρχείο που επιλέγεις.
+
+Ομοίως, μόνο όταν το ζητήσεις, το Schlabber Pro δημιουργεί έναν πίνακα (CSV) ή μια αναφορά (PDF) με τις καταχωρίσεις σου για την περίοδο που επιλέγεις και τον παραδίδει στη θέση ή την εφαρμογή που επιλέγεις. Τι θα γίνει στη συνέχεια με ένα αντίγραφο ή μια εξαγωγή εξαρτάται από εσένα και από τη θέση όπου το αποθήκευσες.
+
+## Αγορά του Schlabber Pro
+
+Αγοράζεις το Schlabber Pro μέσω του Google Play. Το Google Play διαχειρίζεται την πληρωμή, τον λογαριασμό και την απόδειξη, σύμφωνα με την [πολιτική απορρήτου της Google](https://policies.google.com/privacy). Για τον σκοπό αυτό η εφαρμογή επικοινωνεί μόνο με την εφαρμογή Play Store στη συσκευή σου, όχι με το διαδίκτυο, και μαθαίνει μόνο αν αγοράστηκε το Pro – όχι ονόματα, όχι στοιχεία πληρωμής. Η Google δεν λαμβάνει μέσω αυτού τα ποτά σου ή το προφίλ σου.
 
 ## Έκδοση web
 
@@ -318,7 +354,7 @@ Spørgsmål kan sendes pr. e-mail til schlabber@steppicrew.de.
 
 ## Καμία κοινοποίηση
 
-Τα δεδομένα σου δεν κοινοποιούνται ποτέ σε κανέναν, ούτε στους προγραμματιστές. Η εφαρμογή Android δεν περιέχει κώδικα τρίτων που να τα λαμβάνει.
+Τα δεδομένα σου δεν κοινοποιούνται ποτέ σε κανέναν, ούτε στους προγραμματιστές. Η εφαρμογή Android δεν περιέχει κώδικα τρίτων που να τα λαμβάνει· η βιβλιοθήκη αγορών του Google Play βλέπει μόνο την ίδια την αγορά, και το τμήμα τηλεμετρίας της έχει αφαιρεθεί.
 
 ## Ο έλεγχος μένει σε σένα
 
@@ -363,9 +399,15 @@ Solo si lo activas y lo permites en Health Connect, Schlabber escribe tus entrad
 
 Si activas los recordatorios, la app pide permiso para mostrar notificaciones y las programa en tu dispositivo. Esto también ocurre solo en tu dispositivo.
 
-## Copia de seguridad
+## Copia de seguridad y exportación
 
-Solo cuando tú lo pides, Schlabber escribe todos sus datos en un archivo en el lugar que elijas; Schlabber no lo envía a ningún sitio. El archivo no está cifrado. Lo que pase con él después depende de ti y del lugar donde lo hayas guardado. La restauración solo lee el archivo que elijas.
+Solo cuando tú lo pides, Schlabber escribe todos sus datos en un archivo en el lugar que elijas; Schlabber no lo envía a ningún sitio. La copia también registra lo que tenías activado (recordatorios, Health Connect, apps a las que envía datos), para que un dispositivo nuevo te lo pueda volver a ofrecer; no contiene los permisos en sí. Si quieres, proteges el archivo con una contraseña: entonces se cifra en tu dispositivo (AES-256) y nadie puede leerlo sin la contraseña, ni siquiera nosotros; una contraseña olvidada no se puede recuperar. Sin contraseña, el archivo no está cifrado. La restauración solo lee el archivo que elijas.
+
+Del mismo modo, solo cuando tú lo pides, Schlabber Pro crea una tabla (CSV) o un informe (PDF) de tus entradas del periodo que elijas y lo entrega al lugar o a la app que elijas. Lo que pase después con una copia o una exportación depende de ti y del lugar donde la hayas guardado.
+
+## Compra de Schlabber Pro
+
+Compras Schlabber Pro a través de Google Play. Google Play gestiona el pago, la cuenta y el recibo, conforme a la [política de privacidad de Google](https://policies.google.com/privacy). Para ello, la app solo se comunica con la app Play Store de tu dispositivo, no con internet, y solo sabe si se ha comprado Pro: ni nombres ni datos de pago. Google no recibe por esta vía tus bebidas ni tu perfil.
 
 ## Versión web
 
@@ -373,7 +415,7 @@ La versión web (PWA) también guarda todo únicamente en el navegador de tu dis
 
 ## Sin compartir datos
 
-Tus datos nunca se comparten con nadie, tampoco con los desarrolladores. La app para Android no contiene código de terceros que los reciba.
+Tus datos nunca se comparten con nadie, tampoco con los desarrolladores. La app para Android no contiene código de terceros que los reciba; la biblioteca de compras de Google Play solo ve la compra en sí, y su parte de telemetría está eliminada.
 
 ## Tú tienes el control
 
@@ -418,9 +460,15 @@ Vain jos otat sen käyttöön ja sallit sen Health Connectissa, Schlabber kirjoi
 
 Jos otat muistutukset käyttöön, sovellus pyytää lupaa näyttää ilmoituksia ja ajastaa ne laitteellasi. Myös tämä tapahtuu vain laitteellasi.
 
-## Varmuuskopio
+## Varmuuskopio ja vienti
 
-Vain kun pyydät sitä, Schlabber kirjoittaa kaikki tietonsa yhteen tiedostoon valitsemaasi paikkaan; Schlabber itse ei lähetä sitä minnekään. Tiedostoa ei ole salattu. Se, mitä sille sen jälkeen tapahtuu, riippuu sinusta ja paikasta, johon tallensit sen. Palautus lukee vain valitsemasi tiedoston.
+Vain kun pyydät sitä, Schlabber kirjoittaa kaikki tietonsa yhteen tiedostoon valitsemaasi paikkaan; Schlabber itse ei lähetä sitä minnekään. Varmuuskopioon tallentuu myös se, mitä olit ottanut käyttöön (muistutukset, Health Connect, sovellukset, joihin se lähettää), jotta uusi laite voi tarjota niitä sinulle uudelleen; itse käyttöoikeuksia se ei sisällä. Halutessasi suojaat tiedoston salasanalla: se salataan silloin laitteellasi (AES-256), eikä kukaan voi lukea sitä ilman salasanaa – emme mekään; unohtunutta salasanaa ei voi palauttaa. Ilman salasanaa tiedostoa ei salata. Palautus lukee vain valitsemasi tiedoston.
+
+Samoin vain pyynnöstäsi Schlabber Pro tekee merkinnöistäsi valitsemaltasi ajanjaksolta taulukon (CSV) tai raportin (PDF) ja antaa sen valitsemaasi paikkaan tai sovellukseen. Se, mitä varmuuskopiolle tai viennille sen jälkeen tapahtuu, riippuu sinusta ja paikasta, johon tallensit sen.
+
+## Schlabber Pron ostaminen
+
+Ostat Schlabber Pron Google Playn kautta. Google Play hoitaa maksun, tilin ja kuitin [Googlen tietosuojakäytännön](https://policies.google.com/privacy) mukaisesti. Tätä varten sovellus on yhteydessä vain laitteesi Play Kauppa -sovellukseen, ei internetiin, ja saa tietää vain, onko Pro ostettu – ei nimiä eikä maksutietoja. Google ei saa tämän kautta juomiasi eikä profiiliasi.
 
 ## Verkkoversio
 
@@ -428,7 +476,7 @@ Myös verkkoversio (PWA) säilyttää kaiken vain laitteesi selaimessa. Poikkeuk
 
 ## Ei tietojen jakamista
 
-Tietojasi ei koskaan jaeta kenellekään, ei myöskään kehittäjille. Android-sovellus ei sisällä kolmannen osapuolen koodia, joka vastaanottaisi niitä.
+Tietojasi ei koskaan jaeta kenellekään, ei myöskään kehittäjille. Android-sovellus ei sisällä kolmannen osapuolen koodia, joka vastaanottaisi niitä; Google Playn ostokirjasto näkee vain itse oston, ja sen telemetriaosa on poistettu.
 
 ## Sinä päätät
 
@@ -473,9 +521,15 @@ Uniquement si tu l’actives et l’autorises dans Health Connect, Schlabber éc
 
 Si tu actives les rappels, l’application demande l’autorisation d’afficher des notifications et les programme sur ton appareil. Cela aussi se passe uniquement sur ton appareil.
 
-## Sauvegarde
+## Sauvegarde et export
 
-Uniquement à ta demande, Schlabber écrit toutes ses données dans un fichier, à l’emplacement que tu choisis ; Schlabber lui-même ne l’envoie nulle part. Le fichier n’est pas chiffré. Ce qu’il devient ensuite dépend de toi et de l’endroit où tu l’as enregistré. La restauration lit uniquement le fichier que tu choisis.
+Uniquement à ta demande, Schlabber écrit toutes ses données dans un fichier, à l’emplacement que tu choisis ; Schlabber lui-même ne l’envoie nulle part. La sauvegarde enregistre aussi ce que tu avais activé (rappels, Health Connect, applications auxquelles il envoie des données), afin qu’un nouvel appareil puisse te le proposer à nouveau ; elle ne contient pas les autorisations elles-mêmes. Si tu le souhaites, tu protèges le fichier par un mot de passe : il est alors chiffré sur ton appareil (AES-256), et personne ne peut le lire sans le mot de passe – pas même nous ; un mot de passe oublié ne peut pas être récupéré. Sans mot de passe, le fichier n’est pas chiffré. La restauration lit uniquement le fichier que tu choisis.
+
+De même, uniquement à ta demande, Schlabber Pro crée un tableau (CSV) ou un rapport (PDF) de tes entrées pour la période que tu choisis et le transmet à l’emplacement ou à l’application que tu choisis. Ce que deviennent ensuite une sauvegarde ou un export dépend de toi et de l’endroit où tu l’as enregistré.
+
+## Achat de Schlabber Pro
+
+Tu achètes Schlabber Pro via Google Play. Google Play gère le paiement, le compte et le reçu, conformément aux [règles de confidentialité de Google](https://policies.google.com/privacy). Pour cela, l’application communique uniquement avec l’application Play Store de ton appareil, et non avec Internet, et apprend seulement si Pro a été acheté – aucun nom, aucune donnée de paiement. Google ne reçoit par ce biais ni tes boissons ni ton profil.
 
 ## Version web
 
@@ -483,7 +537,7 @@ La version web (PWA) conserve elle aussi tout uniquement dans le navigateur de t
 
 ## Aucun partage
 
-Tes données ne sont jamais partagées avec qui que ce soit, y compris les développeurs. L’application Android ne contient aucun code tiers qui les recevrait.
+Tes données ne sont jamais partagées avec qui que ce soit, y compris les développeurs. L’application Android ne contient aucun code tiers qui les recevrait ; la bibliothèque d’achat de Google Play ne voit que l’achat lui-même, et sa partie de télémétrie est supprimée.
 
 ## Tu gardes le contrôle
 
@@ -528,9 +582,15 @@ Samo ako to uključiš i dopustiš u Health Connectu, Schlabber zapisuje tvoje u
 
 Ako uključiš podsjetnike, aplikacija traži dopuštenje za prikazivanje obavijesti i zakazuje ih na tvom uređaju. I to se događa isključivo na tvom uređaju.
 
-## Sigurnosna kopija
+## Sigurnosna kopija i izvoz
 
-Samo kad to zatražiš, Schlabber zapisuje sve svoje podatke u jednu datoteku na mjesto koje odabereš; sam Schlabber je nikamo ne šalje. Datoteka nije šifrirana. Što se s njom događa nakon toga ovisi o tebi i o mjestu na koje je spremljena. Vraćanje čita samo datoteku koju odabereš.
+Samo kad to zatražiš, Schlabber zapisuje sve svoje podatke u jednu datoteku na mjesto koje odabereš; sam Schlabber je nikamo ne šalje. Kopija bilježi i što je bilo uključeno (podsjetnici, Health Connect, aplikacije kojima Schlabber šalje podatke), kako bi ti to novi uređaj mogao ponovno ponuditi; sama dopuštenja ne sadrži. Ako želiš, datoteku štitiš lozinkom: tada se šifrira na tvom uređaju (AES-256) i bez lozinke je nitko ne može pročitati – ni mi; zaboravljena lozinka ne može se vratiti. Bez lozinke datoteka nije šifrirana. Vraćanje čita samo datoteku koju odabereš.
+
+Isto tako samo kad to zatražiš, Schlabber Pro izrađuje tablicu (CSV) ili izvještaj (PDF) tvojih unosa za razdoblje koje odabereš i predaje ga na mjesto ili u aplikaciju koju odabereš. Što se nakon toga događa s kopijom ili izvozom ovisi o tebi i o mjestu na koje je spremljen.
+
+## Kupnja Schlabber Pro
+
+Schlabber Pro kupuješ putem Google Playa. Plaćanje, korisnički račun i potvrdu o kupnji obrađuje Google Play prema [Googleovim pravilima o privatnosti](https://policies.google.com/privacy). Pritom aplikacija komunicira samo s aplikacijom Trgovina Play na tvom uređaju, a ne s internetom, i saznaje samo je li Pro kupljen – bez imena, bez podataka o plaćanju. Google time ne dobiva tvoja pića ni tvoj profil.
 
 ## Web-verzija
 
@@ -538,7 +598,7 @@ Web-verzija (PWA) također sve čuva samo u pregledniku tvog uređaja. Iznimka s
 
 ## Nema dijeljenja
 
-Tvoji se podaci nikad ni s kim ne dijele, pa ni s programerima. Aplikacija za Android ne sadrži kod trećih strana koji bi ih primao.
+Tvoji se podaci nikad ni s kim ne dijele, pa ni s programerima. Aplikacija za Android ne sadrži kod trećih strana koji bi ih primao; biblioteka za kupnje Google Playa vidi samo samu kupnju, a njezin je telemetrijski dio uklonjen.
 
 ## Ti imaš kontrolu
 
@@ -583,9 +643,15 @@ Csak ha bekapcsolod és a Health Connectben engedélyezed, a Schlabber „hidrat
 
 Ha bekapcsolod az emlékeztetőket, az alkalmazás engedélyt kér értesítések megjelenítésére, és az eszközödön ütemezi őket. Ez is kizárólag az eszközödön történik.
 
-## Biztonsági mentés
+## Biztonsági mentés és exportálás
 
-Csak ha kéred, a Schlabber az összes adatát egyetlen fájlba írja az általad választott helyre; maga a Schlabber nem küldi el sehová. A fájl nincs titkosítva. Hogy ezután mi történik vele, az rajtad és azon a helyen múlik, ahová mentetted. A visszaállítás csak az általad kiválasztott fájlt olvassa be.
+Csak ha kéred, a Schlabber az összes adatát egyetlen fájlba írja az általad választott helyre; maga a Schlabber nem küldi el sehová. A mentés azt is rögzíti, mit kapcsoltál be (emlékeztetők, Health Connect, alkalmazások, amelyeknek adatot küld), hogy egy új eszköz újra felajánlhassa neked; magukat az engedélyeket nem tartalmazza. Ha szeretnéd, jelszóval véded a fájlt: ekkor az eszközödön titkosítva lesz (AES-256), és a jelszó nélkül senki sem tudja elolvasni – még mi sem; az elfelejtett jelszó nem állítható helyre. Jelszó nélkül a fájl nincs titkosítva. A visszaállítás csak az általad kiválasztott fájlt olvassa be.
+
+Ugyanígy csak ha kéred, a Schlabber Pro táblázatot (CSV) vagy jelentést (PDF) készít a bejegyzéseidről az általad választott időszakra, és átadja az általad választott helynek vagy alkalmazásnak. Hogy ezután mi történik egy mentéssel vagy exporttal, az rajtad és azon a helyen múlik, ahová mentetted.
+
+## A Schlabber Pro megvásárlása
+
+A Schlabber Prót a Google Playen keresztül vásárolod meg. A fizetést, a fiókot és a nyugtát a Google Play kezeli, a [Google adatvédelmi irányelvei](https://policies.google.com/privacy) szerint. Ehhez az alkalmazás csak az eszközödön lévő Play Áruház alkalmazással kommunikál, nem az internettel, és csak azt tudja meg, hogy megvetted-e a Prót – neveket és fizetési adatokat nem. A Google ezáltal nem kapja meg az italaidat vagy a profilodat.
 
 ## Webes változat
 
@@ -593,7 +659,7 @@ A webes változat (PWA) szintén mindent csak az eszközöd böngészőjében t�
 
 ## Nincs adatmegosztás
 
-Az adataidat soha senkivel nem osztjuk meg, a fejlesztőkkel sem. Az Android-alkalmazás nem tartalmaz olyan harmadik féltől származó kódot, amely megkapná őket.
+Az adataidat soha senkivel nem osztjuk meg, a fejlesztőkkel sem. Az Android-alkalmazás nem tartalmaz olyan harmadik féltől származó kódot, amely megkapná őket; a Google Play vásárlási könyvtára csak magát a vásárlást látja, a telemetriai része pedig el van távolítva.
 
 ## Te rendelkezel az adataiddal
 
@@ -638,9 +704,15 @@ Solo se lo attivi e lo consenti in Health Connect, Schlabber scrive le tue voci 
 
 Se attivi i promemoria, l'app chiede il permesso di mostrare notifiche e le programma sul tuo dispositivo. Anche questo avviene solo sul tuo dispositivo.
 
-## Backup
+## Backup ed esportazione
 
-Solo quando lo richiedi, Schlabber scrive tutti i suoi dati in un unico file nel percorso che scegli; Schlabber stesso non lo invia da nessuna parte. Il file non è cifrato. Ciò che accade al file in seguito dipende da te e dal luogo in cui lo hai salvato. Il ripristino legge solo il file che scegli.
+Solo quando lo richiedi, Schlabber scrive tutti i suoi dati in un unico file nel percorso che scegli; Schlabber stesso non lo invia da nessuna parte. Il backup registra anche ciò che avevi attivato (promemoria, Health Connect, app a cui invia dati), così che un nuovo dispositivo possa riproportelo; non contiene i permessi stessi. Se vuoi, proteggi il file con una password: viene allora cifrato sul tuo dispositivo (AES-256) e nessuno può leggerlo senza la password – nemmeno noi; una password dimenticata non può essere recuperata. Senza password il file non è cifrato. Il ripristino legge solo il file che scegli.
+
+Allo stesso modo, solo quando lo richiedi, Schlabber Pro crea una tabella (CSV) o un report (PDF) delle tue voci per il periodo che scegli e lo consegna al percorso o all'app che scegli. Ciò che accade in seguito a un backup o a un'esportazione dipende da te e dal luogo in cui lo hai salvato.
+
+## Acquisto di Schlabber Pro
+
+Acquisti Schlabber Pro tramite Google Play. Google Play gestisce pagamento, account e ricevuta, secondo le [norme sulla privacy di Google](https://policies.google.com/privacy). Per questo l'app comunica solo con l'app Play Store sul tuo dispositivo, non con Internet, e viene a sapere solo se Pro è stato acquistato – nessun nome, nessun dato di pagamento. In questo modo Google non riceve né le tue bevande né il tuo profilo.
 
 ## Versione web
 
@@ -648,7 +720,7 @@ Anche la versione web (PWA) conserva tutto esclusivamente nel browser del tuo di
 
 ## Nessuna condivisione
 
-I tuoi dati non vengono mai condivisi con nessuno, sviluppatori compresi. L'app Android non contiene codice di terze parti che li riceva.
+I tuoi dati non vengono mai condivisi con nessuno, sviluppatori compresi. L'app Android non contiene codice di terze parti che li riceva; la libreria di acquisto di Google Play vede solo l'acquisto stesso, e la sua parte di telemetria è rimossa.
 
 ## Il controllo resta a te
 
@@ -693,9 +765,15 @@ Schlabberは、ビールカウンターやKladdeのような日記など、端�
 
 リマインダーをオンにすると、アプリは通知を表示する権限を求め、端末上で通知をスケジュールします。これも端末内だけで行われます。
 
-## バックアップ
+## バックアップとエクスポート
 
-あなたが求めたときに限り、Schlabberはすべてのデータを1つのファイルにまとめ、あなたが選んだ場所に書き込みます。Schlabber自身がそれをどこかに送ることはありません。ファイルは暗号化されていません。その後ファイルがどう扱われるかは、あなたと保存先次第です。復元では、あなたが選んだファイルだけを読み込みます。
+あなたが求めたときに限り、Schlabberはすべてのデータを1つのファイルにまとめ、あなたが選んだ場所に書き込みます。Schlabber自身がそれをどこかに送ることはありません。バックアップには、あなたがオンにしていた機能（リマインダー、Health Connect、データの送信先アプリ）も記録されるため、新しい端末でそれらを再び提案できます。権限そのものは含まれません。希望すれば、ファイルをパスワードで保護できます。その場合、ファイルはあなたの端末上で暗号化され（AES-256）、パスワードなしでは誰も読むことができません。私たちも例外ではありません。忘れたパスワードを復旧することはできません。パスワードがない場合、ファイルは暗号化されません。復元では、あなたが選んだファイルだけを読み込みます。
+
+同じくあなたが求めたときに限り、Schlabber Proは、あなたが選んだ期間の記録から表（CSV）またはレポート（PDF）を作成し、あなたが選んだ場所またはアプリに渡します。その後バックアップやエクスポートしたファイルがどう扱われるかは、あなたと保存先次第です。
+
+## Schlabber Proの購入
+
+Schlabber ProはGoogle Playを通じて購入します。支払い、アカウント、領収書はGoogle Playが[Googleのプライバシーポリシー](https://policies.google.com/privacy)に基づいて処理します。そのためにアプリが通信するのは、インターネットではなく端末上のPlayストアアプリだけで、アプリが知るのはProが購入されたかどうかだけです。名前や支払い情報は知りません。これによってGoogleがあなたの飲み物やプロフィールを受け取ることはありません。
 
 ## Web版
 
@@ -703,7 +781,7 @@ Web版（PWA）も同様に、すべてを端末のブラウザ内にのみ保�
 
 ## 第三者への提供なし
 
-あなたのデータが誰かに提供されることは決してありません。開発者も例外ではありません。Androidアプリには、データを受け取る第三者のコードは含まれていません。
+あなたのデータが誰かに提供されることは決してありません。開発者も例外ではありません。Androidアプリには、データを受け取る第三者のコードは含まれていません。Google Playの購入ライブラリが見るのは購入そのものだけで、そのテレメトリー部分は取り除かれています。
 
 ## 管理するのはあなた
 
@@ -748,9 +826,15 @@ Bare hvis du slår det på og tillater det i Health Connect, skriver Schlabber o
 
 Hvis du slår på påminnelser, ber appen om tillatelse til å vise varsler og planlegger dem på enheten din. Også dette skjer bare på enheten din.
 
-## Sikkerhetskopi
+## Sikkerhetskopi og eksport
 
-Bare når du ber om det, skriver Schlabber alle sine data til én fil på stedet du velger; Schlabber selv sender den ingen steder. Filen er ikke kryptert. Hva som skjer med den etterpå, er opp til deg og stedet du lagret den. Ved gjenoppretting leses bare filen du velger.
+Bare når du ber om det, skriver Schlabber alle sine data til én fil på stedet du velger; Schlabber selv sender den ingen steder. Sikkerhetskopien registrerer også hva du hadde slått på (påminnelser, Health Connect, apper den sender til), slik at en ny enhet kan tilby deg det igjen; selve tillatelsene inneholder den ikke. Om du vil, beskytter du filen med et passord: den blir da kryptert på enheten din (AES-256), og ingen kan lese den uten passordet – heller ikke vi; et glemt passord kan ikke gjenopprettes. Uten passord er filen ikke kryptert. Ved gjenoppretting leses bare filen du velger.
+
+Likeledes bare når du ber om det, lager Schlabber Pro en tabell (CSV) eller en rapport (PDF) over oppføringene dine for perioden du velger, og gir den videre til stedet eller appen du velger. Hva som skjer med en sikkerhetskopi eller eksport etterpå, er opp til deg og stedet du lagret den.
+
+## Kjøp av Schlabber Pro
+
+Du kjøper Schlabber Pro via Google Play. Google Play håndterer betaling, konto og kvittering, under [Googles personvernerklæring](https://policies.google.com/privacy). Til dette kommuniserer appen bare med Play Butikk-appen på enheten din, ikke med internett, og får bare vite om Pro er kjøpt – ingen navn, ingen betalingsopplysninger. Google får ikke drikkene eller profilen din gjennom dette.
 
 ## Nettversjonen
 
@@ -758,7 +842,7 @@ Nettversjonen (PWA) lagrer likeledes alt bare i nettleseren på enheten din. Unn
 
 ## Ingen deling
 
-Dataene dine deles aldri med noen, heller ikke med utviklerne. Android-appen inneholder ingen tredjepartskode som mottar dem.
+Dataene dine deles aldri med noen, heller ikke med utviklerne. Android-appen inneholder ingen tredjepartskode som mottar dem; Google Plays kjøpsbibliotek ser bare selve kjøpet, og telemetridelen av det er fjernet.
 
 ## Du har kontrollen
 
@@ -803,9 +887,15 @@ Alleen als je het aanzet en in Health Connect toestaat, schrijft Schlabber je in
 
 Als je herinneringen aanzet, vraagt de app toestemming om meldingen te tonen en plant ze op je apparaat. Ook dit gebeurt alleen op je apparaat.
 
-## Back-up
+## Back-up en export
 
-Alleen als je erom vraagt, schrijft Schlabber al zijn gegevens naar één bestand op de plek die je kiest; Schlabber zelf stuurt het nergens heen. Het bestand is niet versleuteld. Wat er daarna mee gebeurt, ligt bij jou en bij de plek waar je het hebt opgeslagen. Bij het herstellen wordt alleen het bestand gelezen dat je kiest.
+Alleen als je erom vraagt, schrijft Schlabber al zijn gegevens naar één bestand op de plek die je kiest; Schlabber zelf stuurt het nergens heen. De back-up legt ook vast wat je had aangezet (herinneringen, Health Connect, apps waarnaar het verstuurt), zodat een nieuw apparaat je dat opnieuw kan aanbieden; de toestemmingen zelf bevat hij niet. Als je wilt, beveilig je het bestand met een wachtwoord: het wordt dan op je apparaat versleuteld (AES-256), en zonder het wachtwoord kan niemand het lezen – ook wij niet; een vergeten wachtwoord kan niet worden hersteld. Zonder wachtwoord is het bestand niet versleuteld. Bij het herstellen wordt alleen het bestand gelezen dat je kiest.
+
+Eveneens alleen als je erom vraagt, maakt Schlabber Pro een tabel (CSV) of een rapport (PDF) van je invoeren over de periode die je kiest en geeft het door aan de plek of app die je kiest. Wat er daarna met een back-up of export gebeurt, ligt bij jou en bij de plek waar je die hebt opgeslagen.
+
+## Schlabber Pro kopen
+
+Je koopt Schlabber Pro via Google Play. Google Play regelt de betaling, het account en het aankoopbewijs, onder het [privacybeleid van Google](https://policies.google.com/privacy). Daarvoor communiceert de app alleen met de Play Store-app op je apparaat, niet met het internet, en komt alleen te weten of Pro is gekocht – geen namen, geen betaalgegevens. Google krijgt hierdoor je drankjes of je profiel niet.
 
 ## Webversie
 
@@ -813,7 +903,7 @@ De webversie (PWA) bewaart eveneens alles alleen in de browser van je apparaat. 
 
 ## Geen delen
 
-Je gegevens worden nooit met iemand gedeeld, ook niet met de ontwikkelaars. De Android-app bevat geen code van derden die ze ontvangt.
+Je gegevens worden nooit met iemand gedeeld, ook niet met de ontwikkelaars. De Android-app bevat geen code van derden die ze ontvangt; de aankoopbibliotheek van Google Play ziet alleen de aankoop zelf, en het telemetriegedeelte ervan is verwijderd.
 
 ## Jij houdt de controle
 
@@ -858,9 +948,15 @@ Tylko jeśli to włączysz i zezwolisz na to w Health Connect, Schlabber zapisuj
 
 Jeśli włączysz przypomnienia, aplikacja prosi o uprawnienie do wyświetlania powiadomień i planuje je na twoim urządzeniu. To również odbywa się wyłącznie na twoim urządzeniu.
 
-## Kopia zapasowa
+## Kopia zapasowa i eksport
 
-Tylko na twoje żądanie Schlabber zapisuje wszystkie swoje dane w jednym pliku w wybranym przez ciebie miejscu; sam Schlabber nigdzie go nie wysyła. Plik nie jest zaszyfrowany. To, co dzieje się z nim później, zależy od ciebie i od miejsca, w którym go zapisano. Przywracanie odczytuje wyłącznie wybrany przez ciebie plik.
+Tylko na twoje żądanie Schlabber zapisuje wszystkie swoje dane w jednym pliku w wybranym przez ciebie miejscu; sam Schlabber nigdzie go nie wysyła. Kopia zapisuje też, co było włączone (przypomnienia, Health Connect, aplikacje, do których Schlabber wysyła dane), aby nowe urządzenie mogło ci to ponownie zaproponować; nie zawiera ona samych uprawnień. Jeśli chcesz, chronisz plik hasłem: jest on wtedy szyfrowany na twoim urządzeniu (AES-256) i bez hasła nikt nie może go odczytać – nawet my; zapomnianego hasła nie da się odzyskać. Bez hasła plik nie jest zaszyfrowany. Przywracanie odczytuje wyłącznie wybrany przez ciebie plik.
+
+Również tylko na twoje żądanie Schlabber Pro tworzy z twoich wpisów tabelę (CSV) lub raport (PDF) za wybrany przez ciebie okres i przekazuje go do wybranego przez ciebie miejsca lub aplikacji. To, co dzieje się później z kopią zapasową lub eksportem, zależy od ciebie i od miejsca, w którym je zapisano.
+
+## Zakup Schlabber Pro
+
+Schlabber Pro kupujesz przez Google Play. Płatność, konto i potwierdzenie zakupu obsługuje Google Play zgodnie z [polityką prywatności Google](https://policies.google.com/privacy). W tym celu aplikacja komunikuje się wyłącznie z aplikacją Sklep Play na twoim urządzeniu, a nie z internetem, i dowiaduje się jedynie, czy Pro zostało kupione – bez imion i nazwisk, bez danych płatniczych. Google nie otrzymuje przy tym twoich napojów ani twojego profilu.
 
 ## Wersja internetowa
 
@@ -868,7 +964,7 @@ Wersja internetowa (PWA) również przechowuje wszystko wyłącznie w przegląda
 
 ## Brak udostępniania
 
-Twoje dane nigdy nie są nikomu udostępniane, także deweloperom. Aplikacja na Androida nie zawiera kodu stron trzecich, który by je otrzymywał.
+Twoje dane nigdy nie są nikomu udostępniane, także deweloperom. Aplikacja na Androida nie zawiera kodu stron trzecich, który by je otrzymywał; biblioteka zakupów Google Play widzi wyłącznie sam zakup, a jej część telemetryczna została usunięta.
 
 ## Masz kontrolę
 
@@ -913,9 +1009,15 @@ Só se o ativares e o permitires no Health Connect, o Schlabber escreve os teus 
 
 Se ativares os lembretes, a app pede permissão para mostrar notificações e agenda-as no teu dispositivo. Também isto acontece apenas no teu dispositivo.
 
-## Cópia de segurança
+## Cópia de segurança e exportação
 
-Só quando o pedes, o Schlabber escreve todos os seus dados num único ficheiro no local que escolheres; o próprio Schlabber não o envia para lado nenhum. O ficheiro não está encriptado. O que lhe acontece depois depende de ti e do local onde o guardaste. O restauro lê apenas o ficheiro que escolheres.
+Só quando o pedes, o Schlabber escreve todos os seus dados num único ficheiro no local que escolheres; o próprio Schlabber não o envia para lado nenhum. A cópia regista também o que tinhas ligado (lembretes, Health Connect, apps para as quais envia dados), para que um dispositivo novo to possa voltar a oferecer; não contém as permissões propriamente ditas. Se quiseres, proteges o ficheiro com uma palavra-passe: nesse caso é encriptado no teu dispositivo (AES-256) e ninguém o consegue ler sem a palavra-passe – nem nós; uma palavra-passe esquecida não pode ser recuperada. Sem palavra-passe, o ficheiro não está encriptado. O restauro lê apenas o ficheiro que escolheres.
+
+Do mesmo modo, só quando o pedes, o Schlabber Pro cria uma tabela (CSV) ou um relatório (PDF) dos teus registos para o período que escolheres e entrega-o ao local ou à app que escolheres. O que acontece depois a uma cópia ou exportação depende de ti e do local onde a guardaste.
+
+## Compra do Schlabber Pro
+
+Compras o Schlabber Pro através do Google Play. O Google Play trata do pagamento, da conta e do recibo, ao abrigo da [Política de Privacidade da Google](https://policies.google.com/privacy). Para isso, a app comunica apenas com a app Play Store no teu dispositivo, não com a Internet, e só fica a saber se o Pro foi comprado – sem nomes, sem dados de pagamento. A Google não recebe por esta via as tuas bebidas nem o teu perfil.
 
 ## Versão web
 
@@ -923,7 +1025,7 @@ A versão web (PWA) também guarda tudo apenas no navegador do teu dispositivo. 
 
 ## Sem partilha
 
-Os teus dados nunca são partilhados com ninguém, incluindo os programadores. A app Android não contém código de terceiros que os receba.
+Os teus dados nunca são partilhados com ninguém, incluindo os programadores. A app Android não contém código de terceiros que os receba; a biblioteca de compras do Google Play vê apenas a compra em si, e a sua parte de telemetria foi removida.
 
 ## O controlo é teu
 
@@ -968,9 +1070,15 @@ Numai dacă activezi această funcție și o permiți în Health Connect, Schlab
 
 Dacă activezi mementourile, aplicația cere permisiunea de a afișa notificări și le programează pe dispozitivul tău. Și aceasta se întâmplă exclusiv pe dispozitivul tău.
 
-## Copie de siguranță
+## Copie de siguranță și export
 
-Numai la cererea ta, Schlabber scrie toate datele sale într-un singur fișier, în locul pe care îl alegi; Schlabber însuși nu îl trimite nicăieri. Fișierul nu este criptat. Ce se întâmplă cu el după aceea depinde de tine și de locul în care l-ai salvat. Restaurarea citește doar fișierul pe care îl alegi.
+Numai la cererea ta, Schlabber scrie toate datele sale într-un singur fișier, în locul pe care îl alegi; Schlabber însuși nu îl trimite nicăieri. Copia înregistrează și ce aveai pornit (mementouri, Health Connect, aplicații cărora le trimite date), astfel încât un dispozitiv nou să ți le poată oferi din nou; ea nu conține permisiunile propriu-zise. Dacă vrei, protejezi fișierul cu o parolă: atunci este criptat pe dispozitivul tău (AES-256) și nimeni nu îl poate citi fără parolă – nici măcar noi; o parolă uitată nu poate fi recuperată. Fără parolă, fișierul nu este criptat. Restaurarea citește doar fișierul pe care îl alegi.
+
+Tot numai la cererea ta, Schlabber Pro creează un tabel (CSV) sau un raport (PDF) cu intrările tale pentru perioada pe care o alegi și îl predă locului sau aplicației pe care o alegi. Ce se întâmplă după aceea cu o copie sau cu un export depinde de tine și de locul în care l-ai salvat.
+
+## Cumpărarea Schlabber Pro
+
+Cumperi Schlabber Pro prin Google Play. Google Play se ocupă de plată, cont și chitanță, conform [Politicii de confidențialitate Google](https://policies.google.com/privacy). Pentru aceasta, aplicația comunică doar cu aplicația Play Store de pe dispozitivul tău, nu cu internetul, și află doar dacă Pro a fost cumpărat – fără nume, fără date de plată. Google nu primește astfel nici băuturile, nici profilul tău.
 
 ## Versiunea web
 
@@ -978,7 +1086,7 @@ Versiunea web (PWA) păstrează, de asemenea, totul exclusiv în browserul dispo
 
 ## Nicio partajare
 
-Datele tale nu sunt niciodată partajate cu nimeni, nici măcar cu dezvoltatorii. Aplicația Android nu conține cod terț care să le primească.
+Datele tale nu sunt niciodată partajate cu nimeni, nici măcar cu dezvoltatorii. Aplicația Android nu conține cod terț care să le primească; biblioteca de achiziții Google Play vede doar achiziția în sine, iar partea sa de telemetrie este eliminată.
 
 ## Tu deții controlul
 
@@ -1023,9 +1131,15 @@ Schlabber может обмениваться напитками с другим
 
 Если ты включишь напоминания, приложение запросит разрешение на показ уведомлений и запланирует их на твоём устройстве. Это тоже происходит только на твоём устройстве.
 
-## Резервная копия
+## Резервная копия и экспорт
 
-Только по твоему запросу Schlabber записывает все свои данные в один файл в выбранное тобой место; сам Schlabber никуда его не отправляет. Файл не зашифрован. Что с ним происходит дальше, зависит от тебя и от места, куда ты его сохранил(а). При восстановлении читается только выбранный тобой файл.
+Только по твоему запросу Schlabber записывает все свои данные в один файл в выбранное тобой место; сам Schlabber никуда его не отправляет. В копии также отмечается, что у тебя было включено (напоминания, Health Connect, приложения, в которые он отправляет данные), чтобы новое устройство могло снова тебе это предложить; самих разрешений она не содержит. При желании ты защищаешь файл паролем: тогда он шифруется на твоём устройстве (AES-256), и без пароля его никто не сможет прочитать — даже мы; забытый пароль восстановить невозможно. Без пароля файл не зашифрован. При восстановлении читается только выбранный тобой файл.
+
+Так же только по твоему запросу Schlabber Pro создаёт таблицу (CSV) или отчёт (PDF) с твоими записями за выбранный тобой период и передаёт её в выбранное тобой место или приложение. Что происходит с копией или экспортом дальше, зависит от тебя и от места, куда ты их сохранил(а).
+
+## Покупка Schlabber Pro
+
+Ты покупаешь Schlabber Pro через Google Play. Оплату, аккаунт и чек обрабатывает Google Play в соответствии с [политикой конфиденциальности Google](https://policies.google.com/privacy). Для этого приложение связывается только с приложением Play Маркет на твоём устройстве, а не с интернетом, и узнаёт только, куплен ли Pro, — никаких имён, никаких платёжных данных. Твои напитки и твой профиль Google при этом не получает.
 
 ## Веб-версия
 
@@ -1033,7 +1147,7 @@ Schlabber может обмениваться напитками с другим
 
 ## Никакой передачи данных
 
-Твои данные никогда никому не передаются, в том числе разработчикам. Приложение для Android не содержит стороннего кода, который бы их получал.
+Твои данные никогда никому не передаются, в том числе разработчикам. Приложение для Android не содержит стороннего кода, который бы их получал; библиотека покупок Google Play видит только саму покупку, а её телеметрическая часть удалена.
 
 ## Всё под твоим контролем
 
@@ -1078,9 +1192,15 @@ Len ak to zapneš a povolíš v Health Connect, Schlabber zapisuje tvoje záznam
 
 Ak zapneš pripomienky, aplikácia požiada o povolenie zobrazovať upozornenia a naplánuje ich v tvojom zariadení. Aj to sa deje výlučne v tvojom zariadení.
 
-## Záloha
+## Záloha a export
 
-Len keď o to požiadaš, Schlabber zapíše všetky svoje údaje do jedného súboru na miesto, ktoré si vyberieš; sám Schlabber ho nikam neposiela. Súbor nie je šifrovaný. Čo sa s ním stane potom, závisí od teba a od miesta, kam bol uložený. Obnovenie číta len súbor, ktorý vyberieš.
+Len keď o to požiadaš, Schlabber zapíše všetky svoje údaje do jedného súboru na miesto, ktoré si vyberieš; sám Schlabber ho nikam neposiela. Záloha si zaznamená aj to, čo bolo zapnuté (pripomienky, Health Connect, aplikácie, do ktorých Schlabber posiela údaje), aby ti to nové zariadenie mohlo znova ponúknuť; samotné povolenia neobsahuje. Ak chceš, chrániš súbor heslom: potom sa zašifruje na tvojom zariadení (AES-256) a bez hesla ho nikto neprečíta – ani my; zabudnuté heslo sa nedá obnoviť. Bez hesla súbor nie je šifrovaný. Obnovenie číta len súbor, ktorý vyberieš.
+
+Takisto len keď o to požiadaš, Schlabber Pro vytvorí z tvojich záznamov za zvolené obdobie tabuľku (CSV) alebo správu (PDF) a odovzdá ju na miesto alebo do aplikácie, ktoré vyberieš. Čo sa so zálohou alebo exportom stane potom, závisí od teba a od miesta, kam boli uložené.
+
+## Nákup Schlabber Pro
+
+Schlabber Pro kupuješ cez Google Play. Platbu, účet a doklad o kúpe spracúva Google Play podľa [pravidiel ochrany súkromia spoločnosti Google](https://policies.google.com/privacy). Aplikácia pritom komunikuje len s aplikáciou Obchod Play na tvojom zariadení, nie s internetom, a dozvie sa len to, či bolo Pro kúpené – žiadne mená, žiadne platobné údaje. Google tým nedostáva tvoje nápoje ani tvoj profil.
 
 ## Webová verzia
 
@@ -1088,7 +1208,7 @@ Webová verzia (PWA) taktiež uchováva všetko len v prehliadači tvojho zariad
 
 ## Žiadne zdieľanie
 
-Tvoje údaje sa nikdy s nikým nezdieľajú, a to ani s vývojármi. Aplikácia pre Android neobsahuje žiadny kód tretích strán, ktorý by ich prijímal.
+Tvoje údaje sa nikdy s nikým nezdieľajú, a to ani s vývojármi. Aplikácia pre Android neobsahuje žiadny kód tretích strán, ktorý by ich prijímal; nákupná knižnica Google Play vidí len samotný nákup a jej telemetrická časť je odstránená.
 
 ## Kontrolu máš ty
 
@@ -1133,9 +1253,15 @@ Endast om du slår på det och tillåter det i Health Connect skriver Schlabber 
 
 Om du slår på påminnelser ber appen om behörighet att visa notiser och schemalägger dem på din enhet. Även detta sker endast på din enhet.
 
-## Säkerhetskopiering
+## Säkerhetskopiering och export
 
-Endast när du begär det skriver Schlabber all sin data till en fil på den plats du väljer; Schlabber själv skickar den ingenstans. Filen är inte krypterad. Vad som händer med den därefter beror på dig och på platsen där du sparade den. Vid återställning läses endast den fil du väljer.
+Endast när du begär det skriver Schlabber all sin data till en fil på den plats du väljer; Schlabber själv skickar den ingenstans. Säkerhetskopian registrerar också vad du hade slagit på (påminnelser, Health Connect, appar den skickar till), så att en ny enhet kan erbjuda dig det igen; själva behörigheterna innehåller den inte. Om du vill skyddar du filen med ett lösenord: den krypteras då på din enhet (AES-256), och ingen kan läsa den utan lösenordet – inte ens vi; ett glömt lösenord kan inte återskapas. Utan lösenord är filen inte krypterad. Vid återställning läses endast den fil du väljer.
+
+Likaså endast när du begär det skapar Schlabber Pro en tabell (CSV) eller en rapport (PDF) över dina poster för den period du väljer och lämnar den till den plats eller app du väljer. Vad som händer med en säkerhetskopia eller export därefter beror på dig och på platsen där du sparade den.
+
+## Köp av Schlabber Pro
+
+Du köper Schlabber Pro via Google Play. Google Play hanterar betalning, konto och kvitto enligt [Googles integritetspolicy](https://policies.google.com/privacy). För detta kommunicerar appen endast med Play Butik-appen på din enhet, inte med internet, och får bara veta om Pro har köpts – inga namn, inga betalningsuppgifter. Google får inte dina drycker eller din profil genom detta.
 
 ## Webbversionen
 
@@ -1143,7 +1269,7 @@ Webbversionen (PWA) sparar likaså allt endast i webbläsaren på din enhet. Und
 
 ## Ingen delning
 
-Din data delas aldrig med någon, inte heller med utvecklarna. Android-appen innehåller ingen tredjepartskod som tar emot den.
+Din data delas aldrig med någon, inte heller med utvecklarna. Android-appen innehåller ingen tredjepartskod som tar emot den; Google Plays köpbibliotek ser endast själva köpet, och dess telemetridel är borttagen.
 
 ## Du behåller kontrollen
 
@@ -1188,9 +1314,15 @@ Yalnızca açarsan ve Health Connect’te izin verirsen, Schlabber kayıtların�
 
 Hatırlatıcıları açarsan uygulama bildirim gösterme izni ister ve bildirimleri cihazında planlar. Bu da yalnızca cihazında gerçekleşir.
 
-## Yedekleme
+## Yedekleme ve dışa aktarma
 
-Yalnızca sen istediğinde Schlabber tüm verilerini seçtiğin yerdeki tek bir dosyaya yazar; Schlabber’ın kendisi onu hiçbir yere göndermez. Dosya şifreli değildir. Bundan sonra ona ne olacağı sana ve onu kaydettiğin yere bağlıdır. Geri yükleme yalnızca seçtiğin dosyayı okur.
+Yalnızca sen istediğinde Schlabber tüm verilerini seçtiğin yerdeki tek bir dosyaya yazar; Schlabber’ın kendisi onu hiçbir yere göndermez. Yedek ayrıca neleri açmış olduğunu da (hatırlatıcılar, Health Connect, veri gönderdiği uygulamalar) kaydeder, böylece yeni bir cihaz bunları sana yeniden önerebilir; izinlerin kendisini içermez. İstersen dosyayı bir parolayla korursun: o zaman dosya cihazında şifrelenir (AES-256) ve parola olmadan kimse onu okuyamaz – biz bile; unutulan bir parola kurtarılamaz. Parola olmadan dosya şifreli değildir. Geri yükleme yalnızca seçtiğin dosyayı okur.
+
+Aynı şekilde yalnızca sen istediğinde Schlabber Pro, seçtiğin dönem için kayıtlarından bir tablo (CSV) ya da bir rapor (PDF) oluşturur ve onu seçtiğin yere ya da uygulamaya iletir. Bundan sonra bir yedeğe ya da dışa aktarılan dosyaya ne olacağı sana ve onu kaydettiğin yere bağlıdır.
+
+## Schlabber Pro satın alma
+
+Schlabber Pro’yu Google Play üzerinden satın alırsın. Ödeme, hesap ve makbuz işlemlerini Google Play, [Google’ın gizlilik politikası](https://policies.google.com/privacy) kapsamında yürütür. Bunun için uygulama internetle değil, yalnızca cihazındaki Play Store uygulamasıyla iletişim kurar ve yalnızca Pro’nun satın alınıp alınmadığını öğrenir – isim yok, ödeme bilgisi yok. Google bu yolla içeceklerini ya da profilini almaz.
 
 ## Web sürümü
 
@@ -1198,7 +1330,7 @@ Web sürümü (PWA) da her şeyi yalnızca cihazının tarayıcısında tutar. �
 
 ## Paylaşım yok
 
-Verilerin geliştiriciler dahil hiç kimseyle paylaşılmaz. Android uygulaması verilerini alan herhangi bir üçüncü taraf kodu içermez.
+Verilerin geliştiriciler dahil hiç kimseyle paylaşılmaz. Android uygulaması verilerini alan herhangi bir üçüncü taraf kodu içermez; Google Play’in satın alma kitaplığı yalnızca satın alma işleminin kendisini görür ve telemetri bölümü kaldırılmıştır.
 
 ## Kontrol sende
 
@@ -1243,9 +1375,15 @@ Schlabber може обмінюватися напоями з іншими за�
 
 Якщо ти ввімкнеш нагадування, застосунок попросить дозвіл на показ сповіщень і запланує їх на твоєму пристрої. Це теж відбувається тільки на твоєму пристрої.
 
-## Резервна копія
+## Резервна копія та експорт
 
-Тільки на твій запит Schlabber записує всі свої дані в один файл у вибране тобою місце; сам Schlabber нікуди його не надсилає. Файл не зашифровано. Що з ним відбувається далі, залежить від тебе і від місця, куди ти його зберіг(-ла). Під час відновлення читається тільки вибраний тобою файл.
+Тільки на твій запит Schlabber записує всі свої дані в один файл у вибране тобою місце; сам Schlabber нікуди його не надсилає. Копія також фіксує, що було увімкнено (нагадування, Health Connect, застосунки, яким Schlabber надсилає дані), щоб новий пристрій міг знову тобі це запропонувати; самих дозволів вона не містить. За бажання ти захищаєш файл паролем: тоді він шифрується на твоєму пристрої (AES-256), і без пароля ніхто не зможе його прочитати — навіть ми; забутий пароль відновити неможливо. Без пароля файл не зашифровано. Під час відновлення читається тільки вибраний тобою файл.
+
+Так само тільки на твій запит Schlabber Pro створює з твоїх записів за вибраний тобою період таблицю (CSV) або звіт (PDF) і передає файл у вибране тобою місце чи застосунок. Що відбувається з резервною копією чи експортом далі, залежить від тебе і від місця, куди їх збережено.
+
+## Купівля Schlabber Pro
+
+Ти купуєш Schlabber Pro через Google Play. Оплату, обліковий запис і квитанцію обробляє Google Play відповідно до [Політики конфіденційності Google](https://policies.google.com/privacy). Для цього застосунок зв’язується лише із застосунком Play Маркет на твоєму пристрої, а не з інтернетом, і дізнається тільки, чи куплено Pro, — без імен, без платіжних даних. Google при цьому не отримує твоїх напоїв чи твого профілю.
 
 ## Вебверсія
 
@@ -1253,7 +1391,7 @@ Schlabber може обмінюватися напоями з іншими за�
 
 ## Жодної передачі даних
 
-Твої дані ніколи нікому не передаються, зокрема й розробникам. Застосунок для Android не містить стороннього коду, який би їх отримував.
+Твої дані ніколи нікому не передаються, зокрема й розробникам. Застосунок для Android не містить стороннього коду, який би їх отримував; бібліотека покупок Google Play бачить лише саму покупку, а її телеметричну частину вилучено.
 
 ## Усе під твоїм контролем
 
@@ -1298,9 +1436,15 @@ Schlabber可以与你设备上的其他应用交换饮品数据，例如啤酒�
 
 如果你开启提醒，应用会请求显示通知的权限，并在你的设备上安排通知。这同样只在你的设备上进行。
 
-## 备份
+## 备份与导出
 
-只有在你要求时，Schlabber才会把它的全部数据写入一个文件，保存到你选择的位置；Schlabber自己不会把它发送到任何地方。该文件未加密。此后文件如何处理，取决于你以及你保存它的位置。恢复时只读取你选择的文件。
+只有在你要求时，Schlabber才会把它的全部数据写入一个文件，保存到你选择的位置；Schlabber自己不会把它发送到任何地方。备份还会记录你开启过哪些功能（提醒、Health Connect、它向其发送数据的应用），以便新设备能再次向你提供这些功能；备份本身不包含任何权限。如果你愿意，可以用密码保护该文件：这样它会在你的设备上被加密（AES-256），没有密码任何人都无法读取——包括我们在内；忘记的密码无法找回。未设置密码时，文件不加密。恢复时只读取你选择的文件。
+
+同样，只有在你要求时，Schlabber Pro才会根据你选择的时段，把你的记录生成表格（CSV）或报告（PDF），并交给你选择的位置或应用。此后备份或导出文件如何处理，取决于你以及你保存它的位置。
+
+## 购买Schlabber Pro
+
+你通过Google Play购买Schlabber Pro。付款、账号和收据由Google Play依据[Google隐私权政策](https://policies.google.com/privacy)处理。为此，应用只与你设备上的Play商店应用通信，而不连接互联网，并且只会得知Pro是否已购买——不会得知姓名，也不会得知付款信息。Google也不会因此获得你的饮品或个人资料。
 
 ## 网页版
 
@@ -1308,7 +1452,7 @@ Schlabber可以与你设备上的其他应用交换饮品数据，例如啤酒�
 
 ## 不分享
 
-你的数据绝不会与任何人分享，包括开发者在内。Android应用不包含任何会接收这些数据的第三方代码。
+你的数据绝不会与任何人分享，包括开发者在内。Android应用不包含任何会接收这些数据的第三方代码；Google Play的购买库只能看到购买本身，其遥测部分已被移除。
 
 ## 一切由你掌控
 

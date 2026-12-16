@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Copie de siguranță",
+        "Copie de siguranță și export",
         [
-          "Numai la cererea ta, Schlabber scrie toate datele sale într-un singur fișier, în locul pe care îl alegi; Schlabber însuși nu îl trimite nicăieri. Fișierul nu este criptat. Ce se întâmplă cu el după aceea depinde de tine și de locul în care l-ai salvat. Restaurarea citește doar fișierul pe care îl alegi."
+          "Numai la cererea ta, Schlabber scrie toate datele sale într-un singur fișier, în locul pe care îl alegi; Schlabber însuși nu îl trimite nicăieri. Copia înregistrează și ce aveai pornit (mementouri, Health Connect, aplicații cărora le trimite date), astfel încât un dispozitiv nou să ți le poată oferi din nou; ea nu conține permisiunile propriu-zise. Dacă vrei, protejezi fișierul cu o parolă: atunci este criptat pe dispozitivul tău (AES-256) și nimeni nu îl poate citi fără parolă – nici măcar noi; o parolă uitată nu poate fi recuperată. Fără parolă, fișierul nu este criptat. Restaurarea citește doar fișierul pe care îl alegi.",
+          "Tot numai la cererea ta, Schlabber Pro creează un tabel (CSV) sau un raport (PDF) cu intrările tale pentru perioada pe care o alegi și îl predă locului sau aplicației pe care o alegi. Ce se întâmplă după aceea cu o copie sau cu un export depinde de tine și de locul în care l-ai salvat."
+        ]
+      ],
+      [
+        "Cumpărarea Schlabber Pro",
+        [
+          "Cumperi Schlabber Pro prin Google Play. Google Play se ocupă de plată, cont și chitanță, conform [Politicii de confidențialitate Google](https://policies.google.com/privacy). Pentru aceasta, aplicația comunică doar cu aplicația Play Store de pe dispozitivul tău, nu cu internetul, și află doar dacă Pro a fost cumpărat – fără nume, fără date de plată. Google nu primește astfel nici băuturile, nici profilul tău."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Nicio partajare",
         [
-          "Datele tale nu sunt niciodată partajate cu nimeni, nici măcar cu dezvoltatorii. Aplicația Android nu conține cod terț care să le primească."
+          "Datele tale nu sunt niciodată partajate cu nimeni, nici măcar cu dezvoltatorii. Aplicația Android nu conține cod terț care să le primească; biblioteca de achiziții Google Play vede doar achiziția în sine, iar partea sa de telemetrie este eliminată."
         ]
       ],
       [

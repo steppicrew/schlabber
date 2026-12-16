@@ -1,7 +1,6 @@
-La primera versión de Schlabber para Android:
-• Un gato que se llena con todo lo que bebes
-• Más de 45 bebidas con su contenido real de agua y tus propias bebidas
-• Objetivo diario según tu perfil y año de nacimiento, que crece contigo
-• Calendario, días seguidos y animales para coleccionar
-• Recordatorios, Health Connect e intercambio con otras apps
-• Sin permiso de internet, sin anuncios, sin cuenta
+Novedades en Schlabber:
+• Schlabber Pro: exportar como tabla (CSV) e informe (PDF) de una semana, un mes, un año o cualquier periodo; compra única, con todas las futuras funciones Pro
+• Las copias de seguridad se pueden proteger con contraseña
+• Móvil nuevo: restaura una copia ya en el primer inicio y vuelve a activar recordatorios y Health Connect
+• Bebida de soja y estrella de favorito en el propio diálogo de añadir
+• Todos los textos en 24 idiomas

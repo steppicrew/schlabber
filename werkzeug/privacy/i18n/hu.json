@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Biztonsági mentés",
+        "Biztonsági mentés és exportálás",
         [
-          "Csak ha kéred, a Schlabber az összes adatát egyetlen fájlba írja az általad választott helyre; maga a Schlabber nem küldi el sehová. A fájl nincs titkosítva. Hogy ezután mi történik vele, az rajtad és azon a helyen múlik, ahová mentetted. A visszaállítás csak az általad kiválasztott fájlt olvassa be."
+          "Csak ha kéred, a Schlabber az összes adatát egyetlen fájlba írja az általad választott helyre; maga a Schlabber nem küldi el sehová. A mentés azt is rögzíti, mit kapcsoltál be (emlékeztetők, Health Connect, alkalmazások, amelyeknek adatot küld), hogy egy új eszköz újra felajánlhassa neked; magukat az engedélyeket nem tartalmazza. Ha szeretnéd, jelszóval véded a fájlt: ekkor az eszközödön titkosítva lesz (AES-256), és a jelszó nélkül senki sem tudja elolvasni – még mi sem; az elfelejtett jelszó nem állítható helyre. Jelszó nélkül a fájl nincs titkosítva. A visszaállítás csak az általad kiválasztott fájlt olvassa be.",
+          "Ugyanígy csak ha kéred, a Schlabber Pro táblázatot (CSV) vagy jelentést (PDF) készít a bejegyzéseidről az általad választott időszakra, és átadja az általad választott helynek vagy alkalmazásnak. Hogy ezután mi történik egy mentéssel vagy exporttal, az rajtad és azon a helyen múlik, ahová mentetted."
+        ]
+      ],
+      [
+        "A Schlabber Pro megvásárlása",
+        [
+          "A Schlabber Prót a Google Playen keresztül vásárolod meg. A fizetést, a fiókot és a nyugtát a Google Play kezeli, a [Google adatvédelmi irányelvei](https://policies.google.com/privacy) szerint. Ehhez az alkalmazás csak az eszközödön lévő Play Áruház alkalmazással kommunikál, nem az internettel, és csak azt tudja meg, hogy megvetted-e a Prót – neveket és fizetési adatokat nem. A Google ezáltal nem kapja meg az italaidat vagy a profilodat."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Nincs adatmegosztás",
         [
-          "Az adataidat soha senkivel nem osztjuk meg, a fejlesztőkkel sem. Az Android-alkalmazás nem tartalmaz olyan harmadik féltől származó kódot, amely megkapná őket."
+          "Az adataidat soha senkivel nem osztjuk meg, a fejlesztőkkel sem. Az Android-alkalmazás nem tartalmaz olyan harmadik féltől származó kódot, amely megkapná őket; a Google Play vásárlási könyvtára csak magát a vásárlást látja, a telemetriai része pedig el van távolítva."
         ]
       ],
       [

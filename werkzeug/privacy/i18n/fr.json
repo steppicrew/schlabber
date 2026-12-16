@@ -45,9 +45,16 @@
         ]
       ],
       [
-        "Sauvegarde",
+        "Sauvegarde et export",
         [
-          "Uniquement à ta demande, Schlabber écrit toutes ses données dans un fichier, à l’emplacement que tu choisis ; Schlabber lui-même ne l’envoie nulle part. Le fichier n’est pas chiffré. Ce qu’il devient ensuite dépend de toi et de l’endroit où tu l’as enregistré. La restauration lit uniquement le fichier que tu choisis."
+          "Uniquement à ta demande, Schlabber écrit toutes ses données dans un fichier, à l’emplacement que tu choisis ; Schlabber lui-même ne l’envoie nulle part. La sauvegarde enregistre aussi ce que tu avais activé (rappels, Health Connect, applications auxquelles il envoie des données), afin qu’un nouvel appareil puisse te le proposer à nouveau ; elle ne contient pas les autorisations elles-mêmes. Si tu le souhaites, tu protèges le fichier par un mot de passe : il est alors chiffré sur ton appareil (AES-256), et personne ne peut le lire sans le mot de passe – pas même nous ; un mot de passe oublié ne peut pas être récupéré. Sans mot de passe, le fichier n’est pas chiffré. La restauration lit uniquement le fichier que tu choisis.",
+          "De même, uniquement à ta demande, Schlabber Pro crée un tableau (CSV) ou un rapport (PDF) de tes entrées pour la période que tu choisis et le transmet à l’emplacement ou à l’application que tu choisis. Ce que deviennent ensuite une sauvegarde ou un export dépend de toi et de l’endroit où tu l’as enregistré."
+        ]
+      ],
+      [
+        "Achat de Schlabber Pro",
+        [
+          "Tu achètes Schlabber Pro via Google Play. Google Play gère le paiement, le compte et le reçu, conformément aux [règles de confidentialité de Google](https://policies.google.com/privacy). Pour cela, l’application communique uniquement avec l’application Play Store de ton appareil, et non avec Internet, et apprend seulement si Pro a été acheté – aucun nom, aucune donnée de paiement. Google ne reçoit par ce biais ni tes boissons ni ton profil."
         ]
       ],
       [
@@ -59,7 +66,7 @@
       [
         "Aucun partage",
         [
-          "Tes données ne sont jamais partagées avec qui que ce soit, y compris les développeurs. L’application Android ne contient aucun code tiers qui les recevrait."
+          "Tes données ne sont jamais partagées avec qui que ce soit, y compris les développeurs. L’application Android ne contient aucun code tiers qui les recevrait ; la bibliothèque d’achat de Google Play ne voit que l’achat lui-même, et sa partie de télémétrie est supprimée."
         ]
       ],
       [

@@ -42,9 +42,16 @@
         ]
       ],
       [
-        "Yedekleme",
+        "Yedekleme ve dışa aktarma",
         [
-          "Yalnızca sen istediğinde Schlabber tüm verilerini seçtiğin yerdeki tek bir dosyaya yazar; Schlabber’ın kendisi onu hiçbir yere göndermez. Dosya şifreli değildir. Bundan sonra ona ne olacağı sana ve onu kaydettiğin yere bağlıdır. Geri yükleme yalnızca seçtiğin dosyayı okur."
+          "Yalnızca sen istediğinde Schlabber tüm verilerini seçtiğin yerdeki tek bir dosyaya yazar; Schlabber’ın kendisi onu hiçbir yere göndermez. Yedek ayrıca neleri açmış olduğunu da (hatırlatıcılar, Health Connect, veri gönderdiği uygulamalar) kaydeder, böylece yeni bir cihaz bunları sana yeniden önerebilir; izinlerin kendisini içermez. İstersen dosyayı bir parolayla korursun: o zaman dosya cihazında şifrelenir (AES-256) ve parola olmadan kimse onu okuyamaz – biz bile; unutulan bir parola kurtarılamaz. Parola olmadan dosya şifreli değildir. Geri yükleme yalnızca seçtiğin dosyayı okur.",
+          "Aynı şekilde yalnızca sen istediğinde Schlabber Pro, seçtiğin dönem için kayıtlarından bir tablo (CSV) ya da bir rapor (PDF) oluşturur ve onu seçtiğin yere ya da uygulamaya iletir. Bundan sonra bir yedeğe ya da dışa aktarılan dosyaya ne olacağı sana ve onu kaydettiğin yere bağlıdır."
+        ]
+      ],
+      [
+        "Schlabber Pro satın alma",
+        [
+          "Schlabber Pro’yu Google Play üzerinden satın alırsın. Ödeme, hesap ve makbuz işlemlerini Google Play, [Google’ın gizlilik politikası](https://policies.google.com/privacy) kapsamında yürütür. Bunun için uygulama internetle değil, yalnızca cihazındaki Play Store uygulamasıyla iletişim kurar ve yalnızca Pro’nun satın alınıp alınmadığını öğrenir – isim yok, ödeme bilgisi yok. Google bu yolla içeceklerini ya da profilini almaz."
         ]
       ],
       [
@@ -56,7 +63,7 @@
       [
         "Paylaşım yok",
         [
-          "Verilerin geliştiriciler dahil hiç kimseyle paylaşılmaz. Android uygulaması verilerini alan herhangi bir üçüncü taraf kodu içermez."
+          "Verilerin geliştiriciler dahil hiç kimseyle paylaşılmaz. Android uygulaması verilerini alan herhangi bir üçüncü taraf kodu içermez; Google Play’in satın alma kitaplığı yalnızca satın alma işleminin kendisini görür ve telemetri bölümü kaldırılmıştır."
         ]
       ],
       [

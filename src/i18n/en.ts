@@ -228,6 +228,7 @@ const en: Catalogue = {
   'adx.senderOff': 'Disconnected – what it sent stays',
   'adx.revoke': 'Disconnect',
   'adx.mapSaved': 'Saved – also applies to earlier entries',
+  'adx.mapFold': 'Assign drinks ({n})',
   'adx.backfillQueued': 'Sending earlier entries',
   'adx.backfillNone': 'Nothing to send',
   'adx.revokeTitle': 'Disconnect {label}?',
