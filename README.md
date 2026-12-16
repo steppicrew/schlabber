@@ -1,139 +1,138 @@
-# Schlabber 🐾 – die Trinkkatze
+# Schlabber 🐾 – the drinking cat
 
-App zum Trinken-Tracken: Eine Katze füllt sich mit allem, was du trinkst. Ziel erreicht ➔ Katze glücklich.
-Eine Woche am Stück ➔ Geschenk mit einem Überraschungs-Tier (18 Tiere).
+An app to track what you drink: a cat fills up with everything you drink. Goal reached ➔ happy cat.
+A whole week in a row ➔ a gift with a surprise animal (18 animals).
 
-<img src="public/icons/icon-512.png" width="120" alt="App-Icon: Katze mit Limo">
+<img src="public/icons/icon-512.png" width="120" alt="App icon: cat with a lemonade">
 
-- **Android-App:** [Schlabber bei Google Play](https://play.google.com/store/apps/details?id=de.steppicrew.schlabber)
-- **Webseite:** https://steppicrew.github.io/schlabber/ (24 Sprachen)
-- **Datenschutz:** https://steppicrew.github.io/schlabber/privacy/
-- **Web-App (PWA):** dieselbe App für iPhone und Browser, privat hinter einem Zugangscode auf Netlify
-  (eigene Instanz: siehe unten)
+- **Android app:** [Schlabber on Google Play](https://play.google.com/store/apps/details?id=de.steppicrew.schlabber)
+- **Website:** https://steppicrew.github.io/schlabber/ (24 languages)
+- **Privacy policy:** https://steppicrew.github.io/schlabber/privacy/
+- **Web app (PWA):** the same app for iPhone and browsers, private behind an access code on Netlify
+  (your own instance: see below)
 
-## Funktionen
+## Features
 
-- **Tagesziel** aus Geschlecht, Alter, Größe, Gewicht und Aktivität, auf Wunsch mit Gewicht und Größe aus
-  Health Connect
-- **46 Getränke** mit belegtem Wassergehalt (USDA FoodData Central bzw. Etikett), Alkohol zieht Wasser ab,
-  Milchsorten für Kaffee (auch Sojamilch), eigene Getränke, Favoriten-Stern
-- **Nachtragen** für vergangene Tage, Einträge bearbeiten/löschen, „Neuer Tag beginnt um“ für Nachteulen
-- **Serien und Belohnungen**: zufälliges Tier pro voller Woche, gesperrte Tiere bleiben verschwommen
-- **Rückblick**: Kalender, Tage/Wochen/Monate, volle Wochen, längste Serie
-- **Erinnerungen**: in der Android-App direkt auf dem Gerät (der Text entsteht erst beim Erinnern, mit der
-  aktuellen Menge), in der Web-App per Web Push (der Server kennt nur die Uhrzeiten)
-- **Teilen**: Ziel geschafft oder neues Tier als Bild (mit QR-Code zur Webseite); Schlabber per QR-Code oder
-  Link weiterempfehlen
-- **Datensicherung** als Datei, auf Wunsch mit Passwort (AES-256); auf einem neuen Handy gleich beim ersten
-  Start einspielen
-- **Schlabber Pro** (Android, einmaliger Kauf): Export als Tabelle (CSV) und Bericht (PDF)
-- **Android extra:** ohne Internet-Berechtigung, Health Connect (Hydration schreiben), ADX für Getränke von und
-  zu anderen Apps (z. B. Bierzähler, Kladde), Hoch- und Querformat, Tablets
-- **24 Sprachen**, offline, Dunkelmodus
+- **Daily goal** from sex, age, height, weight and activity; weight and height can come from Health Connect
+- **46 drinks** with sourced water content (USDA FoodData Central or the label), alcohol subtracts water,
+  milk options for coffee (soy milk too), your own drinks, a favourite star
+- **Adding later** for past days, editing/deleting entries, "New day starts at" for night owls
+- **Streaks and rewards**: a random animal for every full week, locked animals stay blurred
+- **History**: calendar, days/weeks/months, full weeks, longest streak
+- **Reminders**: in the Android app right on the device (the text is written when the reminder fires, with
+  the current amount), in the web app via Web Push (the server only knows the times)
+- **Sharing**: goal reached or a new animal as a picture (with a QR code to the website); recommend Schlabber by
+  QR code or link
+- **Backup** as a file, optionally protected with a password (AES-256); restore it on a new phone right at the
+  first start
+- **Schlabber Pro** (Android, one-time purchase): export as a table (CSV) and a report (PDF)
+- **Android extras:** no internet permission, Health Connect (writes hydration), ADX to exchange drinks with
+  other apps (e.g. a beer counter, Kladde), portrait and landscape, tablets
+- **24 languages**, offline, dark mode
 
-Alle Trinkdaten bleiben auf dem jeweiligen Gerät. Details: [PRD.md](PRD.md) · Web-App aufs iPhone:
-[ANLEITUNG.md](ANLEITUNG.md)
+All drink data stays on each device. Details: [PRD.md](PRD.md) (German) · Web app on the iPhone:
+[ANLEITUNG.md](ANLEITUNG.md) (German)
 
-## Aufbau
+## Layout
 
 ```
-src/             die App: TypeScript + React (Zustand für den Zustand), Vite baut sie nach dist/
-  store.ts       Daten, Speichern (localStorage "schlabber.v1"), Prüfung, alle Berechnungen
-  views/         Startseite, Rückblick, Getränke, Tiere, Einstellungen, Einrichtung
-  sheets/        die Blätter von unten (Eintragen, Ziel, Profil, Sicherung, Export, Teilen …)
-  lib/           Verschlüsselung, Export, Teilen-Bild; i18n/ Texte in 24 Sprachen
-  sw.ts          Service Worker (Web-App: offline, Erinnerungs-Texte); data.ts Getränke und Tiere
-android/         Capacitor-Projekt; eigene Plugins in app/src/main/java/…/schlabber/
+src/             the app: TypeScript + React (Zustand for state), Vite builds it into dist/
+  store.ts       data, saving (localStorage "schlabber.v1"), validation, all calculations
+  views/         home, history, drinks, animals, settings, onboarding
+  sheets/        the bottom sheets (add a drink, goal, profile, backup, export, sharing …)
+  lib/           encryption, export, share picture; i18n/ texts in 24 languages
+  sw.ts          service worker (web app: offline, reminder texts); data.ts drinks and animals
+android/         Capacitor project; own plugins in app/src/main/java/…/schlabber/
                  (adx, health, pro, remind, share, systembars)
-docs/            GitHub Pages: Webseite (<sprache>.html) und Datenschutz (privacy/), beides erzeugt
-store-listing/   Play-Texte, Screenshots und Grafiken je Sprache; release-notes/ je Sprache
-netlify/         Web-App: edge-functions/ (Zugangsschutz), functions/ (Erinnerungen), lib/
-werkzeug/        Werkzeuge (siehe unten); dev/ serve.py (dist/ mit echter CSP), gallery.html (Tiere & Icons)
+docs/            GitHub Pages: website (<language>.html) and privacy policy (privacy/), both generated
+store-listing/   Play texts, screenshots and graphics per language; release-notes/ per language
+netlify/         web app: edge-functions/ (access protection), functions/ (reminders), lib/
+werkzeug/        tools (see below); dev/ serve.py (dist/ with the real CSP), gallery.html (animals & icons)
 ```
 
-## Lokal ausprobieren
+## Try it locally
 
 ```bash
 npm ci --ignore-scripts
-npm run dev                    # Vite mit Neuladen beim Speichern; /dev/gallery.html zeigt Tiere & Icons
-npm run lint && npm test && npm run build   # vor jedem Commit: ESLint, Tests, tsc + Vite
-node werkzeug/check-i18n.mjs   # alle 24 Sprachen vollständig?
-python3 -I dev/serve.py        # http://127.0.0.1:8765: dist/ mit der echten CSP (zeigt CSP-Fehler)
+npm run dev                    # Vite with reload on save; /dev/gallery.html shows animals & icons
+npm run lint && npm test && npm run build   # before every commit: ESLint, tests, tsc + Vite
+node werkzeug/check-i18n.mjs   # are all 24 languages complete?
+python3 -I dev/serve.py        # http://127.0.0.1:8765: dist/ with the real CSP (shows CSP errors)
 ```
 
-## Android-App
+## Android app
 
-Dieselbe gebaute App (`dist/`) läuft als native Android-App (Capacitor, Paket `de.steppicrew.schlabber`).
+The same built app (`dist/`) runs as a native Android app (Capacitor, package `de.steppicrew.schlabber`).
 
-Voraussetzungen: Node.js 22, JDK 21, Android SDK, `qrencode`, ImageMagick, der ADX-Quellcode als
-Nachbar-Checkout `../android-apx`.
+Requirements: Node.js 22, JDK 21, Android SDK, `qrencode`, ImageMagick, the ADX source as a sibling checkout
+`../android-apx`.
 
 ```bash
-cp .env.example .env                       # Werkzeuge, Kontakt, Links, Signatur (siehe Kommentare dort)
-python3 -I werkzeug/konfig.py              # src/generated/config.ts (Links, QR-Codes) aus .env
+cp .env.example .env                       # tools, contact, links, signing (see the comments there)
+python3 -I werkzeug/konfig.py              # src/generated/config.ts (links, QR codes) from .env
 npm ci --ignore-scripts
-werkzeug/android-build.sh debug            # Debug-APK: [D] Schlabber, Paket ….debug, neben der Play-Version
-(cd android && ./gradlew testDebugUnitTest)   # Java-Tests (z. B. Erinnerungs-Zeiten)
+werkzeug/android-build.sh debug            # debug APK: [D] Schlabber, package ….debug, beside the Play version
+(cd android && ./gradlew testDebugUnitTest)   # Java tests (e.g. reminder times)
 ```
 
-Veröffentlichen (Version und `androidVersionCode` in `package.json` erhöhen, Texte in `release-notes/`):
+Publishing (raise `version` and `androidVersionCode` in `package.json`, notes in `release-notes/`):
 
 ```bash
-werkzeug/android-build.sh                  # signiertes .aab (Upload-Schlüssel aus .env) nach build-output/
-node werkzeug/play-upload.mjs              # auf den internen Test-Track
+werkzeug/android-build.sh                  # signed .aab (upload key from .env) into build-output/
+node werkzeug/play-upload.mjs              # to the internal testing track
 node werkzeug/play-upload.mjs --promote --track production
-node werkzeug/play-upload.mjs --listing    # Store-Texte, Screenshots, Grafiken (dauert >10 min)
-node werkzeug/play-upload.mjs --status     # was Play gerade hat
+node werkzeug/play-upload.mjs --listing    # store texts, screenshots, graphics (takes >10 min)
+node werkzeug/play-upload.mjs --status     # what Play holds right now
 ```
 
-Store-Material: `node werkzeug/screenshots.mjs` (Screenshots je Sprache), `node werkzeug/store-graphics.mjs`
-(Icon, Feature-Grafik), `node werkzeug/play-products.mjs` (das Pro-Produkt).
+Store material: `node werkzeug/screenshots.mjs` (screenshots per language), `node werkzeug/store-graphics.mjs`
+(icon, feature graphic), `node werkzeug/play-products.mjs` (the Pro product).
 
-## Webseite und Datenschutz
+## Website and privacy policy
 
-Beide liegen in `docs/` und laufen über GitHub Pages (Branch `main`, Ordner `/docs`):
+Both live in `docs/` and are served by GitHub Pages (branch `main`, folder `/docs`):
 
-- `python3 -I werkzeug/website.py` baut die Webseite aus den Play-Texten in `store-listing/` (je Sprache eine
-  Seite mit zwei Screenshots).
-- `python3 -I werkzeug/privacy.py` baut die Datenschutzerklärung aus `werkzeug/privacy/POLICY.json` (Deutsch,
-  Englisch) und `werkzeug/privacy/i18n/` (weitere Sprachen): [PRIVACY.md](PRIVACY.md) und je Sprache eine Seite in
-  `docs/privacy/`. `index.html` ist die englische Fassung, oben die Links zu allen Sprachen, ohne Weiterleitung
-  (die lehnt Google für die Datenschutz-Adresse ab). Die App öffnet die Seite in ihrer Sprache.
+- `python3 -I werkzeug/website.py` builds the website from the Play texts in `store-listing/` (one page per
+  language with two screenshots).
+- `python3 -I werkzeug/privacy.py` builds the privacy policy from `werkzeug/privacy/POLICY.json` (German,
+  English) and `werkzeug/privacy/i18n/` (other languages): [PRIVACY.md](PRIVACY.md) and one page per language in
+  `docs/privacy/`. `index.html` is the English version with links to all languages at the top and no redirect
+  (Google refuses redirects for the privacy policy URL). The app opens the page in its own language.
 
-Alle drei Generatoren (`konfig.py`, `website.py`, `privacy.py`) prüfen mit `--check`, ob ihre Dateien aktuell sind.
+All three generators (`konfig.py`, `website.py`, `privacy.py`) check with `--check` whether their files are up
+to date.
 
-## Web-App: eigene Instanz hochladen (Netlify)
+## Web app: deploy your own instance (Netlify)
 
-Voraussetzungen: Python 3, Node.js, [Netlify CLI](https://docs.netlify.com/cli/get-started/) mit `netlify login`.
+Requirements: Python 3, Node.js, [Netlify CLI](https://docs.netlify.com/cli/get-started/) with `netlify login`.
 
 ```bash
-npm ci --ignore-scripts                    # Vite & Co. zum Bauen, @netlify/blobs für die Erinnerungen
-python3 -I werkzeug/zugang.py neu          # Zugangscode erzeugen (bleibt lokal)
-python3 -I werkzeug/deploy.py              # Projekt anlegen, prüfen, hochladen, live testen
+npm ci --ignore-scripts                    # Vite & co. to build, @netlify/blobs for the reminders
+python3 -I werkzeug/zugang.py neu          # create the access code (stays local)
+python3 -I werkzeug/deploy.py              # create the project, check, upload, test live
 ```
 
-`deploy.py` legt die Push-Schlüssel beim ersten Mal selbst an. Nie per Drag-and-Drop bei Netlify
-hochladen und dieses Repo **nicht** mit Netlify verknüpfen („Import from Git“): Hochgeladen wird nur
-über `deploy.py`, das vorher prüft und nachher live testet, dass der Zugangsschutz greift.
+`deploy.py` creates the push keys itself the first time. Never upload to Netlify by drag and drop, and do
+**not** link this repo to Netlify ("Import from Git"): uploads go only through `deploy.py`, which checks
+beforehand and tests live afterwards that the access protection works.
 
-## Sicherheit
+## Security
 
-- Android-App ohne Internet-Berechtigung: Android selbst verhindert jede Verbindung
-- Web-App: Zugangscode vor jeder Datei (Edge Function, Rate-Limit, nur Hash auf dem Server)
-- Strenge CSP ohne `unsafe-inline`, keine Fremd-Skripte, kein Tracking
-- Sicherungsdateien werden geprüft (Größe, `__proto__`, nur bekannte Felder)
-- **Nie im Repo:** Zugangscode, Push-Schlüssel, Netlify-Projekt, Play-Dienstkonto und Upload-Schlüssel stehen in
-  `.env` (Vorlage `.env.example`), dazu `netlify/lib/token.js` (Code-Hash). Alles in `.gitignore`, `deploy.py`
-  scannt vor jedem Upload.
+- Android app without internet permission: Android itself prevents any connection
+- Web app: access code in front of every file (edge function, rate limit, only a hash on the server)
+- Strict CSP without `unsafe-inline`, no third-party scripts, no tracking
+- Backup files are validated (size, `__proto__`, known fields only)
+- **Never in the repo:** access code, push keys, Netlify project, Play service account and upload key live in
+  `.env` (template `.env.example`), plus `netlify/lib/token.js` (code hash). All in `.gitignore`; `deploy.py`
+  scans before every upload.
 
-## Mitwirkende
+## Contributors
 
-- [zissis2019](https://github.com/zissis2019) – Idee, Web-App, Tiere und Getränkedaten. Schlabber ist im
-  (privaten) Repository von zissis2019 entstanden; dieses hier setzt es fort, mit der ganzen Geschichte.
-- [steppicrew](https://github.com/steppicrew) – Android-App und ADX-Anbindung auf Grundlage der Web-App von
-  zissis2019
+- [zissis2019](https://github.com/zissis2019) – idea, web app, animals and drink data. Schlabber began in
+  zissis2019's (private) repository; this one continues it, with the full history.
+- [steppicrew](https://github.com/steppicrew) – Android app and ADX integration, built on zissis2019's web app
 
-Kontakt: schlabber@steppicrew.de
+Contact: schlabber@steppicrew.de
 
 ---
-Lizenz: [MIT](LICENSE). Nährwertdaten: USDA FoodData Central (gemeinfrei).
+License: [MIT](LICENSE). Nutrition data: USDA FoodData Central (public domain).
