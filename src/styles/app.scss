@@ -462,3 +462,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 /* a send target: name and state, its buttons beside it (in the folded list) */
 .set-row.adx-target { flex-wrap: wrap; gap: 6px 8px; }
 .set-row.adx-target .btn { width: auto; flex: none; padding-inline: 14px; }
+
+/* measures the system bars for scripts (Tour.tsx): spans exactly the room between them */
+.bar-probe { position: fixed; left: 0; width: 1px; top: var(--sat); bottom: var(--sab); visibility: hidden; pointer-events: none; }

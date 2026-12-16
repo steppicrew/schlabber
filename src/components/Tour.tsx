@@ -46,6 +46,17 @@ export function useAutoTour(): void {
 
 const PAD = 8;   // room around the lit-up control
 
+/** The heights of the status bar and Android's navigation bar in px, as the CSS sees them (--sat/--sab
+ *  combine env(safe-area-inset-*) with the insets the SystemBars plugin reports), measured on a probe. */
+function barInsets(): { top: number; bottom: number } {
+  const probe = document.createElement('div');
+  probe.className = 'bar-probe';
+  document.body.appendChild(probe);
+  const r = probe.getBoundingClientRect();
+  probe.remove();
+  return { top: r.top, bottom: window.innerHeight - r.bottom };
+}
+
 export function Tour(): JSX.Element | null {
   const index = useUi((s) => s.tour);
   const steps = tourSteps(isNative());
@@ -86,17 +97,19 @@ export function Tour(): JSX.Element | null {
     h.style.setProperty('height', `${r.height + 2 * PAD}px`);
     // the bubble goes under the control if it fits there, else above it; for a control too tall for
     // either (the animal) it sits at the bottom of the screen, over the control's lower part
+    // the room between the system bars (status bar, Android's navigation buttons), not the whole screen
+    const bars = barInsets();
     const gap = PAD + 12;
     const need = b.offsetHeight + gap + 16;
-    const fitsBelow = window.innerHeight - r.bottom >= need;
-    const fitsAbove = r.top >= need;
+    const fitsBelow = window.innerHeight - bars.bottom - r.bottom >= need;
+    const fitsAbove = r.top - bars.top >= need;
     b.classList.toggle('below', fitsBelow);
     b.classList.toggle('above', !fitsBelow && fitsAbove);
     if (fitsBelow) {
       b.style.setProperty('top', `${r.bottom + gap}px`);
       b.style.removeProperty('bottom');
     } else {
-      b.style.setProperty('bottom', fitsAbove ? `${window.innerHeight - r.top + gap}px` : '16px');
+      b.style.setProperty('bottom', fitsAbove ? `${window.innerHeight - r.top + gap}px` : `${bars.bottom + 16}px`);
       b.style.removeProperty('top');
     }
   }, [el]);
