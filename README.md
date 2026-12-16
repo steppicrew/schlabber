@@ -73,10 +73,10 @@ npm ci --ignore-scripts
 werkzeug/android-build.sh debug            # baut dist/, cap sync, → [D] Schlabber, Paket ….debug
 ```
 
-Datenschutzerklärung: öffentlich unter https://steppicrew.github.io/schlabber-privacy/ (dieses Repo ist privat),
+Datenschutzerklärung: öffentlich unter https://steppicrew.github.io/schlabber/privacy/ (GitHub Pages aus `docs/`),
 Kopie in [PRIVACY.md](PRIVACY.md). Der Text steht pro Sprache in `werkzeug/privacy/POLICY.json` (eine Sprache
 mehr = ein Eintrag mehr); `werkzeug/privacy.py` erzeugt daraus PRIVACY.md und je Sprache eine Seite in
-`PRIVACY_PAGE_DIR`, deren `index.html` zur Sprache des Browsers weiterleitet. Dort committen und pushen.
+`docs/privacy/`, deren `index.html` zur Sprache des Browsers weiterleitet.
 
 ## Sicherheit
 

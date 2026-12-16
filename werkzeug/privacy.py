@@ -5,12 +5,12 @@
 
 Outputs:
   PRIVACY.md                    all languages, for reading in the repo
-  $PRIVACY_PAGE_DIR/<lang>.html one page per language (GitHub Pages of the public repo; this repo is private)
-  $PRIVACY_PAGE_DIR/index.html  the URL in Play Console: sends a visitor to their language, else English
+  docs/privacy/<lang>.html      one page per language (GitHub Pages of this repo, served from main:/docs)
+  docs/privacy/index.html       the URL in Play Console: sends a visitor to their language, else English
 
 German and English are in POLICY.json; every other language is werkzeug/privacy/i18n/<code>.json
-({label, labels, policy}), merged in after them. Keep the facts in sync across all of them. CONTACT_EMAIL and
-PRIVACY_PAGE_DIR come from .env (see .env.example). Commit and push the pages repo yourself.
+({label, labels, policy}), merged in after them. Keep the facts in sync across all of them. CONTACT_EMAIL comes
+from .env (see .env.example); PRIVACY_PAGE_DIR there may point the pages elsewhere (default docs/privacy).
 """
 import html
 import json
@@ -80,17 +80,14 @@ def load() -> Document:
     return doc
 
 
-def settings() -> tuple[str, str | None]:
+def settings() -> tuple[str, str]:
     env = read_env(os.path.join(ROOT, '.env'))
     contact = os.environ.get('CONTACT_EMAIL') or env.get('CONTACT_EMAIL', '')
     if not contact:
         raise SystemExit('CONTACT_EMAIL fehlt in .env (Vorlage: .env.example).')
-    page = os.environ.get('PRIVACY_PAGE_DIR') or env.get('PRIVACY_PAGE_DIR', '')
-    if not page:
-        return contact, None
+    page = os.environ.get('PRIVACY_PAGE_DIR') or env.get('PRIVACY_PAGE_DIR', '') or os.path.join('docs', 'privacy')
     path = os.path.normpath(page if os.path.isabs(page) else os.path.join(ROOT, page))
-    if not os.path.isdir(os.path.join(path, '.git')):
-        raise SystemExit(f'PRIVACY_PAGE_DIR ist kein Git-Checkout: {path}')
+    os.makedirs(path, exist_ok=True)
     return contact, path
 
 
@@ -180,11 +177,10 @@ def main(argv: list[str]) -> int:
     doc = load()
     contact, page_dir = settings()
     outputs: dict[str, str] = {PRIVACY_MD: markdown(doc, contact)}
-    if page_dir:
-        outputs[os.path.join(page_dir, 'index.html')] = page_html(doc, DEFAULT, contact, redirect=True)
-        for lang in doc['languages']:
-            outputs[os.path.join(page_dir, f'{lang}.html')] = page_html(doc, lang, contact)
-        outputs[os.path.join(page_dir, '.nojekyll')] = ''
+    outputs[os.path.join(page_dir, 'index.html')] = page_html(doc, DEFAULT, contact, redirect=True)
+    for lang in doc['languages']:
+        outputs[os.path.join(page_dir, f'{lang}.html')] = page_html(doc, lang, contact)
+    outputs[os.path.join(page_dir, '.nojekyll')] = ''
     stale: list[str] = []
     for path, text in outputs.items():
         current = open(path, encoding='utf-8').read() if os.path.isfile(path) else None

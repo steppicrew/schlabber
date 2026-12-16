@@ -99,7 +99,7 @@ to install or update the Health Connect app from Play if it is missing or outdat
 
 ## Privacy policy
 
-https://steppicrew.github.io/schlabber-privacy/ — its "Health Connect" section covers writing hydration
+https://steppicrew.github.io/schlabber/privacy/ — its "Health Connect" section covers writing hydration
 and reading weight and height, with the Limited Use sentence ("The use of information received from
 Health Connect will adhere to the Health Connect Permissions policy, including the Limited Use
 requirements.").
