@@ -378,6 +378,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .adx-ml { width: 84px; min-height: 40px; text-align: right; }
 .btn.adx-revoke { width: auto; flex: none; padding-inline: 16px; }
 .card h3.adx-h { margin-top: 18px; }
+.adx-fold .t { font-weight: 600; color: var(--muted); }
+.chev { display: inline-block; transition: transform .2s; }
+.chev.open { transform: rotate(90deg); }
 
 /* Quick bar: the amount one tap starts with; recently drunk drinks get a dashed outline */
 .qd .ml { font-size: 10.5px; font-weight: 700; color: var(--muted); opacity: .8; margin-top: -3px; }

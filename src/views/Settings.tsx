@@ -1,4 +1,5 @@
-import { Fragment, useState, type JSX } from 'react';
+import { Fragment, useState, type JSX, type ReactNode } from 'react';
+import clsx from 'clsx';
 import { ANIMALS } from '../data.ts';
 import * as st from '../store.ts';
 import { LANG_NAMES, LANGS, t, type Lang } from '../i18n/index.ts';
@@ -192,10 +193,23 @@ function AdxSenders(): JSX.Element {
         <Fragment key={sender.packageName}>
           <div className="set-row"><span className="grow"><span className="t">{sender.label}</span><span className="s">{on ? t('adx.senderOn') : t('adx.senderOff')}</span></span>
             {on && <button className="btn ghost small adx-revoke" onClick={() => openAdxRevoke(sender.packageName, sender.label)}>{t('adx.revoke')}</button>}</div>
-          {rows}
+          {rows.length > 0 && <AdxMapFold pkg={sender.packageName} n={rows.length}>{rows}</AdxMapFold>}
         </Fragment>
       );
     })}</>
+  );
+}
+
+/** A sender's drink assignments, folded away by default: they are set once and are noise among the settings. */
+function AdxMapFold({ pkg, n, children }: { pkg: string; n: number; children: ReactNode }): JSX.Element {
+  const [open, setOpen] = useState(false);
+  const id = `adxmap-${pkg.replace(/\W/g, '-')}`;
+  return (
+    <>
+      <button className="set-row adx-fold" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <span className="grow"><span className="t">{t('adx.mapFold', { n })}</span></span><span className={clsx('chev', open && 'open')}>›</span></button>
+      <div id={id} hidden={!open}>{children}</div>
+    </>
   );
 }
 
