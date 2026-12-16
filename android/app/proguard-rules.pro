@@ -1,21 +1,11 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
+# R8 rules for the release build (minifyEnabled in build.gradle).
 #
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Capacitor keeps its plugins (classes extending com.getcapacitor.Plugin) with its own consumer
+# rules, and the libraries (AndroidX, Health Connect, ADX) bring theirs. The app's own classes are
+# few and small, so they are kept whole: the bridge, the manifest and ADX reach some of them only by
+# name, and a missing class would show up only in the release build.
+-keep class de.steppicrew.schlabber.** { *; }
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
-
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Readable stack traces in Play (with the uploaded mapping).
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

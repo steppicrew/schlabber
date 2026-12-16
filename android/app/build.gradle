@@ -52,7 +52,11 @@ android {
             versionNameSuffix '-debug'
         }
         release {
-            minifyEnabled false
+            // R8: drops the unused parts of AndroidX, Kotlin and the Health Connect client (about two
+            // thirds of the download). Keep rules for reflection are in proguard-rules.pro; the mapping
+            // goes to Play with the bundle (werkzeug/play-upload.mjs).
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasKeystore) signingConfig signingConfigs.release
         }

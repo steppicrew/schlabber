@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource shrinking (shrinkResources) keeps only what the code references. Capacitor loads
+     config.xml by name, so it is kept here explicitly. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@xml/config,@xml/file_paths" />

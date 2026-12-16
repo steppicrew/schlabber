@@ -8,7 +8,7 @@
 //   node werkzeug/play-upload.mjs --listing          # store texts, screenshots, icon, feature graphic only
 //   node werkzeug/play-upload.mjs --promote --track production   # the uploaded build onto another track
 //
-// --listing reads store-listing/<de-DE|en-US>/{title,short-description,full-description}.txt, the
+// --listing reads, for every language of src/i18n/langs.ts, store-listing/<play tag>/{title,short-description,full-description}.txt, the
 // screenshots in store-listing/screenshots/<lang>/ (werkzeug/screenshots.mjs) and the graphics in
 // store-listing/graphics/ (icon-512.png, feature-graphic.png). --promote takes the versionCode from
 // package.json, which Play must already hold (a versionCode can be uploaded only once), and the
@@ -29,7 +29,8 @@ const draft = argv.includes('--draft');
 const status = argv.includes('--status');
 const listing = argv.includes('--listing');
 const promote = argv.includes('--promote');
-const LANGS = ['de-DE', 'en-US'];
+const { LANG_LIST } = await import(resolve(root, 'src/i18n/langs.ts'));
+const LANGS = LANG_LIST.map((l) => l.play);
 
 // .env as the shell would read it, without expansion beyond $HOME.
 const env = { ...Object.fromEntries((existsSync(resolve(root, '.env')) ? readFileSync(resolve(root, '.env'), 'utf8') : '')
@@ -110,6 +111,15 @@ try {
       packageName, editId, media: { mimeType: 'application/octet-stream', body: createReadStream(aab) },
     });
     if (bundle.versionCode !== pkg.androidVersionCode) throw new Error(`Play read versionCode ${bundle.versionCode}, package.json says ${pkg.androidVersionCode}`);
+    // R8's mapping, so Play shows crash reports with the real class and method names
+    const mapping = `${aab}.mapping.txt`;
+    if (existsSync(mapping)) {
+      await play.edits.deobfuscationfiles.upload({
+        packageName, editId, apkVersionCode: bundle.versionCode, deobfuscationFileType: 'proguard',
+        media: { mimeType: 'application/octet-stream', body: createReadStream(mapping) },
+      });
+      console.log('mapping uploaded');
+    }
     await play.edits.tracks.update({
       packageName, editId, track,
       requestBody: { track, releases: [{ name: pkg.version, versionCodes: [String(bundle.versionCode)], status: draft ? 'draft' : 'completed' }] },

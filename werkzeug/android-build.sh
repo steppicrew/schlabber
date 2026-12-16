@@ -51,4 +51,7 @@ esac
 mkdir -p "$ROOT/build-output"
 cp "$SRC" "$ROOT/build-output/$OUT"
 echo "$ADX_COMMIT" > "$ROOT/build-output/$OUT.adx-commit"
+# R8's mapping (release builds): Play needs it to show readable crash reports; play-upload.mjs sends it
+MAPPING=app/build/outputs/mapping/release/mapping.txt
+if [ "$TARGET" != debug ] && [ -f "$MAPPING" ]; then cp "$MAPPING" "$ROOT/build-output/$OUT.mapping.txt"; fi
 echo "→ build-output/$OUT"
