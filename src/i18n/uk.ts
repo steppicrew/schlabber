@@ -383,6 +383,7 @@ const uk: Catalogue = {
 
   'milk.kuh': 'Коров’яче молоко',
   'milk.hafer': 'Вівсяне молоко',
+  'milk.soja': 'Соєве молоко',
 
   'drink.wasser': 'Вода',
   'drink.sprudel': 'Газована вода',

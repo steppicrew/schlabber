@@ -383,6 +383,7 @@ const bg: Catalogue = {
 
   'milk.kuh': 'Краве мляко',
   'milk.hafer': 'Овесено мляко',
+  'milk.soja': 'Соево мляко',
 
   'drink.wasser': 'Вода',
   'drink.sprudel': 'Газирана вода',

@@ -383,6 +383,7 @@ const el: Catalogue = {
 
   'milk.kuh': 'Αγελαδινό γάλα',
   'milk.hafer': 'Γάλα βρώμης',
+  'milk.soja': 'Γάλα σόγιας',
 
   'drink.wasser': 'Νερό',
   'drink.sprudel': 'Ανθρακούχο νερό',

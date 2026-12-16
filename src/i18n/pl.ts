@@ -383,6 +383,7 @@ const pl: Catalogue = {
 
   'milk.kuh': 'Mleko krowie',
   'milk.hafer': 'Mleko owsiane',
+  'milk.soja': 'Mleko sojowe',
 
   'drink.wasser': 'Woda',
   'drink.sprudel': 'Woda gazowana',

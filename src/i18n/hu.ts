@@ -383,6 +383,7 @@ const hu: Catalogue = {
 
   'milk.kuh': 'Tehéntej',
   'milk.hafer': 'Zabital',
+  'milk.soja': 'Szójatej',
 
   'drink.wasser': 'Víz',
   'drink.sprudel': 'Szénsavas víz',

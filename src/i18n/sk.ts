@@ -388,6 +388,7 @@ const sk: Catalogue = {
 
   'milk.kuh': 'Kravské mlieko',
   'milk.hafer': 'Ovsené mlieko',
+  'milk.soja': 'Sójové mlieko',
 
   'drink.wasser': 'Voda',
   'drink.sprudel': 'Minerálka',

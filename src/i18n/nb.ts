@@ -383,6 +383,7 @@ const nb: Catalogue = {
 
   'milk.kuh': 'Kumelk',
   'milk.hafer': 'Havredrikk',
+  'milk.soja': 'Soyamelk',
 
   'drink.wasser': 'Vann',
   'drink.sprudel': 'Kullsyreholdig vann',

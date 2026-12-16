@@ -404,6 +404,7 @@ const en: Catalogue = {
 
   'milk.kuh': 'Cow’s milk',
   'milk.hafer': 'Oat milk',
+  'milk.soja': 'Soy milk',
 
   'drink.wasser': 'Water',
   'drink.sprudel': 'Sparkling water',

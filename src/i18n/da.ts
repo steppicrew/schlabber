@@ -383,6 +383,7 @@ const da: Catalogue = {
 
   'milk.kuh': 'Komælk',
   'milk.hafer': 'Havredrik',
+  'milk.soja': 'Sojamælk',
 
   'drink.wasser': 'Vand',
   'drink.sprudel': 'Danskvand',

@@ -383,6 +383,7 @@ const zh: Catalogue = {
 
   'milk.kuh': '牛奶',
   'milk.hafer': '燕麦奶',
+  'milk.soja': '豆奶',
 
   'drink.wasser': '水',
   'drink.sprudel': '气泡水',

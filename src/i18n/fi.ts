@@ -383,6 +383,7 @@ const fi: Catalogue = {
 
   'milk.kuh': 'Lehmänmaito',
   'milk.hafer': 'Kaurajuoma',
+  'milk.soja': 'Soijamaito',
 
   'drink.wasser': 'Vesi',
   'drink.sprudel': 'Kivennäisvesi',

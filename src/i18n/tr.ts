@@ -383,6 +383,7 @@ const trCat: Catalogue = {
 
   'milk.kuh': 'İnek sütü',
   'milk.hafer': 'Yulaf sütü',
+  'milk.soja': 'Soya sütü',
 
   'drink.wasser': 'Su',
   'drink.sprudel': 'Maden suyu',

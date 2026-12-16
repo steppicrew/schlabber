@@ -383,6 +383,7 @@ const sv: Catalogue = {
 
   'milk.kuh': 'Komjölk',
   'milk.hafer': 'Havredryck',
+  'milk.soja': 'Sojadryck',
 
   'drink.wasser': 'Vatten',
   'drink.sprudel': 'Kolsyrat vatten',

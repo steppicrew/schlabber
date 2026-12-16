@@ -151,7 +151,7 @@ const int = (v: unknown, min: number, max: number, def: number): number => Math.
 const str = (v: unknown, max: number, def = ''): string => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max) : def);
 const idOk = (v: unknown): v is string => typeof v === 'string' && /^[a-z0-9-]{1,40}$/.test(v);
 const plain = (o: unknown): o is Obj => o !== null && typeof o === 'object' && !Array.isArray(o);
-const milk = (v: unknown): MilkId | undefined => (v === 'kuh' || v === 'hafer' ? v : undefined);
+const milk = (v: unknown): MilkId | undefined => (v === 'kuh' || v === 'hafer' || v === 'soja' ? v : undefined);
 
 /** Build a clean state from untrusted input: only known fields, clamped numbers. Throws if hopeless. */
 export function sanitize(input: unknown): Data {

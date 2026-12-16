@@ -383,6 +383,7 @@ const ja: Catalogue = {
 
   'milk.kuh': '牛乳',
   'milk.hafer': 'オーツミルク',
+  'milk.soja': '豆乳',
 
   'drink.wasser': '水',
   'drink.sprudel': '炭酸水',

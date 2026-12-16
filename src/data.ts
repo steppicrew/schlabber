@@ -6,7 +6,7 @@ import { t, tr } from './i18n/index.ts';
 
 export type Shape = 'glass' | 'mug' | 'togo' | 'latte' | 'cappu' | 'espresso' | 'bowl' | 'bottle' | 'beer' | 'wine' | 'flute' | 'shot' | 'can';
 export type Extra = 'bubbles' | 'ice' | 'steam' | 'foam' | 'lemon' | 'orange' | 'straw';
-export type MilkId = 'kuh' | 'hafer';
+export type MilkId = 'kuh' | 'hafer' | 'soja';
 export interface Category { id: string; name: string }
 export interface MilkOption { id: MilkId; name: string }
 /** What a drink icon needs. */
@@ -159,6 +159,7 @@ export const OLD_DEFAULT_PCT: Record<string, number> = {
 export const MILK_OPTIONS: MilkOption[] = ([
   { id: 'kuh', name: 'Kuhmilch' },
   { id: 'hafer', name: 'Hafermilch' },
+  { id: 'soja', name: 'Sojamilch' },
 ] satisfies MilkOption[]).map((o: MilkOption) => localize(o, 'milk', ['name']));
 
 export const DEFAULT_QUICK: string[] = ['wasser', 'sprudel', 'tee-kraeuter', 'kaffee-milch', 'latte', 'schorle-apfel', 'bier'];

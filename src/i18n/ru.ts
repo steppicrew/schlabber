@@ -383,6 +383,7 @@ const ru: Catalogue = {
 
   'milk.kuh': 'Коровье молоко',
   'milk.hafer': 'Овсяное молоко',
+  'milk.soja': 'Соевое молоко',
 
   'drink.wasser': 'Вода',
   'drink.sprudel': 'Газированная вода',

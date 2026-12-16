@@ -387,6 +387,7 @@ const hr: Catalogue = {
 
   'milk.kuh': 'Kravlje mlijeko',
   'milk.hafer': 'Zobeno mlijeko',
+  'milk.soja': 'Sojino mlijeko',
 
   'drink.wasser': 'Voda',
   'drink.sprudel': 'Mineralna voda',

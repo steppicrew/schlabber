@@ -383,6 +383,7 @@ const pt: Catalogue = {
 
   'milk.kuh': 'Leite de vaca',
   'milk.hafer': 'Bebida de aveia',
+  'milk.soja': 'Bebida de soja',
 
   'drink.wasser': 'Água',
   'drink.sprudel': 'Água com gás',

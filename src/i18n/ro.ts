@@ -383,6 +383,7 @@ const ro: Catalogue = {
 
   'milk.kuh': 'Lapte de vacă',
   'milk.hafer': 'Lapte de ovăz',
+  'milk.soja': 'Lapte de soia',
 
   'drink.wasser': 'Apă',
   'drink.sprudel': 'Apă minerală',
