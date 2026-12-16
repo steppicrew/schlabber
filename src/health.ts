@@ -1,5 +1,6 @@
 // Android app only: writes the effective water of every entry to Health Connect as hydration, once
-// the user switched it on in the settings and allowed it there. Never reads anything.
+// the user switched it on and allowed it there. Reads only weight and height, when the user asks to
+// take them over into the profile (readBody).
 //
 // Entry changes come from the store's change recording (consumer 'health'); they become operations
 // (src/lib/healthOps.ts) in a pending queue kept in localStorage under its own key, so backups of
@@ -18,6 +19,7 @@ interface HealthPlugin {
   requestPermission(): Promise<{ granted: boolean }>;
   openSettings(): Promise<void>;
   openStore(): Promise<void>;
+  readBody(): Promise<{ granted: boolean; weight: number | null; height: number | null }>;
   write(o: { records: { id: string; rev: number; at: number; ml: number }[]; delete: string[] }): Promise<{ written: number; deleted: number }>;
 }
 
@@ -160,6 +162,24 @@ export function disable(): void {
 export const openSettings = (): Promise<void> => HC?.openSettings() ?? Promise.resolve();
 export const openStore = (): Promise<void> => HC?.openStore() ?? Promise.resolve();
 export const supported = (): boolean => !!HC;
+
+/** Health Connect is installed and usable (Android app only). */
+export async function available(): Promise<boolean> {
+  if (!HC) return false;
+  try { return (await HC.status()).state === 'available'; } catch { return false; }
+}
+
+/** The latest weight (kg) and height (cm) from Health Connect, rounded; asks for the read permission
+ *  first. null when nothing could be read (not allowed, or no values there). */
+export async function readBody(): Promise<{ weight: number | null; height: number | null } | null> {
+  if (!HC) return null;
+  try {
+    const r = await HC.readBody();
+    if (!r.granted) return null;
+    const round = (v: number | null): number | null => (typeof v === 'number' && v > 0 ? Math.round(v) : null);
+    return { weight: round(r.weight), height: round(r.height) };
+  } catch { return null; }
+}
 
 /** Called once at start in the Android app. */
 export function startHealth(): void {

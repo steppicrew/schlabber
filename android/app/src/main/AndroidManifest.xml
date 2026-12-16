@@ -74,8 +74,11 @@
         </provider>
     </application>
 
-    <!-- Hydration to Health Connect, only if the user switches it on and allows it there. Write only. -->
+    <!-- Hydration to Health Connect, only if the user switches it on and allows it there. Weight and
+         height are read only when the user asks to take them over into the profile. -->
     <uses-permission android:name="android.permission.health.WRITE_HYDRATION" />
+    <uses-permission android:name="android.permission.health.READ_WEIGHT" />
+    <uses-permission android:name="android.permission.health.READ_HEIGHT" />
     <queries>
         <!-- Health Connect as an app, before Android 14. -->
         <package android:name="com.google.android.apps.healthdata" />

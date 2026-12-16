@@ -226,6 +226,19 @@ export async function refreshTargets(): Promise<void> {
   if (JSON.stringify([targets, receivers]) !== JSON.stringify([now.targets, now.receivers])) useAdx.setState({ targets, receivers });
 }
 
+/** Installed apps that can receive Schlabber's entries and aren't connected yet: the home screen suggests them. */
+export function unconnectedReceivers(a: AdxStore = useAdx.getState()): Receiver[] {
+  const active = new Set(a.targets.filter((x) => x.state !== 'DISCONNECTED' && x.state !== 'REVOKED').map((x) => x.packageName));
+  return a.receivers.filter((r) => r.supported && !active.has(r.packageName) && !r.packageName.startsWith('de.steppicrew.schlabber'));
+}
+
+/** A short fingerprint of a set of apps, so a dismissed suggestion comes back only for a new app. */
+export function appsKey(apps: { packageName: string }[]): string {
+  let h = 5381;
+  for (const c of apps.map((x) => x.packageName).sort().join('|')) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
+  return h.toString(36);
+}
+
 /** Opens the receiver's approval screen; resolves with its answer. */
 export async function connect(target: string): Promise<Target> {
   const status = await need().connect({ target, appLabel: 'Schlabber', streams: streams() });

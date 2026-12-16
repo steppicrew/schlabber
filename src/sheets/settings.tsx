@@ -1,5 +1,5 @@
 // Sheets opened from the settings: goal, profile, restore, wipe, stop receiving from an app.
-import { useState, type JSX } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 import clsx from 'clsx';
 import { MonthSelect } from '../components/common.tsx';
 import * as st from '../store.ts';
@@ -7,6 +7,7 @@ import { t } from '../i18n/index.ts';
 import { fmt, liters, th } from '../lib/format.ts';
 import * as push from '../push.ts';
 import * as adx from '../adx.ts';
+import * as health from '../health.ts';
 import { closeSheet, openSheet, toast } from '../ui.ts';
 import { SheetHead, backupFile } from './common.tsx';
 
@@ -39,6 +40,15 @@ function ProfileSheet(): JSX.Element {
   const [p, setP] = useState<st.Profile>(() => ({ name: '', sex: 'w', born: YEAR - 28, bornMonth: 0, age: 28, height: 170, weight: 65, activity: 1, ...st.state().profile }));
   const set = (patch: Partial<st.Profile>): void => setP((x) => ({ ...x, ...patch }));
   const rec = st.calcGoal(p);
+  // Android: weight and height can come from Health Connect (it has no date of birth)
+  const [hc, setHc] = useState(false);
+  useEffect(() => { void health.available().then(setHc); }, []);
+  const fromHealth = async (): Promise<void> => {
+    const r = await health.readBody();
+    if (!r || (r.weight == null && r.height == null)) { toast(t('onboard.healthNone')); return; }
+    set({ ...(r.weight != null && { weight: Math.min(200, Math.max(35, r.weight)) }), ...(r.height != null && { height: Math.min(220, Math.max(120, r.height)) }) });
+    toast(t('onboard.healthGot', { what: [r.weight != null && `${r.weight} kg`, r.height != null && `${r.height} cm`].filter(Boolean).join(', ') }));
+  };
   const saveProfile = (withGoal: boolean): void => {
     st.setProfile(p, withGoal ? st.calcGoal(p) : null);
     closeSheet();
@@ -55,6 +65,7 @@ function ProfileSheet(): JSX.Element {
       <div className="field"><span>{t('profile.sex')}</span><div className="chips">{(['w', 'm', 'd'] as const).map((k) => (
         <button key={k} className={clsx('chip', p.sex === k && 'on')} onClick={() => set({ sex: k })}>{t(`sex.${k}`)}</button>))}</div>
         <small className="why">{t('onboard.sexLead')}</small></div>
+      {hc && <div className="btns"><button className="btn soft small" onClick={() => void fromHealth()}>{t('profile.fromHealth')}</button></div>}
       {ranges.map(([k, n, mn, mx, why]) => (
         <div key={k} className="field"><span>{n}: {p[k]}{unitOf(k)}</span>
           <input type="range" min={mn} max={mx} value={p[k]} aria-label={n}

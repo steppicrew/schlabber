@@ -7,9 +7,10 @@ import { fmt, liters } from '../lib/format.ts';
 import { countTo } from '../lib/effects.ts';
 import { AnimalView, DrinkIcon } from '../components/common.tsx';
 import { CalIcon, GearIcon, PawIcon } from '../components/icons.tsx';
-import { go, useUi } from '../ui.ts';
+import { go, toast, useUi } from '../ui.ts';
 import { backupFile, openAdd, openCatalog, openProfile, openReward } from '../sheets/index.ts';
 import { useAutoTour } from '../components/Tour.tsx';
+import * as adx from '../adx.ts';
 
 /** The big number: counts up or down to a new total, or jumps there. */
 function Amount({ total, animate, delay }: { total: number; animate: boolean; delay: number }): JSX.Element {
@@ -64,6 +65,16 @@ export function Home(): JSX.Element {
   const pending = st.pendingRewards();
   const { y, forgot, month, backupDue } = banners(td, pending);
   const dismiss = (k: string, v: string): void => st.dismiss(k, v);
+  // Android: an installed app that can receive the drinks (e.g. Kladde) and isn't connected yet
+  const offers = adx.unconnectedReceivers(adx.useAdx());
+  const offer = offers.length && s.settings.dismissed.adxoffer !== adx.appsKey(offers) ? offers[0]! : null;
+  const connectOffer = async (): Promise<void> => {
+    if (!offer) return;
+    try {
+      const x = await adx.connect(offer.packageName);
+      if (x.state === 'CONNECTED') toast(t('adx.connected'), s.entries.length ? { label: t('adx.backfill'), fn: () => void adx.backfill(x.packageName).then((n) => toast(n ? t('adx.backfillQueued') : t('adx.backfillNone'))) } : null, 8000);
+    } catch (err) { toast((err instanceof Error && err.message) || t('adx.connectFailed'), null, 6000); }
+  };
 
   // drink bar: the last four added, newest first, then the favourites (★ in the drink list) not among them
   const recent = st.recentDrinks(RECENT);
@@ -116,6 +127,11 @@ export function Home(): JSX.Element {
         {!pending && st.profileCheckDue() && (
           <div className="banner"><span className="b-ico">⚖️</span><span>{t('home.profileDue', { kg: s.profile?.weight ?? 0 })}{' '}
             <button className="link" onClick={openProfile}>{t('home.profileCheck')}</button> · <button className="link" onClick={st.confirmProfile}>{t('home.profileOk')}</button></span></div>
+        )}
+        {!pending && offer && (
+          <div className="banner"><span className="b-ico">🔗</span><span>{t('home.adxOffer', { app: offer.label })}{' '}
+            <button className="link" onClick={() => void connectOffer()}>{t('adx.connect')}</button></span>
+            <button className="x" onClick={() => dismiss('adxoffer', adx.appsKey(offers))} aria-label={t('common.hide')}>✕</button></div>
         )}
         {st.saveProblem() && <div className="banner"><span className="b-ico">⚠️</span><span>{t('home.saveProblem')}</span></div>}
       </div>
