@@ -2,7 +2,7 @@ import { Fragment, useState, type JSX, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { ANIMALS } from '../data.ts';
 import * as st from '../store.ts';
-import { LANG_NAMES, LANGS, t, type Lang } from '../i18n/index.ts';
+import { LANG_NAMES, LANGS, locale, t, type Lang } from '../i18n/index.ts';
 import { liters } from '../lib/format.ts';
 import * as push from '../push.ts';
 import * as pro from '../pro.ts';
@@ -60,7 +60,7 @@ export function Settings(): JSX.Element {
           <div className="btns"><button className="btn danger small" onClick={openWipe}>{t('settings.wipe')}</button></div>
         </div>
         <p className="foot-note">{t('settings.foot1', { n: s.entries.length })}<br />{t('settings.foot2')}<br />{t('settings.by')}{' '}
-          <a className="link" href="https://github.com/zissis2019" target="_blank" rel="noopener noreferrer">zissis2019</a> · <a className="link" href={CONFIG.privacy} target="_blank" rel="noopener noreferrer">{t('settings.privacy')}</a> · <a className="link" href={`mailto:${CONFIG.contact}`}>{t('settings.contact')}</a></p>
+          <a className="link" href="https://github.com/zissis2019" target="_blank" rel="noopener noreferrer">zissis2019</a> · <a className="link" href={`${CONFIG.privacy}${locale()}.html`} target="_blank" rel="noopener noreferrer">{t('settings.privacy')}</a> · <a className="link" href={`mailto:${CONFIG.contact}`}>{t('settings.contact')}</a></p>
       </div>
     </section>
   );
