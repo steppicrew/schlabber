@@ -7,7 +7,7 @@ Prepared 2026-12-15 for WRITE_HYDRATION (1.0.1); updated 2026-12-16 for READ_WEI
 
 ## Health apps declaration (feature categories)
 
-Tick only: **Nutrition and weight management** (hydration tracking). If the form offers it separately,
+Tick only: **Nutrition and weight management** (hydration tracking) — done 2026-12-16 („Ernährungs- und Gewichtskontrolle“). If the form offers it separately,
 also **Activity and fitness → wellness tracking** is acceptable, but one category is enough. Not a
 medical device, no medical claims, not for clinical use.
 
@@ -63,6 +63,23 @@ Category: the closest offered, e.g. "Nutrition / hydration tracking", else "Fitn
 > Connect" (first start or profile) and grants the permission, Schlabber reads the latest weight and
 > height once and fills them into the profile. No background reading, nothing else read, stored only
 > on the device, never shared (no internet permission).
+
+### German texts as entered in the Console (2026-12-16, release 1.0.4)
+
+The form asked only about the two read permissions, one text each:
+
+- READ_WEIGHT: „Schlabber berechnet aus dem Körpergewicht das persönliche Trinkziel (etwa 30–35 ml pro kg,
+  angepasst an Alter und Aktivität). Nur wenn die Nutzerin oder der Nutzer bei den Startfragen auf „Gewicht
+  und Größe übernehmen“ oder im Profil auf „Aus Health Connect übernehmen“ tippt und die Berechtigung
+  erteilt, liest die App einmalig den neuesten Gewichtswert und trägt ihn ins Profil ein, wo er vor dem
+  Speichern noch geändert werden kann. Es gibt kein Lesen im Hintergrund. Der Wert bleibt auf dem Gerät und
+  wird nie weitergegeben (die App hat keine Internet-Berechtigung).“
+- READ_HEIGHT: „Die Körpergröße verfeinert das Trinkziel: Zusammen mit dem Gewicht schätzt Schlabber daraus
+  den Körperbau, damit das Ziel bei großen oder kleinen Menschen nicht zu hoch oder zu niedrig ausfällt.
+  Gelesen wird nur auf Wunsch, nämlich beim Tippen auf „Gewicht und Größe übernehmen“ (Startfragen) oder
+  „Aus Health Connect übernehmen“ (Profil), und nur nach erteilter Berechtigung: einmalig der neueste
+  Größenwert, der ins Profil eingetragen wird und dort änderbar bleibt. Kein Lesen im Hintergrund, keine
+  Weitergabe, die Daten verlassen das Gerät nie.“
 
 ### User-visible places of the features
 
