@@ -16,6 +16,11 @@ export default tseslint.config(
     },
   },
   {
+    // catalogues: typography like French narrow no-break spaces before ":" and "%" is intended
+    files: ['src/i18n/*.ts'],
+    rules: { 'no-irregular-whitespace': ['error', { skipStrings: true, skipTemplates: true }] },
+  },
+  {
     files: ['src/sw.ts'],
     languageOptions: { globals: globals.serviceworker },
   },

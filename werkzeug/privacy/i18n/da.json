@@ -1,0 +1,82 @@
+{
+  "label": "Dansk",
+  "labels": { "updated": "Senest opdateret", "languages": "Sprog" },
+  "policy": {
+    "title": "Schlabber · Privatlivspolitik",
+    "intro": [
+      "Schlabber er en drikketracker med en kat: du registrerer, hvad du drikker, og katten fyldes op. Schlabber er skabt af [zissis2019](https://github.com/zissis2019); Android-appen bygger videre på det. Det, du registrerer, bliver på din enhed."
+    ],
+    "sections": [
+      [
+        "Android-app: dine data forlader aldrig din enhed",
+        [
+          "Android-appen har ingen internettilladelse. Det er ikke bare et løfte: Android forhindrer selv appen i at oprette nogen netværksforbindelse. Der er ingen server, der kunne modtage dine data, og ingen kode til analyse, sporing, nedbrudsrapportering eller reklamer af nogen art."
+        ]
+      ],
+      [
+        "Hvad der gemmes, og hvor",
+        [
+          "Din profil (navn, køn, fødselsår og -måned, højde, vægt, aktivitet), dit dagsmål, dine registreringer (drik, mængde, tidspunkt), dine egne drikke, dyr og indstillinger gemmes kun i appens private lager på din enhed. Andre apps kan ikke læse det. Androids cloud-backup er slået fra for appen, så intet kopieres til en online backup."
+        ]
+      ],
+      [
+        "Data fra og til andre apps",
+        [
+          "Schlabber kan udveksle drikke med andre apps på din enhed, f.eks. en øltæller eller en dagbog som Kladde. Det sker via ADX (App Data Exchange), som kun fungerer på enheden, uden noget netværk.",
+          [
+            "**Modtagelse:** en anden app kan først registrere drikke i Schlabber, når du har godkendt den i Schlabber; godkendelsen er knyttet til den app og dens signeringscertifikat. Den kan kun tilføje, ændre og slette sine egne registreringer og kan aldrig læse noget fra Schlabber. Schlabber husker, hvilke apps du har godkendt, hvilke af deres drikke der svarer til hvilken Schlabber-drik, og hvilken app hver registrering kom fra. Du kan til enhver tid afbryde forbindelsen til en app; det, den har sendt, bliver i Schlabber.",
+            "**Afsendelse:** kun hvis du slår det til for en app, sender Schlabber den dine registreringer: drik, tidspunkt, mængde, hydreringseffekt og, for en registrering, der kom fra en anden app, den apps pakkenavn. Den modtagende app skal først godkende Schlabber. Slår du det fra, stopper afsendelsen; det, der allerede er modtaget, bliver der og er omfattet af den apps privatlivspolitik."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Kun hvis du slår det til og tillader det i Health Connect, skriver Schlabber dine registreringer som »hydrering« til Health Connect, Androids lager for helbredsdata på din enhed: for hver registrering tidspunktet og den mængde vand, den giver dig. Hvis du ændrer eller sletter en registrering, ændrer eller sletter Schlabber den også der. Registreringer, der ikke giver dig vand (f.eks. spiritus), skrives ikke. Slår du det fra, skriver Schlabber ikke mere; det, der allerede er der, bliver, indtil du sletter det i Health Connect. Schlabber beder kun om tilladelse til at skrive hydrering, læser intet fra Health Connect og deler intet af det. Andre apps, som du i Health Connect giver lov til at læse hydrering, kan læse disse registreringer. Du kan til enhver tid trække tilladelsen tilbage i Health Connect og slette det, Schlabber har skrevet, dér. Brugen af oplysninger modtaget fra Health Connect overholder Health Connects politik for tilladelser (Health Connect Permissions policy), herunder kravene om begrænset brug (Limited Use)."
+        ]
+      ],
+      [
+        "Påmindelser",
+        [
+          "Hvis du slår påmindelser til, beder appen om tilladelse til at vise notifikationer og planlægger dem på din enhed. Også dette sker kun på din enhed."
+        ]
+      ],
+      [
+        "Backup",
+        [
+          "Kun når du beder om det, skriver Schlabber alle sine data til én fil på det sted, du vælger; Schlabber selv sender den ingen steder hen. Filen er ikke krypteret. Hvad der derefter sker med den, afhænger af dig og det sted, du har gemt den. Ved gendannelse læses kun den fil, du vælger."
+        ]
+      ],
+      [
+        "Webversion",
+        [
+          "Webversionen (PWA) gemmer ligeledes alt kun i din enheds browser. Undtagelsen er påmindelser via Web Push: til dem gemmer serveren (hostet af Netlify) pr. enhed kun en krypteret push-adresse, din tidszone, påmindelsesvinduet og om dagens mål er nået – ingen drikke, mængder eller navne. En adgangskode beskytter webversionen, og til det sætter serveren en cookie. Som host behandler Netlify teknisk nødvendige forbindelsesdata såsom din IP-adresse."
+        ]
+      ],
+      [
+        "Ingen deling",
+        [
+          "Dine data deles aldrig med nogen, heller ikke med udviklerne. Android-appen indeholder ingen tredjepartskode, der modtager dem."
+        ]
+      ],
+      [
+        "Du har kontrollen",
+        [
+          "Afinstallerer du appen eller rydder dens lager i Androids indstillinger, slettes alt, hvad den indeholder. I appen gør »Slet alle data« det samme."
+        ]
+      ],
+      [
+        "Ændringer",
+        [
+          "Hvis appen nogensinde behandler dine data anderledes, vil denne side sige det først, med en ny dato."
+        ]
+      ],
+      [
+        "Kontakt",
+        [
+          "Spørgsmål kan sendes pr. e-mail til {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

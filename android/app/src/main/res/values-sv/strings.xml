@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
+    <string name="connect_title">Ta emot drycker från %1$s?</string>
+    <string name="connect_text">%1$s vill registrera de här dryckerna i Schlabber. Appen kan bara skapa, ändra och radera sina egna poster och kan inte läsa något från Schlabber. Du kan koppla från den när som helst i Schlabber under Inställningar → Andra appar.</string>
+    <string name="connect_cancel">Avbryt</string>
+    <string name="connect_allow">Tillåt</string>
+</resources>

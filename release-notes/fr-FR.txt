@@ -1,0 +1,7 @@
+La première version de Schlabber pour Android :
+• Un chat qui se remplit avec tout ce que tu bois
+• Plus de 45 boissons avec leur vraie teneur en eau, tes propres boissons
+• Objectif quotidien d’après ton profil et ton année de naissance, qui évolue avec toi
+• Calendrier, jours d’affilée et animaux à collectionner
+• Rappels, Health Connect et échange avec d’autres apps
+• Pas d’autorisation Internet, pas de pub, pas de compte

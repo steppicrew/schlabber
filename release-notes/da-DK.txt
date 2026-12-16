@@ -1,0 +1,7 @@
+Den første version af Schlabber til Android:
+• En kat, der fyldes op med alt, hvad du drikker
+• Over 45 drikke med deres reelle vandindhold, dine egne drikke
+• Dagsmål ud fra din profil og dit fødselsår, vokser med dig
+• Kalender, dage i træk og dyr at samle på
+• Påmindelser, Health Connect og udveksling med andre apps
+• Ingen internettilladelse, ingen reklamer, ingen konto

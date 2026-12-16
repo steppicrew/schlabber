@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
+    <string name="connect_title">%1$sから飲み物を受け取る？</string>
+    <string name="connect_text">%1$sがこれらの飲み物をSchlabberに記録しようとしています。作成・変更・削除できるのは自分の記録だけで、Schlabberから何かを読み取ることはできません。接続はいつでもSchlabberの 設定 → ほかのアプリ で解除できます。</string>
+    <string name="connect_cancel">キャンセル</string>
+    <string name="connect_allow">許可</string>
+</resources>

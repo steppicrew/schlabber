@@ -1,0 +1,82 @@
+{
+  "label": "Hrvatski",
+  "labels": { "updated": "Zadnje ažurirano", "languages": "Jezici" },
+  "policy": {
+    "title": "Schlabber · Pravila o privatnosti",
+    "intro": [
+      "Schlabber je aplikacija za praćenje unosa tekućine s mačkom: upisuješ što piješ, a mačka se puni. Schlabber je izradio [zissis2019](https://github.com/zissis2019); aplikacija za Android temelji se na njemu. Ono što zabilježiš ostaje na tvom uređaju."
+    ],
+    "sections": [
+      [
+        "Aplikacija za Android: tvoji podaci nikad ne napuštaju uređaj",
+        [
+          "Aplikacija za Android nema dopuštenje za pristup internetu. To nije samo obećanje: sam Android sprječava aplikaciju da uspostavi bilo kakvu mrežnu vezu. Ne postoji poslužitelj koji bi mogao primiti tvoje podatke, niti ikakav kod za analitiku, praćenje, izvješća o rušenju ili oglašavanje."
+        ]
+      ],
+      [
+        "Što se sprema i gdje",
+        [
+          "Tvoj profil (ime, spol, godina i mjesec rođenja, visina, težina, aktivnost), tvoj dnevni cilj, tvoji unosi (piće, količina, vrijeme), tvoja vlastita pića, životinje i postavke spremaju se isključivo u privatnu pohranu aplikacije na tvom uređaju. Druge aplikacije ne mogu ih čitati. Androidova sigurnosna kopija u oblaku za aplikaciju je isključena, pa se ništa ne kopira u mrežnu sigurnosnu kopiju."
+        ]
+      ],
+      [
+        "Podaci iz drugih aplikacija i prema njima",
+        [
+          "Schlabber može razmjenjivati pića s drugim aplikacijama na tvom uređaju, na primjer s brojačem piva ili dnevnikom kao što je Kladde. Za to koristi ADX (App Data Exchange), koji radi samo na uređaju, bez ikakve mreže.",
+          [
+            "**Primanje:** druga aplikacija može upisivati pića u Schlabber tek nakon što je odobriš u Schlabberu; odobrenje je vezano uz tu aplikaciju i njezin certifikat za potpisivanje. Može dodavati, mijenjati i brisati samo vlastite unose i nikad ne može ništa čitati iz Schlabbera. Schlabber pamti koje su aplikacije odobrene, koja njihova pića odgovaraju kojem piću u Schlabberu i iz koje aplikacije potječe svaki unos. Aplikaciju možeš odspojiti bilo kada; ono što je poslala ostaje u Schlabberu.",
+            "**Slanje:** samo ako to uključiš za neku aplikaciju, Schlabber joj šalje tvoje unose: piće, vrijeme, količinu, hidratacijski učinak i, za unos koji je došao iz druge aplikacije, naziv paketa te aplikacije. Aplikacija primateljica mora najprije odobriti Schlabber. Isključivanjem se slanje zaustavlja; ono što je već stiglo ostaje ondje i podliježe pravilima o privatnosti te aplikacije."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Samo ako to uključiš i dopustiš u Health Connectu, Schlabber zapisuje tvoje unose kao „hidraciju” u Health Connect, Androidovu pohranu zdravstvenih podataka na tvom uređaju: za svaki unos njegovo vrijeme i količinu vode koju ti daje. Ako promijeniš ili izbrišeš unos, Schlabber ga promijeni ili izbriše i ondje. Unosi koji ti ne daju vodu (kao što je žestica) ne zapisuju se. Ako to isključiš, Schlabber više ništa ne zapisuje; ono što je već ondje ostaje dok to ne izbrišeš u Health Connectu. Schlabber traži samo dopuštenje za zapisivanje hidracije, ništa ne čita iz Health Connecta i ništa od toga ne dijeli. Druge aplikacije kojima u Health Connectu dopustiš čitanje hidracije mogu čitati te unose. Dopuštenje možeš u Health Connectu povući bilo kada i ondje izbrisati ono što je Schlabber zapisao. Upotreba informacija primljenih iz Health Connecta bit će u skladu s pravilima o dopuštenjima za Health Connect, uključujući zahtjeve za ograničenu upotrebu."
+        ]
+      ],
+      [
+        "Podsjetnici",
+        [
+          "Ako uključiš podsjetnike, aplikacija traži dopuštenje za prikazivanje obavijesti i zakazuje ih na tvom uređaju. I to se događa isključivo na tvom uređaju."
+        ]
+      ],
+      [
+        "Sigurnosna kopija",
+        [
+          "Samo kad to zatražiš, Schlabber zapisuje sve svoje podatke u jednu datoteku na mjesto koje odabereš; sam Schlabber je nikamo ne šalje. Datoteka nije šifrirana. Što se s njom događa nakon toga ovisi o tebi i o mjestu na koje je spremljena. Vraćanje čita samo datoteku koju odabereš."
+        ]
+      ],
+      [
+        "Web-verzija",
+        [
+          "Web-verzija (PWA) također sve čuva samo u pregledniku tvog uređaja. Iznimka su podsjetnici putem Web Pusha: za njih poslužitelj (na usluzi Netlify) za svaki uređaj čuva samo šifriranu push adresu, tvoju vremensku zonu, vremenski raspon podsjetnika i podatak je li današnji cilj postignut – bez pića, količina ili imena. Web-verziju štiti pristupni kod, za koji poslužitelj postavlja kolačić. Kao pružatelj hostinga, Netlify obrađuje tehnički nužne podatke o vezi, kao što je tvoja IP adresa."
+        ]
+      ],
+      [
+        "Nema dijeljenja",
+        [
+          "Tvoji se podaci nikad ni s kim ne dijele, pa ni s programerima. Aplikacija za Android ne sadrži kod trećih strana koji bi ih primao."
+        ]
+      ],
+      [
+        "Ti imaš kontrolu",
+        [
+          "Deinstaliranjem aplikacije ili brisanjem njezine pohrane u postavkama Androida briše se sve što sadrži. U aplikaciji isto čini „Izbriši sve podatke”."
+        ]
+      ],
+      [
+        "Promjene",
+        [
+          "Ako aplikacija ikad bude drukčije postupala s tvojim podacima, ova će stranica to najprije navesti, s novim datumom."
+        ]
+      ],
+      [
+        "Kontakt",
+        [
+          "Pitanja možeš poslati e-poštom na {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

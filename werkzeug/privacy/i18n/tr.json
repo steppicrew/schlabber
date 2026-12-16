@@ -1,0 +1,82 @@
+{
+  "label": "Türkçe",
+  "labels": { "updated": "Son güncelleme", "languages": "Diller" },
+  "policy": {
+    "title": "Schlabber · Gizlilik politikası",
+    "intro": [
+      "Schlabber, kedili bir sıvı tüketimi takip uygulamasıdır: ne içtiğini kaydedersin ve kedi dolar. Schlabber’ı [zissis2019](https://github.com/zissis2019) yarattı; Android uygulaması onun üzerine kuruludur. Kaydettiğin her şey cihazında kalır."
+    ],
+    "sections": [
+      [
+        "Android uygulaması: verilerin cihazından hiç çıkmaz",
+        [
+          "Android uygulamasının internet izni yoktur. Bu yalnızca bir söz değildir: Android’in kendisi uygulamanın herhangi bir ağ bağlantısı kurmasını engeller. Verilerini alabilecek bir sunucu yoktur; hiçbir türde analiz, takip, çökme raporlama ya da reklam kodu da yoktur."
+        ]
+      ],
+      [
+        "Ne, nerede saklanır",
+        [
+          "Profilin (ad, cinsiyet, doğum yılı ve ayı, boy, kilo, hareketlilik), günlük hedefin, kayıtların (içecek, miktar, saat), kendi içeceklerin, hayvanların ve ayarların yalnızca uygulamanın cihazındaki özel depolama alanında saklanır. Diğer uygulamalar bunları okuyamaz. Android bulut yedeklemesi uygulama için kapalıdır; bu nedenle hiçbir şey çevrimiçi bir yedeğe kopyalanmaz."
+        ]
+      ],
+      [
+        "Diğer uygulamalardan gelen ve onlara giden veriler",
+        [
+          "Schlabber, cihazındaki başka uygulamalarla, örneğin bir bira sayacı ya da Kladde gibi bir günlükle, içecek alışverişi yapabilir. Bunun için yalnızca cihaz üzerinde, hiçbir ağ olmadan çalışan ADX’i (App Data Exchange) kullanır.",
+          [
+            "**Alma:** başka bir uygulama Schlabber’a ancak sen onu Schlabber’da onayladıktan sonra içecek kaydedebilir; onay o uygulamaya ve onun imza sertifikasına bağlıdır. Yalnızca kendi kayıtlarını ekleyebilir, değiştirebilir ve silebilir; Schlabber’dan hiçbir zaman hiçbir şey okuyamaz. Schlabber hangi uygulamaları onayladığını, onların hangi içeceklerinin hangi Schlabber içeceğine karşılık geldiğini ve her kaydın hangi uygulamadan geldiğini hatırlar. Bir uygulamanın bağlantısını istediğin zaman kesebilirsin; gönderdikleri Schlabber’da kalır.",
+            "**Gönderme:** yalnızca bir uygulama için açarsan Schlabber ona kayıtlarını gönderir: içecek, saat, miktar, hidrasyon etkisi ve başka bir uygulamadan gelen bir kayıt için o uygulamanın paket adı. Alan uygulamanın önce Schlabber’ı onaylaması gerekir. Kapatmak göndermeyi durdurur; zaten ulaşmış olanlar orada kalır ve o uygulamanın gizlilik politikasına tabidir."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Yalnızca açarsan ve Health Connect’te izin verirsen, Schlabber kayıtlarını Android’in cihazındaki sağlık verisi deposu olan Health Connect’e “hidrasyon” olarak yazar: her kayıt için saatini ve sana sağladığı su miktarını. Bir kaydı değiştirir ya da silersen, Schlabber onu orada da değiştirir ya da siler. Sana su sağlamayan kayıtlar (sert içkiler gibi) yazılmaz. Kapatırsan Schlabber başka bir şey yazmaz; orada zaten bulunanlar, sen Health Connect’te silene kadar kalır. Schlabber yalnızca hidrasyon yazma izni ister, Health Connect’ten hiçbir şey okumaz ve hiçbir şeyi paylaşmaz. Health Connect’te hidrasyon okumasına izin verdiğin diğer uygulamalar bu kayıtları okuyabilir. İzni istediğin zaman Health Connect’te geri alabilir ve Schlabber’ın yazdıklarını orada silebilirsin. Health Connect’ten alınan bilgilerin kullanımı, Sınırlı Kullanım gereksinimleri dahil olmak üzere Health Connect İzinleri politikasına uygun olacaktır."
+        ]
+      ],
+      [
+        "Hatırlatıcılar",
+        [
+          "Hatırlatıcıları açarsan uygulama bildirim gösterme izni ister ve bildirimleri cihazında planlar. Bu da yalnızca cihazında gerçekleşir."
+        ]
+      ],
+      [
+        "Yedekleme",
+        [
+          "Yalnızca sen istediğinde Schlabber tüm verilerini seçtiğin yerdeki tek bir dosyaya yazar; Schlabber’ın kendisi onu hiçbir yere göndermez. Dosya şifreli değildir. Bundan sonra ona ne olacağı sana ve onu kaydettiğin yere bağlıdır. Geri yükleme yalnızca seçtiğin dosyayı okur."
+        ]
+      ],
+      [
+        "Web sürümü",
+        [
+          "Web sürümü (PWA) da her şeyi yalnızca cihazının tarayıcısında tutar. İstisnası Web Push üzerinden gelen hatırlatıcılardır: bunlar için sunucu (Netlify tarafından barındırılır) cihaz başına yalnızca şifreli bir push adresini, saat dilimini, hatırlatma aralığını ve bugünkü hedefe ulaşılıp ulaşılmadığını saklar – içecek, miktar ya da isim saklamaz. Web sürümünü bir erişim kodu korur; bunun için sunucu bir çerez yerleştirir. Barındırıcı olarak Netlify, IP adresin gibi teknik olarak gerekli bağlantı verilerini işler."
+        ]
+      ],
+      [
+        "Paylaşım yok",
+        [
+          "Verilerin geliştiriciler dahil hiç kimseyle paylaşılmaz. Android uygulaması verilerini alan herhangi bir üçüncü taraf kodu içermez."
+        ]
+      ],
+      [
+        "Kontrol sende",
+        [
+          "Uygulamayı kaldırmak ya da Android ayarlarından depolama alanını temizlemek, uygulamada bulunan her şeyi siler. Uygulamada “Tüm verileri sil” de aynısını yapar."
+        ]
+      ],
+      [
+        "Değişiklikler",
+        [
+          "Uygulama verilerini bir gün farklı şekilde işlerse, bu sayfa bunu önce yeni bir tarihle belirtecektir."
+        ]
+      ],
+      [
+        "İletişim",
+        [
+          "Sorular {{CONTACT_EMAIL}} adresine e-postayla gönderilebilir."
+        ]
+      ]
+    ]
+  }
+}

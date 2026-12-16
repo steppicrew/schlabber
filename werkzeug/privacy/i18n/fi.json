@@ -1,0 +1,82 @@
+{
+  "label": "Suomi",
+  "labels": { "updated": "Päivitetty", "languages": "Kielet" },
+  "policy": {
+    "title": "Schlabber · Tietosuojaseloste",
+    "intro": [
+      "Schlabber on kissan kanssa toimiva juomaseuranta: kirjaat, mitä juot, ja kissa täyttyy. Schlabberin loi [zissis2019](https://github.com/zissis2019); Android-sovellus perustuu siihen. Se, mitä kirjaat, pysyy laitteellasi."
+    ],
+    "sections": [
+      [
+        "Android-sovellus: tietosi eivät koskaan poistu laitteeltasi",
+        [
+          "Android-sovelluksella ei ole internet-oikeutta. Tämä ei ole pelkkä lupaus: Android itse estää sovellusta muodostamasta minkäänlaista verkkoyhteyttä. Ei ole palvelinta, joka voisi vastaanottaa tietojasi, eikä minkäänlaista analytiikka-, seuranta-, kaatumisraportointi- tai mainoskoodia."
+        ]
+      ],
+      [
+        "Mitä tallennetaan ja missä",
+        [
+          "Profiilisi (nimi, sukupuoli, syntymävuosi ja -kuukausi, pituus, paino, aktiivisuus), päivätavoitteesi, merkintäsi (juoma, määrä, aika), omat juomasi, eläimet ja asetukset tallennetaan vain sovelluksen yksityiseen tallennustilaan laitteellasi. Muut sovellukset eivät voi lukea niitä. Androidin pilvivarmuuskopiointi on poistettu käytöstä tältä sovellukselta, joten mitään ei kopioida verkkovarmuuskopioon."
+        ]
+      ],
+      [
+        "Tiedot muista sovelluksista ja muihin sovelluksiin",
+        [
+          "Schlabber voi vaihtaa juomatietoja muiden laitteellasi olevien sovellusten kanssa, kuten oluenlaskurin tai Kladden kaltaisen päiväkirjan. Se käyttää ADX:ää (App Data Exchange), joka toimii vain laitteella ilman verkkoa.",
+          [
+            "**Vastaanottaminen:** toinen sovellus voi kirjata juomia Schlabberiin vasta, kun olet hyväksynyt sen Schlabberissa; hyväksyntä on sidottu kyseiseen sovellukseen ja sen allekirjoitusvarmenteeseen. Se voi lisätä, muuttaa ja poistaa vain omia merkintöjään eikä voi koskaan lukea Schlabberista mitään. Schlabber muistaa, mitkä sovellukset olet hyväksynyt, mitkä niiden juomat vastaavat mitäkin Schlabberin juomaa ja mistä sovelluksesta kukin merkintä on peräisin. Voit katkaista yhteyden sovellukseen milloin tahansa; sen lähettämät tiedot säilyvät Schlabberissa.",
+            "**Lähettäminen:** vain jos otat sen käyttöön jollekin sovellukselle, Schlabber lähettää sille merkintäsi: juoman, ajan, määrän, nesteytysvaikutuksen ja, jos merkintä on peräisin toisesta sovelluksesta, kyseisen sovelluksen paketin nimen. Vastaanottavan sovelluksen on ensin hyväksyttävä Schlabber. Käytöstä poistaminen lopettaa lähettämisen; jo perille menneet tiedot jäävät sinne, ja niihin sovelletaan kyseisen sovelluksen tietosuojaselostetta."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Vain jos otat sen käyttöön ja sallit sen Health Connectissa, Schlabber kirjoittaa merkintäsi ”nesteytyksenä” Health Connectiin, joka on Androidin terveystietojen tallennuspaikka laitteellasi: kustakin merkinnästä sen ajan ja sen, kuinka paljon vettä se sinulle antaa. Jos muutat tai poistat merkinnän, Schlabber muuttaa tai poistaa sen myös sieltä. Merkintöjä, jotka eivät anna sinulle vettä (kuten väkevät alkoholijuomat), ei kirjoiteta. Jos poistat toiminnon käytöstä, Schlabber ei kirjoita enää mitään; jo kirjoitetut tiedot säilyvät, kunnes poistat ne Health Connectissa. Schlabber pyytää vain oikeutta kirjoittaa nesteytystietoja, ei lue Health Connectista mitään eikä jaa mitään niistä. Muut sovellukset, joille sallit nesteytystietojen lukemisen Health Connectissa, voivat lukea nämä merkinnät. Voit perua oikeuden Health Connectissa milloin tahansa ja poistaa siellä sen, mitä Schlabber on kirjoittanut. Health Connectista saatujen tietojen käytössä noudatetaan Health Connectin käyttöoikeuskäytäntöä, mukaan lukien rajoitetun käytön vaatimukset."
+        ]
+      ],
+      [
+        "Muistutukset",
+        [
+          "Jos otat muistutukset käyttöön, sovellus pyytää lupaa näyttää ilmoituksia ja ajastaa ne laitteellasi. Myös tämä tapahtuu vain laitteellasi."
+        ]
+      ],
+      [
+        "Varmuuskopio",
+        [
+          "Vain kun pyydät sitä, Schlabber kirjoittaa kaikki tietonsa yhteen tiedostoon valitsemaasi paikkaan; Schlabber itse ei lähetä sitä minnekään. Tiedostoa ei ole salattu. Se, mitä sille sen jälkeen tapahtuu, riippuu sinusta ja paikasta, johon tallensit sen. Palautus lukee vain valitsemasi tiedoston."
+        ]
+      ],
+      [
+        "Verkkoversio",
+        [
+          "Myös verkkoversio (PWA) säilyttää kaiken vain laitteesi selaimessa. Poikkeuksena ovat Web Push -muistutukset: niitä varten palvelin (palveluntarjoajana Netlify) säilyttää laitetta kohden vain salatun push-osoitteen, aikavyöhykkeesi, muistutusajan ja tiedon siitä, onko tämän päivän tavoite saavutettu – ei juomia, määriä eikä nimiä. Verkkoversiota suojaa pääsykoodi, jota varten palvelin asettaa evästeen. Palveluntarjoajana Netlify käsittelee teknisesti välttämättömiä yhteystietoja, kuten IP-osoitettasi."
+        ]
+      ],
+      [
+        "Ei tietojen jakamista",
+        [
+          "Tietojasi ei koskaan jaeta kenellekään, ei myöskään kehittäjille. Android-sovellus ei sisällä kolmannen osapuolen koodia, joka vastaanottaisi niitä."
+        ]
+      ],
+      [
+        "Sinä päätät",
+        [
+          "Sovelluksen poistaminen tai sen tallennustilan tyhjentäminen Androidin asetuksista poistaa kaiken, mitä siinä on. Sovelluksessa toiminto ”Poista kaikki tiedot” tekee saman."
+        ]
+      ],
+      [
+        "Muutokset",
+        [
+          "Jos sovellus joskus käsittelee tietojasi toisin, tällä sivulla kerrotaan siitä ensin, uuden päivämäärän kera."
+        ]
+      ],
+      [
+        "Yhteystiedot",
+        [
+          "Kysymyksiä voi lähettää sähköpostitse osoitteeseen {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

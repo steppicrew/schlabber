@@ -1,0 +1,82 @@
+{
+  "label": "Polski",
+  "labels": { "updated": "Ostatnia aktualizacja", "languages": "Języki" },
+  "policy": {
+    "title": "Schlabber · Polityka prywatności",
+    "intro": [
+      "Schlabber to aplikacja do śledzenia picia z kotem: zapisujesz, co pijesz, a kot się napełnia. Schlabbera stworzył [zissis2019](https://github.com/zissis2019); aplikacja na Androida na nim bazuje. To, co zapisujesz, zostaje na twoim urządzeniu."
+    ],
+    "sections": [
+      [
+        "Aplikacja na Androida: twoje dane nigdy nie opuszczają urządzenia",
+        [
+          "Aplikacja na Androida nie ma uprawnień do internetu. To nie tylko obietnica: sam Android uniemożliwia aplikacji nawiązanie jakiegokolwiek połączenia sieciowego. Nie ma serwera, który mógłby otrzymać twoje dane, i nie ma żadnego kodu analitycznego, śledzącego, raportującego awarie ani reklamowego."
+        ]
+      ],
+      [
+        "Co jest przechowywane i gdzie",
+        [
+          "Twój profil (imię, płeć, rok i miesiąc urodzenia, wzrost, waga, aktywność), cel dzienny, wpisy (napój, ilość, czas), własne napoje, zwierzaki i ustawienia są przechowywane wyłącznie w prywatnej pamięci aplikacji na twoim urządzeniu. Inne aplikacje nie mogą ich odczytać. Kopia zapasowa Androida w chmurze jest dla tej aplikacji wyłączona, więc nic nie trafia do kopii zapasowej online."
+        ]
+      ],
+      [
+        "Dane z innych aplikacji i do innych aplikacji",
+        [
+          "Schlabber może wymieniać napoje z innymi aplikacjami na twoim urządzeniu, np. z licznikiem piwa lub dziennikiem takim jak Kladde. Korzysta przy tym z ADX (App Data Exchange), który działa wyłącznie na urządzeniu, bez żadnej sieci.",
+          [
+            "**Odbieranie:** inna aplikacja może zapisywać napoje w Schlabberze dopiero po tym, jak zatwierdzisz ją w Schlabberze; zgoda jest powiązana z tą aplikacją i jej certyfikatem podpisu. Może ona dodawać, zmieniać i usuwać wyłącznie własne wpisy i nigdy nie może niczego odczytać ze Schlabbera. Schlabber zapamiętuje, które aplikacje zostały przez ciebie zatwierdzone, które z ich napojów odpowiadają którym napojom w Schlabberze oraz z której aplikacji pochodzi każdy wpis. Możesz w każdej chwili odłączyć aplikację; to, co wysłała, zostaje w Schlabberze.",
+            "**Wysyłanie:** tylko jeśli włączysz to dla danej aplikacji, Schlabber wysyła jej twoje wpisy: napój, czas, ilość, efekt nawodnienia oraz – w przypadku wpisu pochodzącego z innej aplikacji – nazwę pakietu tej aplikacji. Aplikacja odbierająca musi najpierw zatwierdzić Schlabbera. Wyłączenie zatrzymuje wysyłanie; to, co już dotarło, tam zostaje i podlega polityce prywatności tamtej aplikacji."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Tylko jeśli to włączysz i zezwolisz na to w Health Connect, Schlabber zapisuje twoje wpisy jako „nawodnienie” w Health Connect – magazynie danych o zdrowiu Androida na twoim urządzeniu: dla każdego wpisu jego czas i ilość wody, jaką ci dostarcza. Jeśli zmienisz lub usuniesz wpis, Schlabber zmieni go lub usunie również tam. Wpisy, które nie dostarczają wody (np. mocne alkohole), nie są zapisywane. Jeśli to wyłączysz, Schlabber nie zapisuje już niczego; to, co już tam jest, zostaje, dopóki nie usuniesz tego w Health Connect. Schlabber prosi tylko o uprawnienie do zapisu nawodnienia, niczego nie odczytuje z Health Connect i niczego nie udostępnia. Inne aplikacje, którym w Health Connect zezwolisz na odczyt nawodnienia, mogą odczytać te wpisy. W każdej chwili możesz cofnąć uprawnienie w Health Connect i usunąć tam to, co zapisał Schlabber. Wykorzystanie informacji otrzymanych z Health Connect będzie zgodne z zasadami dotyczącymi uprawnień Health Connect, w tym z wymogami ograniczonego wykorzystania (Limited Use)."
+        ]
+      ],
+      [
+        "Przypomnienia",
+        [
+          "Jeśli włączysz przypomnienia, aplikacja prosi o uprawnienie do wyświetlania powiadomień i planuje je na twoim urządzeniu. To również odbywa się wyłącznie na twoim urządzeniu."
+        ]
+      ],
+      [
+        "Kopia zapasowa",
+        [
+          "Tylko na twoje żądanie Schlabber zapisuje wszystkie swoje dane w jednym pliku w wybranym przez ciebie miejscu; sam Schlabber nigdzie go nie wysyła. Plik nie jest zaszyfrowany. To, co dzieje się z nim później, zależy od ciebie i od miejsca, w którym go zapisano. Przywracanie odczytuje wyłącznie wybrany przez ciebie plik."
+        ]
+      ],
+      [
+        "Wersja internetowa",
+        [
+          "Wersja internetowa (PWA) również przechowuje wszystko wyłącznie w przeglądarce na twoim urządzeniu. Wyjątkiem są przypomnienia przez Web Push: na ich potrzeby serwer (hostowany przez Netlify) przechowuje dla każdego urządzenia tylko zaszyfrowany adres push, twoją strefę czasową, przedział czasowy przypomnień i informację, czy dzisiejszy cel został osiągnięty – bez napojów, ilości ani imion. Wersję internetową chroni kod dostępu, dla którego serwer ustawia plik cookie. Jako dostawca hostingu Netlify przetwarza technicznie niezbędne dane połączenia, takie jak twój adres IP."
+        ]
+      ],
+      [
+        "Brak udostępniania",
+        [
+          "Twoje dane nigdy nie są nikomu udostępniane, także deweloperom. Aplikacja na Androida nie zawiera kodu stron trzecich, który by je otrzymywał."
+        ]
+      ],
+      [
+        "Masz kontrolę",
+        [
+          "Odinstalowanie aplikacji lub wyczyszczenie jej pamięci w ustawieniach Androida usuwa wszystko, co aplikacja przechowuje. W aplikacji to samo robi „Usuń wszystkie dane”."
+        ]
+      ],
+      [
+        "Zmiany",
+        [
+          "Jeśli aplikacja kiedykolwiek zacznie inaczej obchodzić się z twoimi danymi, ta strona najpierw o tym poinformuje, z nową datą."
+        ]
+      ],
+      [
+        "Kontakt",
+        [
+          "Pytania można wysyłać e-mailem na adres {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

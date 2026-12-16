@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
+    <string name="connect_title">Primati pića iz aplikacije %1$s?</string>
+    <string name="connect_text">%1$s želi upisivati ova pića u Schlabber. Može samo stvarati, mijenjati i brisati vlastite unose i ne može ništa čitati iz Schlabbera. Možeš je odspojiti bilo kada u Schlabberu pod Postavke → Druge aplikacije.</string>
+    <string name="connect_cancel">Odustani</string>
+    <string name="connect_allow">Dopusti</string>
+</resources>

@@ -1,0 +1,7 @@
+De eerste versie van Schlabber voor Android:
+• Een kat die zich vult met alles wat je drinkt
+• Meer dan 45 drankjes met hun echte watergehalte, eigen drankjes
+• Dagdoel op basis van je profiel en geboortejaar, groeit met je mee
+• Kalender, dagen op rij en dieren om te verzamelen
+• Herinneringen, Health Connect en uitwisseling met andere apps
+• Geen internettoestemming, geen reclame, geen account

@@ -1,0 +1,85 @@
+{
+  "label": "Español",
+  "labels": {
+    "updated": "Última actualización",
+    "languages": "Idiomas"
+  },
+  "policy": {
+    "title": "Schlabber · Política de privacidad",
+    "intro": [
+      "Schlabber es una app para registrar lo que bebes con un gato: anotas lo que bebes y el gato se llena. Schlabber fue creado por [zissis2019](https://github.com/zissis2019); la app para Android se basa en él. Lo que registras se queda en tu dispositivo."
+    ],
+    "sections": [
+      [
+        "App para Android: tus datos nunca salen de tu dispositivo",
+        [
+          "La app para Android no tiene permiso de acceso a internet. No es solo una promesa: el propio Android impide que la app establezca cualquier conexión de red. No existe ningún servidor que pueda recibir tus datos, ni código alguno de análisis, seguimiento, informes de errores o publicidad."
+        ]
+      ],
+      [
+        "Qué se guarda y dónde",
+        [
+          "Tu perfil (nombre, sexo, año y mes de nacimiento, altura, peso, actividad), tu objetivo diario, tus entradas (bebida, cantidad, hora), tus propias bebidas, tus animales y tus ajustes se guardan únicamente en el almacenamiento privado de la app en tu dispositivo. Otras apps no pueden leerlos. La copia de seguridad en la nube de Android está desactivada para la app, por lo que no se copia nada en ninguna copia de seguridad en línea."
+        ]
+      ],
+      [
+        "Datos de y hacia otras apps",
+        [
+          "Schlabber puede intercambiar bebidas con otras apps de tu dispositivo, como un contador de cervezas o un diario como Kladde. Para ello usa ADX (App Data Exchange), que funciona solo en el dispositivo, sin ninguna red.",
+          [
+            "**Recepción:** otra app solo puede registrar bebidas en Schlabber después de que la apruebes en Schlabber; la aprobación está vinculada a esa app y a su certificado de firma. Solo puede añadir, cambiar y borrar sus propias entradas y nunca puede leer nada de Schlabber. Schlabber recuerda qué apps has aprobado, qué bebidas de ellas corresponden a qué bebida de Schlabber y de qué app procede cada entrada. Puedes desconectar una app en cualquier momento; lo que haya enviado se queda en Schlabber.",
+            "**Envío:** solo si lo activas para una app, Schlabber le envía tus entradas: bebida, hora, cantidad, efecto hidratante y, en el caso de una entrada procedente de otra app, el nombre del paquete de esa app. La app receptora tiene que aprobar Schlabber primero. Al desactivarlo se deja de enviar; lo que ya haya llegado se queda allí y se rige por la política de privacidad de esa app."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Solo si lo activas y lo permites en Health Connect, Schlabber escribe tus entradas como «hidratación» en Health Connect, el almacén de datos de salud de Android en tu dispositivo: de cada entrada, su hora y la cantidad de agua que te aporta. Si cambias o borras una entrada, Schlabber también la cambia o la borra allí. Las entradas que no te aportan agua (como los destilados) no se escriben. Si lo desactivas, Schlabber no escribe nada más; lo que ya esté allí se queda hasta que lo borres en Health Connect. Schlabber solo pide permiso para escribir la hidratación, no lee nada de Health Connect y no comparte nada de ello. Otras apps a las que permitas leer la hidratación en Health Connect pueden leer estas entradas. Puedes retirar el permiso en Health Connect en cualquier momento y borrar allí lo que Schlabber haya escrito. El uso de la información recibida de Health Connect se ajustará a la política de permisos de Health Connect, incluidos los requisitos de uso limitado."
+        ]
+      ],
+      [
+        "Recordatorios",
+        [
+          "Si activas los recordatorios, la app pide permiso para mostrar notificaciones y las programa en tu dispositivo. Esto también ocurre solo en tu dispositivo."
+        ]
+      ],
+      [
+        "Copia de seguridad",
+        [
+          "Solo cuando tú lo pides, Schlabber escribe todos sus datos en un archivo en el lugar que elijas; Schlabber no lo envía a ningún sitio. El archivo no está cifrado. Lo que pase con él después depende de ti y del lugar donde lo hayas guardado. La restauración solo lee el archivo que elijas."
+        ]
+      ],
+      [
+        "Versión web",
+        [
+          "La versión web (PWA) también guarda todo únicamente en el navegador de tu dispositivo. La excepción son los recordatorios mediante Web Push: para ellos, el servidor (alojado en Netlify) guarda por cada dispositivo solo una dirección push cifrada, tu zona horaria, el intervalo de recordatorios y si se ha cumplido el objetivo de hoy; ni bebidas, ni cantidades, ni nombres. Un código de acceso protege la versión web, para lo cual el servidor establece una cookie. Como proveedor de alojamiento, Netlify trata los datos de conexión técnicamente necesarios, como tu dirección IP."
+        ]
+      ],
+      [
+        "Sin compartir datos",
+        [
+          "Tus datos nunca se comparten con nadie, tampoco con los desarrolladores. La app para Android no contiene código de terceros que los reciba."
+        ]
+      ],
+      [
+        "Tú tienes el control",
+        [
+          "Desinstalar la app o borrar su almacenamiento en los ajustes de Android elimina todo lo que contiene. En la app, «Borrar todos los datos» hace lo mismo."
+        ]
+      ],
+      [
+        "Cambios",
+        [
+          "Si la app llegara a tratar tus datos de otra manera, esta página lo indicará antes, con una nueva fecha."
+        ]
+      ],
+      [
+        "Contacto",
+        [
+          "Puedes enviar tus preguntas por correo electrónico a {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

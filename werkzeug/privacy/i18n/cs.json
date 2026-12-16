@@ -1,0 +1,82 @@
+{
+  "label": "Čeština",
+  "labels": { "updated": "Poslední aktualizace", "languages": "Jazyky" },
+  "policy": {
+    "title": "Schlabber · Zásady ochrany osobních údajů",
+    "intro": [
+      "Schlabber je aplikace pro sledování pitného režimu s kočičkou: zapisuješ, co piješ, a kočička se plní. Schlabber vytvořil [zissis2019](https://github.com/zissis2019); aplikace pro Android na něm staví. Co zaznamenáš, zůstává v tvém zařízení."
+    ],
+    "sections": [
+      [
+        "Aplikace pro Android: tvoje data nikdy neopustí zařízení",
+        [
+          "Aplikace pro Android nemá oprávnění k internetu. Není to jen slib: sám Android aplikaci brání navázat jakékoli síťové spojení. Neexistuje žádný server, který by mohl tvoje data přijmout, a není tu žádný analytický, sledovací, reklamní kód ani kód pro hlášení pádů."
+        ]
+      ],
+      [
+        "Co se ukládá a kde",
+        [
+          "Tvůj profil (jméno, pohlaví, rok a měsíc narození, výška, váha, aktivita), denní cíl, záznamy (nápoj, množství, čas), vlastní nápoje, zvířátka a nastavení se ukládají výhradně do soukromého úložiště aplikace v tvém zařízení. Jiné aplikace je nemohou číst. Cloudové zálohování Androidu je pro aplikaci vypnuté, takže se nic nekopíruje do online zálohy."
+        ]
+      ],
+      [
+        "Data z jiných aplikací a do nich",
+        [
+          "Schlabber může vyměňovat nápoje s jinými aplikacemi v tvém zařízení, například s počítadlem piv nebo s deníkem jako Kladde. Používá k tomu ADX (App Data Exchange), které funguje jen v zařízení, bez jakékoli sítě.",
+          [
+            "**Přijímání:** jiná aplikace může zapisovat nápoje do Schlabberu teprve poté, co ji ve Schlabberu schválíš; schválení je vázané na tuto aplikaci a její podpisový certifikát. Může přidávat, měnit a mazat jen své vlastní záznamy a nikdy nemůže nic číst ze Schlabberu. Schlabber si pamatuje, které aplikace máš schválené, které jejich nápoje odpovídají kterému nápoji ve Schlabberu a ze které aplikace pochází každý záznam. Aplikaci můžeš kdykoli odpojit; co poslala, ve Schlabberu zůstane.",
+            "**Odesílání:** jen pokud to pro danou aplikaci zapneš, posílá jí Schlabber tvoje záznamy: nápoj, čas, množství, hydratační účinek a u záznamu, který přišel z jiné aplikace, název balíčku této aplikace. Přijímající aplikace musí Schlabber nejprve schválit. Vypnutím se odesílání zastaví; co už dorazilo, tam zůstává a řídí se zásadami ochrany osobních údajů té aplikace."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Jen pokud to zapneš a povolíš v Health Connect, zapisuje Schlabber tvoje záznamy jako „hydrataci“ do Health Connect, úložiště zdravotních dat Androidu ve tvém zařízení: u každého záznamu jeho čas a množství vody, které ti dodá. Pokud záznam změníš nebo smažeš, Schlabber ho změní nebo smaže i tam. Záznamy, které ti žádnou vodu nedodají (například destiláty), se nezapisují. Když to vypneš, Schlabber už nic dalšího nezapisuje; co už tam je, zůstane, dokud to v Health Connect nesmažeš. Schlabber žádá jen o oprávnění zapisovat hydrataci, z Health Connect nic nečte a nic z toho nesdílí. Jiné aplikace, kterým v Health Connect povolíš číst hydrataci, mohou tyto záznamy číst. Oprávnění můžeš v Health Connect kdykoli odvolat a smazat tam, co Schlabber zapsal. Použití informací získaných z Health Connect se bude řídit zásadami oprávnění Health Connect, včetně požadavků na omezené použití (Limited Use)."
+        ]
+      ],
+      [
+        "Připomínky",
+        [
+          "Pokud zapneš připomínky, aplikace požádá o oprávnění zobrazovat oznámení a naplánuje je ve tvém zařízení. I to probíhá jen ve tvém zařízení."
+        ]
+      ],
+      [
+        "Záloha",
+        [
+          "Jen když o to požádáš, zapíše Schlabber všechna svá data do jednoho souboru na místo, které vybereš; sám Schlabber ho nikam neposílá. Soubor není šifrovaný. Co se s ním stane potom, záleží na tobě a na místě, kam ho uložíš. Obnovení čte jen soubor, který vybereš."
+        ]
+      ],
+      [
+        "Webová verze",
+        [
+          "Webová verze (PWA) rovněž uchovává vše jen v prohlížeči tvého zařízení. Výjimkou jsou připomínky přes Web Push: pro ně server (hostovaný u Netlify) uchovává pro každé zařízení jen šifrovanou push adresu, tvé časové pásmo, časové okno připomínek a informaci, zda je dnešní cíl splněný – žádné nápoje, množství ani jména. Webovou verzi chrání přístupový kód, pro který server nastavuje cookie. Jako poskytovatel hostingu zpracovává Netlify technicky nezbytné údaje o připojení, například tvou IP adresu."
+        ]
+      ],
+      [
+        "Žádné sdílení",
+        [
+          "Tvoje data se nikdy s nikým nesdílejí, ani s vývojáři. Aplikace pro Android neobsahuje žádný kód třetích stran, který by je dostával."
+        ]
+      ],
+      [
+        "Vše máš pod kontrolou",
+        [
+          "Odinstalováním aplikace nebo vymazáním jejího úložiště v nastavení Androidu se smaže vše, co uchovává. V aplikaci totéž udělá „Smazat všechna data“."
+        ]
+      ],
+      [
+        "Změny",
+        [
+          "Pokud by aplikace někdy začala s tvými daty nakládat jinak, tato stránka to nejprve uvede, s novým datem."
+        ]
+      ],
+      [
+        "Kontakt",
+        [
+          "Dotazy můžeš poslat e-mailem na {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "label": "Magyar",
+  "labels": { "updated": "Utolsó frissítés", "languages": "Nyelvek" },
+  "policy": {
+    "title": "Schlabber · Adatvédelmi tájékoztató",
+    "intro": [
+      "A Schlabber egy cicás ivásnapló: rögzíted, mit iszol, és a cica megtelik. A Schlabbert [zissis2019](https://github.com/zissis2019) alkotta meg; az Android-alkalmazás erre épül. Amit rögzítesz, az az eszközödön marad."
+    ],
+    "sections": [
+      [
+        "Android-alkalmazás: az adataid soha nem hagyják el az eszközödet",
+        [
+          "Az Android-alkalmazásnak nincs internetengedélye. Ez nem csupán ígéret: maga az Android akadályozza meg, hogy az alkalmazás bármilyen hálózati kapcsolatot létesítsen. Nincs olyan szerver, amely megkaphatná az adataidat, és semmilyen analitikai, követő, hibajelentő vagy reklámkód nincs benne."
+        ]
+      ],
+      [
+        "Mit és hol tárolunk",
+        [
+          "A profilod (név, nem, születési év és hónap, magasság, testsúly, aktivitás), a napi célod, a bejegyzéseid (ital, mennyiség, időpont), a saját italaid, az állatok és a beállítások kizárólag az alkalmazás privát tárhelyén, az eszközödön tárolódnak. Más alkalmazások nem tudják olvasni őket. Az Android felhőalapú biztonsági mentése ki van kapcsolva az alkalmazásnál, így semmi nem kerül online mentésbe."
+        ]
+      ],
+      [
+        "Adatok más alkalmazásokból és más alkalmazásoknak",
+        [
+          "A Schlabber italadatokat cserélhet az eszközödön lévő más alkalmazásokkal, például egy sörszámlálóval vagy egy naplóval, mint a Kladde. Ehhez az ADX-et (App Data Exchange) használja, amely kizárólag az eszközön, hálózat nélkül működik.",
+          [
+            "**Fogadás:** egy másik alkalmazás csak azután rögzíthet italokat a Schlabberben, hogy a Schlabberben jóváhagytad; a jóváhagyás az adott alkalmazáshoz és annak aláíró tanúsítványához kötődik. Csak a saját bejegyzéseit hozhatja létre, módosíthatja és törölheti, és soha semmit nem olvashat ki a Schlabberből. A Schlabber megjegyzi, mely alkalmazásokat hagytad jóvá, azok mely italai mely Schlabber-italnak felelnek meg, és melyik bejegyzés melyik alkalmazásból származik. Bármikor leválaszthatsz egy alkalmazást; amit addig küldött, az a Schlabberben marad.",
+            "**Küldés:** csak ha egy alkalmazásnál bekapcsolod, a Schlabber elküldi neki a bejegyzéseidet: az italt, az időpontot, a mennyiséget, a hidratáló hatást, valamint egy másik alkalmazásból származó bejegyzésnél annak az alkalmazásnak a csomagnevét. A fogadó alkalmazásnak előbb jóvá kell hagynia a Schlabbert. A kikapcsolás leállítja a küldést; ami már megérkezett, ott marad, és arra az adott alkalmazás adatvédelmi tájékoztatója vonatkozik."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Csak ha bekapcsolod és a Health Connectben engedélyezed, a Schlabber „hidratálás” adatként írja a bejegyzéseidet a Health Connectbe, az Android eszközödön lévő egészségügyi adattárába: minden bejegyzésnél annak időpontját és azt, mennyi vizet ad neked. Ha módosítasz vagy törölsz egy bejegyzést, a Schlabber ott is módosítja vagy törli. Azokat a bejegyzéseket, amelyek nem adnak vizet (például a tömény italokat), nem írja be. Ha kikapcsolod, a Schlabber nem ír be többet; ami már ott van, az megmarad, amíg a Health Connectben nem törlöd. A Schlabber csak a hidratálás írására kér engedélyt, semmit nem olvas a Health Connectből, és semmit nem oszt meg belőle. Azok a más alkalmazások, amelyeknek a Health Connectben engedélyezed a hidratálás olvasását, olvashatják ezeket a bejegyzéseket. Az engedélyt bármikor visszavonhatod a Health Connectben, és ott törölheted, amit a Schlabber beírt. A Health Connectből kapott információk felhasználása megfelel a Health Connect engedélyekre vonatkozó irányelveinek, beleértve a korlátozott felhasználásra vonatkozó követelményeket is."
+        ]
+      ],
+      [
+        "Emlékeztetők",
+        [
+          "Ha bekapcsolod az emlékeztetőket, az alkalmazás engedélyt kér értesítések megjelenítésére, és az eszközödön ütemezi őket. Ez is kizárólag az eszközödön történik."
+        ]
+      ],
+      [
+        "Biztonsági mentés",
+        [
+          "Csak ha kéred, a Schlabber az összes adatát egyetlen fájlba írja az általad választott helyre; maga a Schlabber nem küldi el sehová. A fájl nincs titkosítva. Hogy ezután mi történik vele, az rajtad és azon a helyen múlik, ahová mentetted. A visszaállítás csak az általad kiválasztott fájlt olvassa be."
+        ]
+      ],
+      [
+        "Webes változat",
+        [
+          "A webes változat (PWA) szintén mindent csak az eszközöd böngészőjében tárol. Kivételt képeznek a Web Push emlékeztetők: ezekhez a szerver (tárhelyszolgáltató: Netlify) eszközönként csak egy titkosított push-címet, az időzónádat, az emlékeztetési időablakot és azt tárolja, hogy a mai cél teljesült-e – italokat, mennyiségeket és neveket nem. A webes változatot hozzáférési kód védi, amelyhez a szerver sütit állít be. Tárhelyszolgáltatóként a Netlify kezeli a technikailag szükséges kapcsolati adatokat, például az IP-címedet."
+        ]
+      ],
+      [
+        "Nincs adatmegosztás",
+        [
+          "Az adataidat soha senkivel nem osztjuk meg, a fejlesztőkkel sem. Az Android-alkalmazás nem tartalmaz olyan harmadik féltől származó kódot, amely megkapná őket."
+        ]
+      ],
+      [
+        "Te rendelkezel az adataiddal",
+        [
+          "Az alkalmazás eltávolítása vagy tárhelyének törlése az Android beállításaiban mindent töröl, amit tárol. Az alkalmazásban a „Minden adat törlése” ugyanezt teszi."
+        ]
+      ],
+      [
+        "Változások",
+        [
+          "Ha az alkalmazás valaha másként kezelné az adataidat, ez az oldal előbb közölni fogja, új dátummal."
+        ]
+      ],
+      [
+        "Kapcsolat",
+        [
+          "Kérdéseidet e-mailben küldheted el ide: {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "label": "Română",
+  "labels": { "updated": "Ultima actualizare", "languages": "Limbi" },
+  "policy": {
+    "title": "Schlabber · Politica de confidențialitate",
+    "intro": [
+      "Schlabber este o aplicație de urmărire a consumului de lichide, cu o pisică: înregistrezi ce bei, iar pisica se umple. Schlabber a fost creat de [zissis2019](https://github.com/zissis2019); aplicația Android se bazează pe el. Ce înregistrezi rămâne pe dispozitivul tău."
+    ],
+    "sections": [
+      [
+        "Aplicația Android: datele tale nu părăsesc niciodată dispozitivul",
+        [
+          "Aplicația Android nu are permisiune de internet. Aceasta nu este doar o promisiune: Android însuși împiedică aplicația să stabilească orice conexiune la rețea. Nu există niciun server care ar putea primi datele tale și niciun cod de analiză, urmărire, raportare a erorilor sau publicitate de niciun fel."
+        ]
+      ],
+      [
+        "Ce se stochează și unde",
+        [
+          "Profilul tău (nume, sex, anul și luna nașterii, înălțime, greutate, activitate), ținta zilnică, intrările tale (băutură, cantitate, oră), băuturile proprii, animalele și setările sunt stocate exclusiv în spațiul de stocare privat al aplicației pe dispozitivul tău. Alte aplicații nu le pot citi. Backupul în cloud al Android este dezactivat pentru aplicație, astfel încât nimic nu este copiat într-un backup online."
+        ]
+      ],
+      [
+        "Date de la și către alte aplicații",
+        [
+          "Schlabber poate face schimb de băuturi cu alte aplicații de pe dispozitivul tău, de exemplu un contor de bere sau un jurnal precum Kladde. Folosește ADX (App Data Exchange), care funcționează doar pe dispozitiv, fără nicio rețea.",
+          [
+            "**Primire:** o altă aplicație poate înregistra băuturi în Schlabber numai după ce o aprobi în Schlabber; aprobarea este legată de acea aplicație și de certificatul ei de semnare. Ea poate adăuga, modifica și șterge doar propriile intrări și nu poate citi niciodată nimic din Schlabber. Schlabber reține ce aplicații ai aprobat, căror băuturi Schlabber le corespund băuturile lor și din ce aplicație provine fiecare intrare. Poți deconecta o aplicație oricând; ce a trimis rămâne în Schlabber.",
+            "**Trimitere:** numai dacă activezi această funcție pentru o aplicație, Schlabber îi trimite intrările tale: băutura, ora, cantitatea, efectul de hidratare și, pentru o intrare care a venit de la o altă aplicație, numele pachetului acelei aplicații. Aplicația destinatară trebuie mai întâi să aprobe Schlabber. Dezactivarea oprește trimiterea; ce a ajuns deja rămâne acolo și intră sub incidența politicii de confidențialitate a acelei aplicații."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Numai dacă activezi această funcție și o permiți în Health Connect, Schlabber îți scrie intrările ca „Hidratare” în Health Connect, spațiul de stocare al Android pentru date de sănătate de pe dispozitivul tău: pentru fiecare intrare, ora și cantitatea de apă pe care ți-o aduce. Dacă modifici sau ștergi o intrare, Schlabber o modifică sau o șterge și acolo. Intrările care nu îți aduc apă (de exemplu tăriile) nu sunt scrise. Dacă dezactivezi funcția, Schlabber nu mai scrie nimic; ce există deja acolo rămâne până când îl ștergi în Health Connect. Schlabber cere doar permisiunea de a scrie hidratarea, nu citește nimic din Health Connect și nu partajează nimic din acestea. Alte aplicații cărora le permiți în Health Connect să citească hidratarea pot citi aceste intrări. Poți retrage permisiunea în Health Connect oricând și poți șterge acolo ce a scris Schlabber. Utilizarea informațiilor primite de la Health Connect va respecta Politica privind permisiunile Health Connect, inclusiv cerințele de utilizare limitată."
+        ]
+      ],
+      [
+        "Mementouri",
+        [
+          "Dacă activezi mementourile, aplicația cere permisiunea de a afișa notificări și le programează pe dispozitivul tău. Și aceasta se întâmplă exclusiv pe dispozitivul tău."
+        ]
+      ],
+      [
+        "Copie de siguranță",
+        [
+          "Numai la cererea ta, Schlabber scrie toate datele sale într-un singur fișier, în locul pe care îl alegi; Schlabber însuși nu îl trimite nicăieri. Fișierul nu este criptat. Ce se întâmplă cu el după aceea depinde de tine și de locul în care l-ai salvat. Restaurarea citește doar fișierul pe care îl alegi."
+        ]
+      ],
+      [
+        "Versiunea web",
+        [
+          "Versiunea web (PWA) păstrează, de asemenea, totul exclusiv în browserul dispozitivului tău. Excepția o constituie mementourile prin Web Push: pentru acestea, serverul (găzduit de Netlify) păstrează pentru fiecare dispozitiv doar o adresă push criptată, fusul tău orar, intervalul mementourilor și dacă ținta de azi a fost atinsă – fără băuturi, cantități sau nume. Versiunea web este protejată de un cod de acces, pentru care serverul setează un cookie. În calitate de furnizor de găzduire, Netlify prelucrează datele de conexiune necesare din punct de vedere tehnic, cum ar fi adresa ta IP."
+        ]
+      ],
+      [
+        "Nicio partajare",
+        [
+          "Datele tale nu sunt niciodată partajate cu nimeni, nici măcar cu dezvoltatorii. Aplicația Android nu conține cod terț care să le primească."
+        ]
+      ],
+      [
+        "Tu deții controlul",
+        [
+          "Dezinstalarea aplicației sau ștergerea spațiului ei de stocare din setările Android șterge tot ce conține. În aplicație, „Șterge toate datele” face același lucru."
+        ]
+      ],
+      [
+        "Modificări",
+        [
+          "Dacă aplicația va gestiona vreodată datele tale altfel, această pagină va spune acest lucru mai întâi, cu o dată nouă."
+        ]
+      ],
+      [
+        "Contact",
+        [
+          "Întrebările pot fi trimise prin e-mail la {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

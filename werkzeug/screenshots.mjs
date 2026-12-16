@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Play Store screenshots, German and English, 1080x1920 (9:16, what Play wants for phones).
+// Play Store screenshots in every language of src/i18n/langs.ts, 1080x1920 (9:16, what Play wants for phones).
 //
 //   node werkzeug/screenshots.mjs                  # build, then all scenes in both languages
 //   node werkzeug/screenshots.mjs --scene 04-history --lang en
 //   node werkzeug/screenshots.mjs --no-build       # reuse dist/
 //
-// Output: store-listing/screenshots/<de-DE|en-US>/NN-name.png
+// Output: store-listing/screenshots/<play tag>/NN-name.png
 //
 // Each scene seeds localStorage before the first paint (no click choreography for the data) and
 // moves the page's clock to a staged late afternoon, so the day's entries and the calendar agree.
@@ -21,7 +21,12 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4321;
 const BASE = `http://127.0.0.1:${PORT}/`;
 const W = 1080, H = 1920, SCALE = 3;
-const LANGS = [{ code: 'de', play: 'de-DE' }, { code: 'en', play: 'en-US' }];
+const { LANG_LIST: LANGS } = await import(join(root, 'src/i18n/langs.ts'));
+/** The first name shown in a language's shots (store-listing/<play>/extra.json). */
+const nameFor = (code) => {
+  const l = LANGS.find((x) => x.code === code);
+  return JSON.parse(readFileSync(join(root, 'store-listing', l.play, 'extra.json'), 'utf8')).name;
+};
 
 const arg = (name) => { const i = process.argv.indexOf(`--${name}`); return i === -1 ? null : process.argv[i + 1]; };
 const onlyScenes = arg('scene') ? new Set(arg('scene').split(',')) : null;
@@ -73,7 +78,7 @@ function seed({ lang, today, goal = 2300 }) {
   const start = keyOf(new Date(now - 60 * 864e5));
   return {
     v: 2,
-    profile: { name: lang === 'de' ? 'Lena' : 'Emily', sex: 'w', born: 1994, bornMonth: 5, height: 170, weight: 64, activity: 1 },
+    profile: { name: nameFor(lang), sex: 'w', born: 1994, bornMonth: 5, height: 170, weight: 64, activity: 1 },
     goals: [{ from: start, ml: goal }],
     entries,
     animals: { unlocked: ['katze'], active: 'katze', granted: 1000 },   // granted: no gift waiting on the home screen
@@ -107,7 +112,7 @@ const SCENES = [
     async after(page, lang) {
       const next = () => page.locator('.ob .foot .btn:not(.ghost)').click();
       await next();
-      await page.fill('#ob-name', lang === 'de' ? 'Lena' : 'Emily');
+      await page.fill('#ob-name', nameFor(lang));
       await next();
       await page.locator('.choice button').first().click();
       for (let i = 0; i < 5; i++) { await next(); await page.waitForTimeout(150); }
@@ -137,7 +142,7 @@ for (const lang of LANGS) {
     if (onlyScenes && !onlyScenes.has(scene.file)) continue;
     const context = await browser.newContext({
       viewport: { width: W / SCALE, height: H / SCALE }, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true,
-      locale: lang.code, colorScheme: scene.dark ? 'dark' : 'light', serviceWorkers: 'block',
+      locale: lang.tag, colorScheme: scene.dark ? 'dark' : 'light', serviceWorkers: 'block',
     });
     const page = await context.newPage();
     // the staged clock: only "now" moves, timers run normally

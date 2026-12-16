@@ -3,14 +3,15 @@ import { Fragment, useRef, useState, type JSX } from 'react';
 import clsx from 'clsx';
 import { CATEGORIES, COLORS, MILK_OPTIONS, SHAPES, SHAPE_NAMES, alcoholPct, type MilkId, type Shape } from '../data.ts';
 import * as st from '../store.ts';
-import { dec, t, time as fmtTime } from '../i18n/index.ts';
+import { dec, t } from '../i18n/index.ts';
 import { fmt, ml, pctTxt, signed, th } from '../lib/format.ts';
 import { DrinkIcon } from '../components/common.tsx';
 import { closeSheet, openSheet, toast } from '../ui.ts';
 import { SheetHead, afterAdd, dateLabel } from './common.tsx';
 import { openReward } from './reward.tsx';
 
-const timeOf = (ts: number): string => fmtTime(new Date(ts));
+/** HH:MM for <input type="time">, which takes only that form (a locale's "17.40" or "5:40 PM" leaves it empty). */
+const timeOf = (ts: number): string => { const d = new Date(ts); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
 /* ================================================================== add / edit entry */
 interface AddProps { drink: st.Drink | FallbackDrink; day: string | null; entry: st.Entry | null }

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
+    <string name="connect_title">Fogadsz italokat innen: %1$s?</string>
+    <string name="connect_text">%1$s szeretné rögzíteni ezeket az italokat a Schlabberben. Csak a saját bejegyzéseit hozhatja létre, módosíthatja és törölheti, és semmit nem olvashat ki a Schlabberből. Bármikor leválaszthatod a Schlabberben: Beállítások → Más alkalmazások.</string>
+    <string name="connect_cancel">Mégse</string>
+    <string name="connect_allow">Engedélyezés</string>
+</resources>

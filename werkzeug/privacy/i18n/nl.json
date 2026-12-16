@@ -1,0 +1,82 @@
+{
+  "label": "Nederlands",
+  "labels": { "updated": "Laatst bijgewerkt", "languages": "Talen" },
+  "policy": {
+    "title": "Schlabber · Privacybeleid",
+    "intro": [
+      "Schlabber is een drinktracker met een kat: je houdt bij wat je drinkt en de kat vult zich. Schlabber is gemaakt door [zissis2019](https://github.com/zissis2019); de Android-app bouwt erop voort. Wat je vastlegt, blijft op je apparaat."
+    ],
+    "sections": [
+      [
+        "Android-app: je gegevens verlaten nooit je apparaat",
+        [
+          "De Android-app heeft geen internettoestemming. Dat is niet alleen een belofte: Android zelf voorkomt dat de app een netwerkverbinding maakt. Er is geen server die je gegevens zou kunnen ontvangen, en er is geen code voor analyse, tracking, crashrapportage of reclame van welke aard dan ook."
+        ]
+      ],
+      [
+        "Wat wordt opgeslagen, en waar",
+        [
+          "Je profiel (naam, geslacht, geboortejaar en -maand, lengte, gewicht, activiteit), je dagdoel, je invoeren (drankje, hoeveelheid, tijdstip), je eigen drankjes, dieren en instellingen worden alleen opgeslagen in de privéopslag van de app op je apparaat. Andere apps kunnen die niet lezen. De Android-cloudback-up is voor de app uitgeschakeld, dus er wordt niets naar een online back-up gekopieerd."
+        ]
+      ],
+      [
+        "Gegevens van en naar andere apps",
+        [
+          "Schlabber kan drankjes uitwisselen met andere apps op je apparaat, zoals een bierteller of een dagboek als Kladde. Daarvoor gebruikt het ADX (App Data Exchange), dat alleen op het apparaat werkt, zonder enig netwerk.",
+          [
+            "**Ontvangen:** een andere app kan pas drankjes in Schlabber invoeren nadat je die app in Schlabber hebt goedgekeurd; de goedkeuring is gekoppeld aan die app en haar ondertekeningscertificaat. Ze kan alleen haar eigen invoeren toevoegen, wijzigen en verwijderen en kan nooit iets uit Schlabber lezen. Schlabber onthoudt welke apps je hebt goedgekeurd, welke van hun drankjes bij welk Schlabber-drankje horen, en van welke app elke invoer afkomstig is. Je kunt een app op elk moment loskoppelen; wat ze heeft verstuurd, blijft in Schlabber.",
+            "**Versturen:** alleen als je het voor een app aanzet, stuurt Schlabber die app je invoeren: drankje, tijdstip, hoeveelheid, hydratatie-effect en, bij een invoer die van een andere app afkomstig is, de pakketnaam van die app. De ontvangende app moet Schlabber eerst goedkeuren. Uitzetten stopt het versturen; wat al is aangekomen, blijft daar en valt onder het privacybeleid van die app."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Alleen als je het aanzet en in Health Connect toestaat, schrijft Schlabber je invoeren als ‘hydratatie’ naar Health Connect, de opslag van Android voor gezondheidsgegevens op je apparaat: per invoer het tijdstip en de hoeveelheid water die het je oplevert. Als je een invoer wijzigt of verwijdert, wijzigt of verwijdert Schlabber die daar ook. Invoeren die je geen water opleveren (zoals sterke drank) worden niet geschreven. Als je het uitzet, schrijft Schlabber niets meer; wat er al staat, blijft tot je het in Health Connect verwijdert. Schlabber vraagt alleen toestemming om hydratatie te schrijven, leest niets uit Health Connect en deelt daar niets van. Andere apps die je in Health Connect toestaat hydratatie te lezen, kunnen deze invoeren lezen. Je kunt de toestemming op elk moment in Health Connect intrekken en daar verwijderen wat Schlabber heeft geschreven. Het gebruik van informatie die van Health Connect wordt ontvangen, voldoet aan het toestemmingsbeleid van Health Connect (Health Connect Permissions policy), inclusief de vereisten voor beperkt gebruik (Limited Use)."
+        ]
+      ],
+      [
+        "Herinneringen",
+        [
+          "Als je herinneringen aanzet, vraagt de app toestemming om meldingen te tonen en plant ze op je apparaat. Ook dit gebeurt alleen op je apparaat."
+        ]
+      ],
+      [
+        "Back-up",
+        [
+          "Alleen als je erom vraagt, schrijft Schlabber al zijn gegevens naar één bestand op de plek die je kiest; Schlabber zelf stuurt het nergens heen. Het bestand is niet versleuteld. Wat er daarna mee gebeurt, ligt bij jou en bij de plek waar je het hebt opgeslagen. Bij het herstellen wordt alleen het bestand gelezen dat je kiest."
+        ]
+      ],
+      [
+        "Webversie",
+        [
+          "De webversie (PWA) bewaart eveneens alles alleen in de browser van je apparaat. De uitzondering zijn herinneringen via Web Push: daarvoor bewaart de server (gehost door Netlify) per apparaat alleen een versleuteld pushadres, je tijdzone, het herinneringsvenster en of het doel van vandaag is gehaald – geen drankjes, hoeveelheden of namen. Een toegangscode beschermt de webversie; daarvoor plaatst de server een cookie. Als host verwerkt Netlify technisch noodzakelijke verbindingsgegevens, zoals je IP-adres."
+        ]
+      ],
+      [
+        "Geen delen",
+        [
+          "Je gegevens worden nooit met iemand gedeeld, ook niet met de ontwikkelaars. De Android-app bevat geen code van derden die ze ontvangt."
+        ]
+      ],
+      [
+        "Jij houdt de controle",
+        [
+          "Als je de app verwijdert of de opslag ervan wist in de Android-instellingen, wordt alles verwijderd wat de app bewaart. In de app doet ‘Alle gegevens wissen’ hetzelfde."
+        ]
+      ],
+      [
+        "Wijzigingen",
+        [
+          "Als de app ooit anders met je gegevens omgaat, staat dat eerst op deze pagina, met een nieuwe datum."
+        ]
+      ],
+      [
+        "Contact",
+        [
+          "Vragen kun je per e-mail sturen naar {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

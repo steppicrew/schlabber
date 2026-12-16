@@ -1,0 +1,7 @@
+Prva verzija Schlabbera za Android:
+• Mačka koja se puni svime što popiješ
+• Više od 45 pića sa stvarnim udjelom vode, tvoja vlastita pića
+• Dnevni cilj prema profilu i godini rođenja, raste s tobom
+• Kalendar, dani zaredom i životinje za skupljanje
+• Podsjetnici, Health Connect i razmjena s drugim aplikacijama
+• Bez dopuštenja za internet, bez oglasa, bez računa

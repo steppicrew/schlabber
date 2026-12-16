@@ -1,0 +1,85 @@
+{
+  "label": "Français",
+  "labels": {
+    "updated": "Dernière mise à jour",
+    "languages": "Langues"
+  },
+  "policy": {
+    "title": "Schlabber · Politique de confidentialité",
+    "intro": [
+      "Schlabber est une application de suivi de l’hydratation avec un chat : tu notes ce que tu bois et le chat se remplit. Schlabber a été créé par [zissis2019](https://github.com/zissis2019) ; l’application Android s’appuie dessus. Ce que tu enregistres reste sur ton appareil."
+    ],
+    "sections": [
+      [
+        "Application Android : tes données ne quittent jamais ton appareil",
+        [
+          "L’application Android n’a pas d’autorisation d’accès à Internet. Ce n’est pas une simple promesse : Android empêche lui-même l’application d’établir toute connexion réseau. Il n’existe aucun serveur susceptible de recevoir tes données, ni aucun code d’analyse, de pistage, de rapport de plantage ou de publicité, de quelque nature que ce soit."
+        ]
+      ],
+      [
+        "Ce qui est stocké, et où",
+        [
+          "Ton profil (prénom, sexe, année et mois de naissance, taille, poids, activité), ton objectif quotidien, tes entrées (boisson, quantité, heure), tes propres boissons, tes animaux et tes réglages sont stockés uniquement dans l’espace de stockage privé de l’application sur ton appareil. Les autres applications ne peuvent pas y accéder. La sauvegarde cloud d’Android est désactivée pour l’application : rien n’est donc copié dans une sauvegarde en ligne."
+        ]
+      ],
+      [
+        "Données échangées avec d’autres applications",
+        [
+          "Schlabber peut échanger des boissons avec d’autres applications de ton appareil, comme un compteur de bières ou un journal tel que Kladde. Il utilise pour cela ADX (App Data Exchange), qui fonctionne uniquement sur l’appareil, sans aucun réseau.",
+          [
+            "**Réception :** une autre application ne peut enregistrer des boissons dans Schlabber qu’après que tu l’as autorisée dans Schlabber ; cette autorisation est liée à cette application et à son certificat de signature. Elle peut uniquement ajouter, modifier et supprimer ses propres entrées et ne peut jamais rien lire dans Schlabber. Schlabber mémorise les applications que tu as autorisées, quelles boissons de ces applications correspondent à quelle boisson de Schlabber, et de quelle application provient chaque entrée. Tu peux déconnecter une application à tout moment ; ce qu’elle a envoyé reste dans Schlabber.",
+            "**Envoi :** uniquement si tu l’actives pour une application, Schlabber lui envoie tes entrées : boisson, heure, quantité, effet hydratant et, pour une entrée provenant d’une autre application, le nom de paquet de cette application. L’application destinataire doit d’abord autoriser Schlabber. Si tu désactives l’envoi, plus rien n’est envoyé ; ce qui est déjà arrivé y reste et relève de la politique de confidentialité de cette application."
+          ]
+        ]
+      ],
+      [
+        "Health Connect",
+        [
+          "Uniquement si tu l’actives et l’autorises dans Health Connect, Schlabber écrit tes entrées en tant qu’« hydratation » dans Health Connect, l’espace de stockage d’Android pour les données de santé sur ton appareil : pour chaque entrée, son heure et la quantité d’eau qu’elle t’apporte. Si tu modifies ou supprimes une entrée, Schlabber la modifie ou la supprime également là-bas. Les entrées qui ne t’apportent pas d’eau (comme les spiritueux) ne sont pas écrites. Si tu désactives la fonction, Schlabber n’écrit plus rien ; ce qui s’y trouve déjà y reste jusqu’à ce que tu le supprimes dans Health Connect. Schlabber demande uniquement l’autorisation d’écrire l’hydratation, ne lit rien dans Health Connect et n’en partage rien. Les autres applications que tu autorises dans Health Connect à lire l’hydratation peuvent lire ces entrées. Tu peux retirer l’autorisation dans Health Connect à tout moment et y supprimer ce que Schlabber a écrit. L’utilisation des informations reçues de Health Connect respectera la politique relative aux autorisations Health Connect, y compris les exigences d’utilisation limitée."
+        ]
+      ],
+      [
+        "Rappels",
+        [
+          "Si tu actives les rappels, l’application demande l’autorisation d’afficher des notifications et les programme sur ton appareil. Cela aussi se passe uniquement sur ton appareil."
+        ]
+      ],
+      [
+        "Sauvegarde",
+        [
+          "Uniquement à ta demande, Schlabber écrit toutes ses données dans un fichier, à l’emplacement que tu choisis ; Schlabber lui-même ne l’envoie nulle part. Le fichier n’est pas chiffré. Ce qu’il devient ensuite dépend de toi et de l’endroit où tu l’as enregistré. La restauration lit uniquement le fichier que tu choisis."
+        ]
+      ],
+      [
+        "Version web",
+        [
+          "La version web (PWA) conserve elle aussi tout uniquement dans le navigateur de ton appareil. L’exception concerne les rappels par Web Push : pour ceux-ci, le serveur (hébergé par Netlify) conserve, par appareil, uniquement une adresse push chiffrée, ton fuseau horaire, la plage horaire des rappels et l’information indiquant si l’objectif du jour est atteint – aucune boisson, aucune quantité, aucun nom. Un code d’accès protège la version web ; le serveur place à cet effet un cookie. En tant qu’hébergeur, Netlify traite les données de connexion techniquement nécessaires, comme ton adresse IP."
+        ]
+      ],
+      [
+        "Aucun partage",
+        [
+          "Tes données ne sont jamais partagées avec qui que ce soit, y compris les développeurs. L’application Android ne contient aucun code tiers qui les recevrait."
+        ]
+      ],
+      [
+        "Tu gardes le contrôle",
+        [
+          "Désinstaller l’application ou effacer son stockage dans les paramètres d’Android supprime tout ce qu’elle contient. Dans l’application, « Tout supprimer » fait la même chose."
+        ]
+      ],
+      [
+        "Modifications",
+        [
+          "Si l’application devait un jour traiter tes données différemment, cette page l’indiquera d’abord, avec une nouvelle date."
+        ]
+      ],
+      [
+        "Contact",
+        [
+          "Tu peux envoyer tes questions par e-mail à {{CONTACT_EMAIL}}."
+        ]
+      ]
+    ]
+  }
+}

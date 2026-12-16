@@ -1,0 +1,34 @@
+Juotko tarpeeksi? Schlabber näyttää sen yhdellä silmäyksellä: se, mitä juot, täyttää kissasi. Saavuta päivätavoitteesi, niin se säteilee.
+
+NIIN HELPPOA
+• Yksi napautus juomaan lisää sen – Schlabber muistaa jokaisen juoman tavallisen määrän (ja maidon)
+• Viimeksi lisätyt juomat tulevat ensin, sitten suosikkisi
+• Unohtuiko jokin? Lisää juomia eiliselle tai mille tahansa muulle päivälle
+• Yksi napautus ”Kumoa”-painiketta peruu merkinnän
+
+REHELLISET LUVUT
+• Yli 45 juomaa todellisine vesipitoisuuksineen (USDA:n ravintotiedot): kahvi lasketaan, alkoholi vie nestettä
+• Luo omia juomia ja säädä arvoja
+• Päivätavoite painosta, pituudesta, syntymävuodesta ja aktiivisuudesta – tai aseta se itse
+• Jokainen kysymys kertoo, mihin sitä tarvitaan
+• Tavoite kasvaa kanssasi: tarpeesi muuttuu iän myötä, ja Schlabber säätää suositusta
+• Kerran vuodessa Schlabber kysyy, ovatko painosi ja aktiivisuutesi yhä oikein
+
+PYSY MUKANA
+• Päiviä putkeen, kalenteri, jossa jokaisella päivällä on rengas, sekä viikko- ja kuukausikaaviot
+• Saavutitko tavoitteesi kokonaisen viikon? Yllätyseläin odottaa – yli 15 kerättävää
+• Muistutukset valitsemiisi aikoihin
+• Lyhyt esittelykierros selittää kaiken ensimmäisellä käynnistyskerralla
+
+YKSITYINEN JO SUUNNITTELUSTA
+• Sovelluksella ei ole internet-oikeutta: tietosi eivät koskaan poistu puhelimestasi
+• Ei mainoksia, ei seurantaa, ei tiliä
+• Varmuuskopiot tiedostona, jonka säilytät itse
+
+TOIMII MUIDEN SOVELLUSTESI KANSSA
+• Health Connect (jos otat sen käyttöön): Schlabber kirjoittaa juomasi nesteytyksenä
+• Vastaanota juomia muista sovelluksista, kuten Steppi's Beer Counter, ja lähetä niitä toisiin, kuten Kladden kaltaiseen päiväkirjaan – vain puhelimessasi ja vain luvallasi
+
+Schlabberin loi zissis2019; Android-sovellus perustuu siihen.
+
+Schlabber ei ole lääketieteellinen sovellus. Kysy juomiseen liittyvistä terveyskysymyksistä lääkäriltäsi.

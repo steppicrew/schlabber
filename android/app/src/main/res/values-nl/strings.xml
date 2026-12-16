@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
+    <string name="connect_title">Drankjes van %1$s ontvangen?</string>
+    <string name="connect_text">%1$s wil deze drankjes in Schlabber invoeren. Het kan alleen zijn eigen invoeren aanmaken, wijzigen en verwijderen en niets uit Schlabber lezen. Je kunt het altijd loskoppelen in Schlabber via Instellingen → Andere apps.</string>
+    <string name="connect_cancel">Annuleren</string>
+    <string name="connect_allow">Toestaan</string>
+</resources>
