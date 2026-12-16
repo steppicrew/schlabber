@@ -5,10 +5,10 @@ import { closeSheet, toast, useUi } from '../ui.ts';
 import { blub, celebrate, confetti, dropAnimation } from '../lib/effects.ts';
 import { signed } from '../lib/format.ts';
 
-/** A sheet's title row: optional icon, title, optional subline and the close button. */
-export function SheetHead({ icon, title, sub }: { icon?: ReactNode; title: ReactNode; sub?: ReactNode }): JSX.Element {
+/** A sheet's title row: optional icon, title, optional subline, optional extra button and the close button. */
+export function SheetHead({ icon, title, sub, extra }: { icon?: ReactNode; title: ReactNode; sub?: ReactNode; extra?: ReactNode }): JSX.Element {
   return (
-    <div className="sheet-head">{icon}<div className="grow"><h2>{title}</h2>{sub != null && <p>{sub}</p>}</div>
+    <div className="sheet-head">{icon}<div className="grow"><h2>{title}</h2>{sub != null && <p>{sub}</p>}</div>{extra}
       <button className="close" onClick={() => closeSheet()} aria-label={t('common.close')}>✕</button></div>
   );
 }

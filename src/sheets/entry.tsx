@@ -5,6 +5,7 @@ import { CATEGORIES, COLORS, MILK_OPTIONS, SHAPES, SHAPE_NAMES, alcoholPct, type
 import * as st from '../store.ts';
 import { dec, t } from '../i18n/index.ts';
 import { fmt, ml, pctTxt, signed, th } from '../lib/format.ts';
+import { StarIcon } from '../components/icons.tsx';
 import { DrinkIcon } from '../components/common.tsx';
 import { closeSheet, openSheet, toast } from '../ui.ts';
 import { SheetHead, afterAdd, dateLabel } from './common.tsx';
@@ -87,9 +88,14 @@ function AddSheet({ drink: d, day, entry }: AddProps): JSX.Element {
     if (removed) toast(t('add.deleted', { name: st.entryName(removed) }), { label: t('common.undo'), fn: () => st.restoreEntry(removed) });
   };
 
+  // the star: a favourite stays in the drink bar on the home screen (also toggled in the drink list)
+  const fav = st.useData((x) => x.data.drinks.quick.includes(d.id));
+  const known = !!st.drink(d.id);
+
   return (
     <>
-      <SheetHead icon={<DrinkIcon d={d} />} title={d.name} sub={`${t('common.hydration')} ${pctTxt(f.pct)}${d.note ? ` · ${d.note}` : ''}`} />
+      <SheetHead icon={<DrinkIcon d={d} />} title={d.name} sub={`${t('common.hydration')} ${pctTxt(f.pct)}${d.note ? ` · ${d.note}` : ''}`}
+        extra={known && <button className={clsx('star', fav && 'on')} onClick={() => st.toggleQuick(d.id)} aria-pressed={fav} aria-label={t(fav ? 'drinks.unstar' : 'drinks.star')}><StarIcon /></button>} />
       <div className="stepper"><button onClick={() => set({ ml: Math.min(3000, Math.max(10, f.ml - 50)) })} aria-label={t('add.less')}>−</button>
         <output id="mlout">{fmt(f.ml)}<small> ml</small></output>
         <button onClick={() => set({ ml: Math.min(3000, Math.max(10, f.ml + 50)) })} aria-label={t('add.more')}>+</button></div>
