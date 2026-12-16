@@ -30,8 +30,7 @@ A whole week in a row ➔ a gift with a surprise animal (18 animals).
   other apps (e.g. a beer counter, Kladde), portrait and landscape, tablets
 - **24 languages**, offline, dark mode
 
-All drink data stays on each device. Details: [PRD.md](PRD.md) (German) · Web app on the iPhone:
-[ANLEITUNG.md](ANLEITUNG.md) (German)
+All drink data stays on each device. Details: [PRD.md](PRD.md) · Web app on the iPhone: [GUIDE.md](GUIDE.md)
 
 ## Layout
 

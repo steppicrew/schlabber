@@ -1,257 +1,263 @@
-# PRD: Schlabber – die Trinkkatze
+# PRD: Schlabber – the drinking cat
 
-Stand: 5. 11. 2026 · Privatprojekt für zwei Personen · Version 1.0
+As of 5 Nov 2026 · private project for two people · version 1.0
 
-> **Schlabber** (Katzen schlabbern ihr Wasser): Eine iPhone-App, in der eine Katze sich mit allem
-> füllt, was du über den Tag trinkst. Ziel erreicht → Katze voll und glücklich. Eine Woche
-> durchgehalten → Überraschungs-Tier im Geschenk.
+> This is the original requirements document for the web app (PWA). Everything since – the Android app on
+> Google Play, 24 languages, Health Connect, ADX, Schlabber Pro, sharing – is described in the
+> [README](README.md).
 
-## 1. Zweck und Zielgruppe
+> **Schlabber** (German for the way cats lap up their water): an iPhone app in which a cat fills up with
+> everything you drink during the day. Goal reached → cat full and happy. A week kept up → a surprise animal in
+> a gift.
 
-- Zwei Personen, jede mit eigenem iPhone und eigenen Daten.
-- Problem: Man trinkt zu wenig und vergisst es. Bestehende Apps (z. B. Waterllama) sind voll mit
-  Werbung, Abo-Sperren („🔒 Kaffee“) und Social-Media-Bannern.
-- Schlabber macht das Gleiche ohne Sperren, ohne Konto, ohne Tracking, auf Deutsch.
+## 1. Purpose and audience
 
-## 2. Plattform-Entscheidung
+- Two people, each with their own iPhone and their own data.
+- Problem: you drink too little and forget about it. Existing apps (e.g. Waterllama) are full of ads,
+  subscription locks ("🔒 coffee") and social media banners.
+- Schlabber does the same without locks, without an account, without tracking, in German.
 
-| Option | Entscheidung |
+## 2. Platform decision
+
+| Option | Decision |
 |---|---|
-| Web-App (PWA) auf Netlify, „Zum Home-Bildschirm“ | **gewählt** – läuft auf beiden iPhones sofort, kein Apple-Developer-Konto, kein Neuinstallieren alle 7 Tage, offline nutzbar, Updates automatisch |
-| Native SwiftUI-App über Xcode | verworfen – mit kostenlosem Apple-Konto läuft sie nur 7 Tage |
+| Web app (PWA) on Netlify, "Add to Home Screen" | **chosen** – runs on both iPhones right away, no Apple developer account, no reinstalling every 7 days, works offline, automatic updates |
+| Native SwiftUI app via Xcode | rejected – with a free Apple account it runs for only 7 days |
 
-Datenmodell: **jedes Gerät speichert nur seine eigenen Daten lokal** (localStorage). Es gibt kein
-Konto und keine Synchronisierung. Einzige Ausnahme: Für Erinnerungen (4.9) speichert der Server pro
-iPhone eine verschlüsselte Push-Adresse und die Erinnerungszeiten – keine Trinkdaten. Sicherung/Umzug per Datei (AirDrop) oder Text.
+Data model: **each device stores only its own data locally** (localStorage). There is no account and no
+sync. The only exception: for reminders (4.9) the server stores, per iPhone, an encrypted push address and the
+reminder times – no drink data. Backup/moving by file (AirDrop) or text.
 
-## 3. Ziele und Nicht-Ziele
+## 3. Goals and non-goals
 
-**Ziele (v1)**
-1. Getränke in 2 Taps eintragen, Katze füllt sich sichtbar und animiert.
-2. Viele Getränke mit belegtem Wassergehalt (USDA/Etikett), Alkohol zieht Wasser ab.
-3. Vergessene Getränke für vergangene Tage nachtragen und bearbeiten.
-4. Persönliches Tagesziel aus Geschlecht, Alter, Größe, Gewicht und Aktivität.
-5. Serien (Streaks) und Belohnungen: jede volle 7-Tage-Serie schaltet ein zufälliges Überraschungs-Tier frei.
-6. Rückblick: Kalender, Tage/Wochen/Monate, volle Wochen, längste Serie.
-7. Privat und abgesichert wie der Inselkatalog (Zugangscode, strenge Header, kein Fremd-Code).
+**Goals (v1)**
+1. Log drinks in 2 taps; the cat fills up visibly and animated.
+2. Many drinks with sourced water content (USDA/label); alcohol subtracts water.
+3. Add and edit forgotten drinks for past days.
+4. A personal daily goal from sex, age, height, weight and activity.
+5. Streaks and rewards: every full 7-day streak unlocks a random surprise animal.
+6. History: calendar, days/weeks/months, full weeks, longest streak.
+7. Private and secured like the Inselkatalog (access code, strict headers, no third-party code).
 
-8. Erinnerungen per Push-Mitteilung (seit 5. 11. 2026, siehe 4.9), datensparsam.
+8. Reminders by push notification (since 5 Nov 2026, see 4.9), data-sparing.
 
-**Nicht-Ziele (v1)**
-- Gegenseitiges Sehen der Daten, Konten, Cloud-Sync.
-- Apple Health, Widgets, Apple Watch (nur nativ möglich).
-- Medizinische Beratung. Das Ziel ist eine Orientierung, kein ärztlicher Rat.
+**Non-goals (v1)**
+- Seeing each other's data, accounts, cloud sync.
+- Apple Health, widgets, Apple Watch (only possible natively).
+- Medical advice. The goal is a guideline, not medical advice.
 
-## 4. Funktionen
+## 4. Features
 
-### 4.1 Einrichtung (Onboarding)
-Name → Geschlecht (Frau/Mann/divers) → Alter → Größe → Gewicht → Aktivität (wenig/mittel/viel).
-Ergebnis: vorgeschlagenes Tagesziel, mit ± anpassbar. Alles später in den Einstellungen änderbar.
+### 4.1 Setup (onboarding)
+Name → sex (female/male/diverse) → age → height → weight → activity (low/medium/high).
+Result: a suggested daily goal, adjustable with ±. Everything can be changed later in the settings.
 
-**Formel** (Trinkmenge aus Getränken, nicht Gesamtwasser; gerundet auf 50 ml, begrenzt 1 500–4 000 ml):
+**Formula** (amount to drink from beverages, not total water; rounded to 50 ml, limited to 1,500–4,000 ml):
 
 ```
-Bezugsgewicht = Gewicht, aber bei BMI > 25: Gewicht bei BMI 25 + 25 % des Überschusses
-ml pro kg     = 30 (unter 30 J.) · 28 (30–55 J.) · 26 (über 55 J.)
-Faktor        = 1,0 Mann · 0,92 Frau · 0,96 divers
-Ziel          = Bezugsgewicht × ml/kg × Faktor + Aktivität (0 / +250 / +500 ml)
+reference weight = weight, but with BMI > 25: weight at BMI 25 + 25 % of the excess
+ml per kg        = 30 (under 30 yrs) · 28 (30–55 yrs) · 26 (over 55 yrs)
+factor           = 1.0 male · 0.92 female · 0.96 diverse
+goal             = reference weight × ml/kg × factor + activity (0 / +250 / +500 ml)
 ```
-Beispiele: Frau, 25 J., 168 cm, 60 kg, mittel → 1 900 ml · Mann, 27 J., 182 cm, 80 kg, mittel → 2 650 ml.
-Grundlage: Faustregel 30–35 ml/kg (DGE/EFSA-Größenordnung: Frauen ≈ 1,6 L, Männer ≈ 2,0 L aus
-Getränken bei wenig Bewegung), Größe geht über den BMI ein, damit hohes Gewicht das Ziel nicht übertreibt.
+Examples: woman, 25 yrs, 168 cm, 60 kg, medium → 1,900 ml · man, 27 yrs, 182 cm, 80 kg, medium → 2,650 ml.
+Basis: the rule of thumb of 30–35 ml/kg (DGE/EFSA order of magnitude: women ≈ 1.6 L, men ≈ 2.0 L from
+beverages with little exercise); height enters through the BMI so that a high weight does not inflate the goal.
 
-Ändert man das Ziel, gilt es **ab heute**. Vergangene Tage behalten ihr damaliges Ziel.
+A changed goal applies **from today**. Past days keep the goal they had.
 
-### 4.2 Startseite
-- Große Zahl „1 250 ml“, darunter „Hydrierung · 62 % deines Ziels“.
-- Das aktive Tier als Silhouette, von unten mit animiertem Wasser gefüllt (Füllhöhe = % vom Ziel).
-  Gesicht reagiert: normal → glücklich ab 100 %.
-- Oben links Serien-Abzeichen („🐾 5 Tage“), oben rechts Rückblick und Einstellungen.
-- Unten Schnellauswahl (horizontal scrollbar) mit den Lieblingsgetränken + „Alle“.
-- Morgens (bis 11 Uhr), wenn das Ziel gestern knapp verfehlt wurde: Hinweis „Gestern noch was vergessen? Nachtragen“.
-- Liegt eine Belohnung bereit: gelbes Banner „Belohnung abholen“.
+### 4.2 Home screen
+- A big number "1,250 ml", below it "Hydration · 62 % of your goal".
+- The active animal as a silhouette, filled from below with animated water (fill level = % of the goal).
+  The face reacts: normal → happy from 100 %.
+- Top left a streak badge ("🐾 5 days"), top right history and settings.
+- At the bottom a quick choice (scrolls horizontally) with the favourite drinks + "All".
+- In the morning (until 11 a.m.), if yesterday's goal was narrowly missed: the hint "Forgot something
+  yesterday? Add it".
+- If a reward is waiting: a yellow banner "Collect your reward".
 
-### 4.3 Getränk eintragen
-Tippen auf ein Getränk öffnet ein Blatt mit: Menge (Schnellwahl-Chips + ±), bei Milchgetränken
-Kuhmilch/Hafermilch/ohne, Tag und Uhrzeit (Standard: jetzt), Vorschau der Hydrierung
-(„+225 ml“; bei einem Shot z. B. „−19 ml · Alkohol entzieht Wasser“). Nach dem Eintragen: Tropfen-Animation, Zahl
-zählt hoch, Hinweis mit „Rückgängig“. Erreicht man das Ziel: Konfetti + glückliches Tier.
+### 4.3 Logging a drink
+Tapping a drink opens a sheet with: amount (quick-choice chips + ±), for milk drinks cow's milk/oat milk/none,
+day and time (default: now), a preview of the hydration ("+225 ml"; for a shot e.g. "−19 ml · alcohol draws
+water"). After logging: a drop animation, the number counts up, a hint with "Undo". Reaching the goal: confetti +
+a happy animal.
 
-### 4.4 Getränke und Hydrierung (seit 8. 11. 2026 nach Wassergehalt)
-**Formel:** Hydrierung = Wassergehalt − Alkohol-Effekt. Der Wert wird **beim Eintragen** gespeichert;
-spätere Änderungen verfälschen die Vergangenheit nicht. Jeder Wert ist in „Getränke“ änderbar,
-eigene Getränke lassen sich anlegen. In der App steht bei jedem Getränk die Quelle.
+### 4.4 Drinks and hydration (by water content since 8 Nov 2026)
+**Formula:** hydration = water content − alcohol effect. The value is stored **when logging**; later changes do
+not alter the past. Every value can be changed under "Drinks", and you can create your own drinks. The app
+shows the source with each drink.
 
-- **Wassergehalt:** USDA FoodData Central (SR Legacy, Nährstoff „Water“, g/100 g). Deutsche Produkte und
-  Mischgetränke sind aus dem Etikett berechnet: 100 − Zucker − Alkohol (g) − übrige Trockenmasse.
-- **Koffein:** kein Abzug. Kaffee, Tee, Cola und Lagerbier halten im Körper gleich viel Flüssigkeit
-  wie Wasser (Maughan et al. 2016, *Am J Clin Nutr*, Beverage Hydration Index, n = 72).
-- **Milch:** zählt mit ihrem Wassergehalt (89 %). Früher stand dort 110 %: Das war der „Beverage
-  Hydration Index“ (Milch bleibt länger im Körper, BHI ≈ 1,5), aber nicht ihr Wassergehalt.
-- **Alkohol:** ca. **5 ml zusätzlicher Urin pro Gramm Alkohol** (Hobson & Maughan 2010: 1 L Bier 4 % →
-  +158 ml gegenüber alkoholfreiem Bier). 1 ml Alkohol = 0,789 g → Abzug = Vol.-% × 3,95 Prozentpunkte.
-  Polhuis et al. 2017 (*Nutrients*): Bier wirkt kaum harntreibend, Wein und Schnaps kurz und
-  schwach. Die früher verwendeten 10 ml/g (Eggleton 1942) überschätzen den Effekt. Folge: Bier zählt
-  jetzt positiv (72 %), nur Schnaps zieht netto Wasser ab.
-- Einträge, die noch mit den alten Standardwerten gespeichert waren, werden einmalig umgerechnet
-  (Datenversion 2). Selbst angepasste Getränke bleiben unangetastet.
+- **Water content:** USDA FoodData Central (SR Legacy, nutrient "Water", g/100 g). German products and mixed
+  drinks are calculated from the label: 100 − sugar − alcohol (g) − other dry matter.
+- **Caffeine:** no deduction. Coffee, tea, cola and lager keep as much fluid in the body as water
+  (Maughan et al. 2016, *Am J Clin Nutr*, Beverage Hydration Index, n = 72).
+- **Milk:** counts with its water content (89 %). It used to say 110 %: that was the "Beverage Hydration Index"
+  (milk stays in the body longer, BHI ≈ 1.5), but not its water content.
+- **Alcohol:** about **5 ml of extra urine per gram of alcohol** (Hobson & Maughan 2010: 1 L of 4 % beer →
+  +158 ml compared with alcohol-free beer). 1 ml of alcohol = 0.789 g → deduction = % ABV × 3.95 percentage
+  points. Polhuis et al. 2017 (*Nutrients*): beer is hardly diuretic, wine and spirits briefly and weakly. The
+  10 ml/g used before (Eggleton 1942) overestimates the effect. Consequence: beer now counts positively (72 %),
+  only spirits draw water net.
+- Entries still stored with the old default values are converted once (data version 2). Drinks you adjusted
+  yourself stay untouched.
 
-| Getränk | Wasser | Alk. | Hydrierung | Quelle |
+| Drink | Water | Alc. | Hydration | Source |
 |---|---|---|---|---|
-| Wasser, Sprudel | 100 % | – | 100 % | USDA 99,9 % |
-| Kräuter-/Kamillen-/Fenchel-/Früchtetee | 100 % | – | 100 % | USDA 99,7 % |
-| Grüner / Schwarzer Tee | 100 % | – | 100 % | USDA 99,9 / 99,7 % |
-| Schwarzer Kaffee, Americano | 99 % | – | 99 % | USDA 99,4 % |
-| Espresso | 98 % | – | 98 % | USDA 97,8 % |
-| Filterkaffee mit Milch | 97 % | – | 97 % | 200 ml Kaffee + 50 ml Milch |
-| Latte Macchiato, Cappuccino | 90 % | – | 90 % | Espresso + Milch (88,6 %) |
-| Matcha / Matcha Latte | 99 / 89 % | – | 99 / 89 % | wie Tee / überwiegend Milch |
-| Kakao (mit Milch) | 81 % | – | 81 % | USDA 80,8 % |
-| Milch | 89 % | – | 89 % | USDA Vollmilch 88,1 %, fettarm 89,5 % |
-| Apfelsaft / Orangensaft | 88 % | – | 88 % | USDA 88,2 / 88,3 % |
-| Schorlen (Apfel, Rhabarber, Johannisbeer, Maracuja) | 94 % | – | 94 % | halb Saft, halb Wasser |
-| Traubenschorle | 92 % | – | 92 % | Traubensaft 84 % + Wasser |
-| Cola / Cola Zero | 89 / 100 % | – | 89 / 100 % | USDA 89,4 / 99,7 % |
-| Fanta / Sprite / Club-Mate / Eistee | 92 / 93 / 95 / 94 % | – | gleich | Etikett: 7,6 / ~6,6 / 5 / ~5,5 g Zucker |
-| Smoothie | 86 % | – | 86 % | ~12 g Zucker + 1,5 g Ballaststoffe |
-| Bier | 92 % | 5 % | 72 % | USDA 92,0 % |
-| Radler | 91 % | 2,5 % | 81 % | halb Bier, halb Limo |
-| Alkoholfreies Bier | 94 % | 0,5 % | 92 % | ~5 g Kohlenhydrate |
-| Aperol Spritz | 81 % | 9 % | 45 % | 3 Prosecco : 2 Aperol (11 %, 26 g Zucker) : 1 Soda |
+| Water, sparkling water | 100 % | – | 100 % | USDA 99.9 % |
+| Herbal/chamomile/fennel/fruit tea | 100 % | – | 100 % | USDA 99.7 % |
+| Green / black tea | 100 % | – | 100 % | USDA 99.9 / 99.7 % |
+| Black coffee, Americano | 99 % | – | 99 % | USDA 99.4 % |
+| Espresso | 98 % | – | 98 % | USDA 97.8 % |
+| Filter coffee with milk | 97 % | – | 97 % | 200 ml coffee + 50 ml milk |
+| Latte macchiato, cappuccino | 90 % | – | 90 % | espresso + milk (88.6 %) |
+| Matcha / matcha latte | 99 / 89 % | – | 99 / 89 % | like tea / mostly milk |
+| Cocoa (with milk) | 81 % | – | 81 % | USDA 80.8 % |
+| Milk | 89 % | – | 89 % | USDA whole milk 88.1 %, low-fat 89.5 % |
+| Apple juice / orange juice | 88 % | – | 88 % | USDA 88.2 / 88.3 % |
+| Spritzers (apple, rhubarb, currant, passion fruit) | 94 % | – | 94 % | half juice, half water |
+| Grape spritzer | 92 % | – | 92 % | grape juice 84 % + water |
+| Cola / Cola Zero | 89 / 100 % | – | 89 / 100 % | USDA 89.4 / 99.7 % |
+| Fanta / Sprite / Club-Mate / iced tea | 92 / 93 / 95 / 94 % | – | same | label: 7.6 / ~6.6 / 5 / ~5.5 g sugar |
+| Smoothie | 86 % | – | 86 % | ~12 g sugar + 1.5 g fibre |
+| Beer | 92 % | 5 % | 72 % | USDA 92.0 % |
+| Radler (shandy) | 91 % | 2.5 % | 81 % | half beer, half lemonade |
+| Alcohol-free beer | 94 % | 0.5 % | 92 % | ~5 g carbohydrates |
+| Aperol Spritz | 81 % | 9 % | 45 % | 3 prosecco : 2 Aperol (11 %, 26 g sugar) : 1 soda |
 | Lillet Wild Berry | 86 % | 6 % | 62 % | 5 cl Lillet (17 %) + 10 cl Wild Berry |
-| Sekt | 86 % | 11 % | 43 % | wie Wein |
-| Weißwein / Rosé | 87 % | 12 % | 40 % | USDA 86,9 / 86,6 % |
-| Rotwein | 86 % | 13 % | 35 % | USDA 86,5 % |
-| Glühwein | 80 % | 10 % | 41 % | 9–12 % Vol., 7–15 g Zucker |
-| Gin Tonic | 84 % | 10 % | 45 % | 4 cl Gin + 12 cl Tonic (91 %) |
-| Shot (Schnaps) | 63 % | 40 % | −95 % | USDA 66,6 g/100 g |
-| Shot (Likör) | 56 % | 20 % | −23 % | ~25–30 g Zucker |
+| Sparkling wine | 86 % | 11 % | 43 % | like wine |
+| White wine / rosé | 87 % | 12 % | 40 % | USDA 86.9 / 86.6 % |
+| Red wine | 86 % | 13 % | 35 % | USDA 86.5 % |
+| Mulled wine | 80 % | 10 % | 41 % | 9–12 % ABV, 7–15 g sugar |
+| Gin and tonic | 84 % | 10 % | 45 % | 4 cl gin + 12 cl tonic (91 %) |
+| Shot (spirits) | 63 % | 40 % | −95 % | USDA 66.6 g/100 g |
+| Shot (liqueur) | 56 % | 20 % | −23 % | ~25–30 g sugar |
 
-### 4.5 Nachtragen und Bearbeiten
-- Im Eintragen-Blatt Tag und Uhrzeit frei wählbar (bis 1 Jahr zurück, nicht in der Zukunft).
-- Im Rückblick: Tag im Kalender wählen → „Eintrag nachtragen“; jeden Eintrag antippen → Menge,
-  Uhrzeit ändern oder löschen.
-- Einstellung „Neuer Tag beginnt um“ (0–5 Uhr, Standard 0 Uhr): Wer um 1 Uhr nachts noch trinkt,
-  kann es so automatisch dem Vortag zuordnen.
+### 4.5 Adding later and editing
+- In the logging sheet, day and time can be chosen freely (up to 1 year back, not in the future).
+- In the history: pick a day in the calendar → "Add entry"; tap any entry → change the amount or time, or
+  delete it.
+- The setting "New day starts at" (0–5 a.m., default midnight): whoever still drinks at 1 a.m. can have it
+  counted for the day before automatically.
 
-### 4.6 Serien und Belohnungen
-- Serie = aufeinanderfolgende Tage mit erreichtem Ziel. Heute zählt mit, sobald erreicht; die Serie
-  reißt erst, wenn ein Tag vorbei ist, ohne das Ziel zu schaffen.
-- Für **jede volle Woche** (7, 14, 21 … Tage am Stück) gibt es eine Belohnung. Gezählt wird über die
-  ganze Historie (auch nachgetragene Tage), bereits erhaltene Belohnungen werden nie wieder entzogen.
-- Belohnung: Geschenk antippen → eine **verschwommene Silhouette** („Wer ist das wohl?“) wird scharf →
-  ein **zufälliges** noch gesperrtes Tier ist freigeschaltet (Zufall per `crypto.getRandomValues`).
-  Sind alle gesammelt, gibt es einen Pfoten-Pokal.
-- Gesperrte Tiere sind in der Sammlung nur **verschwommen** mit „???“ zu sehen, damit man nicht weiß, was kommt.
-- 18 Tiere: Katze (Start), Schlafkatze, Winkekatze, Kartonkatze, Hase, Pinguin, Fuchs, Panda, Igel,
-  Ente, Wal, Eule, Wombat, Erdmännchen, Koala, Otter, Capybara, Frosch. Aktives Tier jederzeit unter
-  „Tiere“ wählbar.
+### 4.6 Streaks and rewards
+- Streak = consecutive days with the goal reached. Today counts as soon as it is reached; the streak breaks
+  only once a day is over without reaching the goal.
+- For **every full week** (7, 14, 21 … days in a row) there is a reward. It is counted over the whole history
+  (including days added later); rewards already received are never taken away.
+- Reward: tap the gift → a **blurred silhouette** ("Who could that be?") turns sharp → a **random** still-locked
+  animal is unlocked (randomness via `crypto.getRandomValues`). Once all are collected, there is a paw trophy.
+- Locked animals appear in the collection only **blurred** with "???", so you don't know what's coming.
+- 18 animals: cat (start), sleeping cat, waving cat, box cat, rabbit, penguin, fox, panda, hedgehog, duck,
+  whale, owl, wombat, meerkat, koala, otter, capybara, frog. The active animal can be chosen any time under
+  "Animals".
 
-### 4.7 Rückblick
-- Monatskalender: erreichte Tage gefüllt, Serien als verbundene Bänder, heute markiert.
-- Tagesansicht: Mini-Tier mit Füllstand, Summe, % vom Ziel, alle Einträge.
-- Diagramm mit Umschalter **Tage** (7 Tage, blätterbar) · **Wochen** (Ø pro Tag + „5/7 geschafft“) ·
-  **Monate** (Ø pro Tag). Ziellinie gestrichelt.
-- Kennzahlen: aktuelle Serie, längste Serie, **volle Wochen** (Mo–So alle erreicht), Ø pro Tag, Ziel
-  erreicht an X von Y Tagen.
+### 4.7 History
+- Month calendar: days reached are filled, streaks shown as connected bands, today marked.
+- Day view: a mini animal with its fill level, the total, % of the goal, all entries.
+- Chart with a switch **Days** (7 days, pageable) · **Weeks** (average per day + "5/7 reached") ·
+  **Months** (average per day). Goal line dashed.
+- Key figures: current streak, longest streak, **full weeks** (Mon–Sun all reached), average per day, goal
+  reached on X of Y days.
 
-### 4.8 Einstellungen
-Profil + Ziel neu berechnen, Tagesziel manuell, Tagesbeginn, Ton an/aus, Getränke, Tiere,
-Sicherung (Datei teilen / Text kopieren), Wiederherstellen (Datei / Text), alle Daten löschen.
+### 4.8 Settings
+Profile + recalculate the goal, daily goal by hand, start of day, sound on/off, drinks, animals, backup (share a
+file / copy text), restore (file / text), delete all data.
 
-### 4.9 Erinnerungen (Web Push, iOS ≥ 16.4, nur aus der Home-Bildschirm-App)
-- Einstellungen → Erinnerungen: an/aus, von (5–14 Uhr), bis (15–23 Uhr), alle 1 / 1½ / 2 / 3 Stunden,
-  „Test-Mitteilung senden“. Tippen auf die Mitteilung öffnet direkt Schlabber.
-- Ist das Tagesziel erreicht, kommen an dem Tag keine Erinnerungen mehr.
-- Text entsteht **auf dem iPhone**: „Anna, Zeit für einen Schluck 💧 – Noch 800 ml bis zu deinem Ziel 🐾“ (Name aus dem Profil). Apple lehnt den `Topic`-Header ab (BadWebPushTopic), er wird nicht gesendet. Der Push selbst ist leer;
-  der Service Worker liest Name und Mengen aus einem lokalen IndexedDB-Schnappschuss.
+### 4.9 Reminders (Web Push, iOS ≥ 16.4, only from the Home Screen app)
+- Settings → Reminders: on/off, from (5–14 h), until (15–23 h), every 1 / 1½ / 2 / 3 hours, "Send a test
+  notification". Tapping the notification opens Schlabber directly.
+- Once the daily goal is reached, no more reminders come that day.
+- The text is written **on the iPhone**: "Anna, time for a sip 💧 – 800 ml to go to your goal 🐾" (name from
+  the profile). Apple rejects the `Topic` header (BadWebPushTopic), so it is not sent. The push itself is
+  empty; the service worker reads the name and amounts from a local IndexedDB snapshot.
 
-**Datensparsamkeit (was Netlify bekommt und was nicht)**
+**Data sparing (what Netlify gets and what it doesn't)**
 
-| Auf dem Server (Netlify Blobs) | Nie auf dem Server |
+| On the server (Netlify Blobs) | Never on the server |
 |---|---|
-| Push-Adresse von Apple, **AES-GCM-verschlüsselt** (Schlüssel nur als Netlify-Umgebungsvariable) | Name, Profil, Gewicht, Alter |
-| Zeitzone, Erinnerungsfenster (von/bis/Abstand) | Getränke, Mengen, Ziel, Verlauf |
-| Datum „Ziel heute erreicht“ (sonst nichts) | Tiere, Serien |
-| Datum der letzten Nutzung | IP-Adressen werden nicht gespeichert |
+| Apple's push address, **AES-GCM encrypted** (key only as a Netlify environment variable) | Name, profile, weight, age |
+| Time zone, reminder window (from/until/interval) | Drinks, amounts, goal, history |
+| The date "goal reached today" (nothing else) | Animals, streaks |
+| Date of last use | IP addresses are not stored |
 
-- Speicher-Schlüssel ist ein Hash einer zufälligen Geräte-ID: kein Bezug zu einer Person.
-- Pushes ohne Inhalt → auch Apple sieht keinen Text. Signiert per VAPID (ES256).
-- Löschen: Erinnerungen ausschalten oder „Alle Daten löschen“ löscht den Eintrag sofort; ungenutzte
-  iPhones werden nach 60 Tagen automatisch gelöscht; abgelaufene Push-Adressen (404/410) ebenso.
-- Höchstens 10 Geräte; nur iPhones mit Zugangscode erreichen `/api/push`.
-- Rechtlich: rein privater Gebrauch (DSGVO-Haushaltsausnahme, Art. 2 Abs. 2 c); trotzdem nach
-  Datenminimierung gebaut. Netlify verarbeitet nur als Hoster.
+- The storage key is a hash of a random device ID: no link to a person.
+- Pushes without content → Apple sees no text either. Signed with VAPID (ES256).
+- Deletion: switching reminders off or "Delete all data" deletes the record at once; unused iPhones are
+  deleted automatically after 60 days; expired push addresses (404/410) too.
+- At most 10 devices; only iPhones with the access code reach `/api/push`.
+- Legally: purely private use (GDPR household exemption, Art. 2(2)(c)); built for data minimisation anyway.
+  Netlify only processes as the host.
 
-## 5. Sicherheitsanforderungen
+## 5. Security requirements
 
-Bedrohung: Fremde finden die Adresse (z. B. über Zertifikats-Logs), rufen die App auf, schleusen
-Code ein oder klauen Daten.
+Threat: strangers find the address (e.g. via certificate logs), open the app, inject code or steal data.
 
-| # | Anforderung | Umsetzung |
+| # | Requirement | Implementation |
 |---|---|---|
-| S1 | Nur die beiden Personen kommen hinein | Edge Function vor jeder Datei außer den App-Icons (iOS lädt das Home-Bildschirm-Icon ohne Cookie): ohne gültiges Cookie nur die Code-Seite (ohne App-Inhalt, ohne Skripte). Code nie im Klartext auf dem Server, nur `sha256(sha256(code))`. Cookie `HttpOnly; Secure; SameSite=Lax`, 400 Tage, bei Nutzung erneuert |
-| S2 | Kein Code-Erraten | Rate-Limit 10 Versuche/Minute/IP + 800 ms Verzögerung bei falschem Code; Code 12 Zeichen aus 31 Zeichen (≈ 59 Bit) |
-| S3 | Keine eingeschleusten Skripte (XSS) | CSP `script-src 'self'` und `style-src 'self'` ohne `unsafe-inline`, kein `eval`, keine Fremd-Domains. Alle Texte (Name, eigene Getränke) werden beim Anzeigen escaped |
-| S4 | Keine Datenabflüsse | `connect-src 'self'`, keine Analytics, keine CDNs, keine Schriften von außen. Gesundheitsdaten verlassen das Gerät nur per Sicherung durch die Nutzerin selbst |
-| S5 | Manipulierte Sicherungen | Max. 2 MB, `__proto__`/`constructor`/`prototype` werden verworfen, nur bekannte Felder, Zahlen begrenzt, unbekannte Getränke-IDs bereinigt. Fehlerhafte Datei ändert nichts |
-| S6 | Kein Einbetten / Clickjacking, keine Suchmaschine | `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Robots-Tag: noindex`, `robots.txt: Disallow: /` |
-| S7 | Transport | HTTPS erzwungen, HSTS, `Referrer-Policy: no-referrer`, `Permissions-Policy` sperrt Kamera/Mikro/Standort |
-| S8 | Keine Geheimnisse im Upload | `deploy.py` scannt vor jedem Upload nach Tokens, Schlüsseln und dem Zugangscode und bricht ab |
-| S10 | Push-Server kann nicht missbraucht werden | `/api/push` nur mit Zugangscode, nur POST mit JSON ≤ 4 KB, Origin-Prüfung; Push-Adressen nur von Apple/Google/Mozilla/Microsoft (kein Aufruf beliebiger URLs); Geheimnisse (VAPID-Schlüssel, BLOB_KEY) nur lokal in `.env` und als Netlify-Umgebungsvariablen, nie in hochgeladenen Dateien |
-| S9 | Sicher hochladen | Nur über `deploy.py` (bündelt den Zugangsschutz). Drag-and-Drop bei Netlify ist verboten |
+| S1 | Only the two people get in | An edge function in front of every file except the app icons (iOS loads the Home Screen icon without a cookie): without a valid cookie only the code page (no app content, no scripts). The code is never stored in plain text on the server, only `sha256(sha256(code))`. Cookie `HttpOnly; Secure; SameSite=Lax`, 400 days, renewed on use |
+| S2 | No guessing the code | Rate limit 10 attempts/minute/IP + 800 ms delay on a wrong code; code of 12 characters from 31 characters (≈ 59 bits) |
+| S3 | No injected scripts (XSS) | CSP `script-src 'self'` and `style-src 'self'` without `unsafe-inline`, no `eval`, no third-party domains. All texts (name, own drinks) are escaped when shown |
+| S4 | No data leaks | `connect-src 'self'`, no analytics, no CDNs, no external fonts. Health data leaves the device only through a backup made by the user |
+| S5 | Tampered backups | Max. 2 MB, `__proto__`/`constructor`/`prototype` are discarded, known fields only, numbers limited, unknown drink IDs cleaned up. A faulty file changes nothing |
+| S6 | No embedding / clickjacking, no search engines | `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Robots-Tag: noindex`, `robots.txt: Disallow: /` |
+| S7 | Transport | HTTPS enforced, HSTS, `Referrer-Policy: no-referrer`, `Permissions-Policy` blocks camera/microphone/location |
+| S8 | No secrets in the upload | `deploy.py` scans for tokens, keys and the access code before every upload and aborts |
+| S10 | The push server cannot be abused | `/api/push` only with the access code, only POST with JSON ≤ 4 KB, origin check; push addresses only from Apple/Google/Mozilla/Microsoft (no calls to arbitrary URLs); secrets (VAPID keys, BLOB_KEY) only locally in `.env` and as Netlify environment variables, never in uploaded files |
+| S9 | Uploading safely | Only through `deploy.py` (it bundles the access protection). Drag and drop at Netlify is forbidden |
 
-## 6. Technischer Aufbau
+## 6. Technical design
 
 ```
 schlabber/
-  src/            die App: TypeScript + React 19, Zustand; sw.ts (Service Worker), i18n/, store.ts
-  public/         Manifest, Icons, _headers (CSP), robots.txt; index.html = Einstieg für Vite
-  netlify/        edge-functions/ (zugang.js = Tor, zugang-pruefen.js = Code-Formular), lib/
-  netlify.toml    sagt Netlify, wo die Edge Functions liegen
-  werkzeug/       zugang.py (Code verwalten), deploy.py (prüfen, hochladen, live testen), icons.swift
+  src/            the app: TypeScript + React 19, Zustand; sw.ts (service worker), i18n/, store.ts
+  public/         manifest, icons, _headers (CSP), robots.txt; index.html = entry for Vite
+  netlify/        edge-functions/ (zugang.js = gate, zugang-pruefen.js = code form), lib/
+  netlify.toml    tells Netlify where the edge functions are
+  werkzeug/       zugang.py (manage the code), deploy.py (check, upload, test live), icons.swift
 ```
-- Gebaut mit Vite (`npm run build`: tsc + Vite nach `dist/`; der Service Worker per vite-plugin-pwa,
-  injectManifest). `deploy.py` baut, prüft den Build (kein Inline-Skript/-Stil, kein `eval`, keine fremden
-  Adressen, kein Geheimnis) und lädt mit der Netlify-CLI hoch.
-- Datenformat unverändert: `store.ts` schreibt dasselbe JSON wie die frühere Version ohne Build,
-  Zustand trägt nur einen Zähler, der die Oberfläche neu zeichnet.
-- Service Worker: alle Dateien vorab im Cache → offline; neue Version → Hinweis „Aktualisieren“.
-- Speicher: ein JSON-Objekt in `localStorage` (Schlüssel `schlabber.v1`), dazu `navigator.storage.persist()`.
-- Schrift: Systemschrift SF Pro Rounded (`ui-rounded`), keine Font-Dateien.
+- Built with Vite (`npm run build`: tsc + Vite into `dist/`; the service worker via vite-plugin-pwa,
+  injectManifest). `deploy.py` builds, checks the build (no inline script/style, no `eval`, no foreign
+  addresses, no secret) and uploads with the Netlify CLI.
+- Data format unchanged: `store.ts` writes the same JSON as the earlier version without a build; Zustand only
+  holds a counter that redraws the interface.
+- Service worker: all files cached in advance → offline; a new version → the hint "Update".
+- Storage: one JSON object in `localStorage` (key `schlabber.v1`), plus `navigator.storage.persist()`.
+- Font: the system font SF Pro Rounded (`ui-rounded`), no font files.
 
-## 7. Akzeptanzkriterien (prüft `deploy.py` nach jedem Upload automatisch; alle erfüllt am 5. 11. 2026)
+## 7. Acceptance criteria (checked automatically by `deploy.py` after every upload; all met on 5 Nov 2026)
 
-- [x] Ohne Cookie liefern `/`, `/index.html`, alle JS-Dateien, CSS und Manifest Status 403 ohne App-Inhalt.
-- [x] Die Icons (`/apple-touch-icon.png`, `/icons/*`) sind ohne Cookie erreichbar, sonst zeigt iOS nur ein „S“.
-- [x] `/robots.txt` erreichbar mit `Disallow: /`.
-- [x] Falscher Code → 403; richtiger Code → 303 + Cookie; GET auf `/zugang` → Umleitung; PUT → 405.
-- [x] Mit Cookie: Startseite 200 mit CSP (ohne `unsafe-inline`), `X-Frame-Options`, `X-Robots-Tag`,
-      `Referrer-Policy`, HSTS; das App-Skript (`assets/index-….js`) live identisch mit dem Upload.
-- [x] Geheimnis-Scan findet nichts; kein `eval`, keine externen Adressen im App-Code.
-- [x] Lokal geprüft: keine CSP-Fehler in der Konsole; Getränkename `<img onerror=…>` wird als Text
-      angezeigt; Sicherung mit `__proto__`, Müllwerten, falschem Format und > 2 MB wird abgewiesen
-      oder bereinigt, vorhandene Daten bleiben.
-- [x] Erinnerungen: `/api/push` ohne Code 403, mit Code richtiger öffentlicher Schlüssel; ungültige ID,
-      fremde Push-Adresse, falscher Typ und > 4 KB werden abgewiesen; Zeitplan `*/15 * * * *` aktiv.
-- [x] Push Ende-zu-Ende geprüft (Chrome/FCM) und auf dem iPhone (Apple) bestätigt; Überschrift z. B. „Anna, Zeit für einen Schluck 💧“, Text „Noch 800 ml bis zu deinem Ziel 🐾“.
-- [x] Offline geprüft (headless Chrome): nach dem ersten Laden alle Dateien im Cache; bei abgeschaltetem
-      Server startet die App, Eintragen und Speichern funktionieren.
-- [x] Lokal geprüft: Einrichtung, Eintragen, Nachtragen, Löschen/Rückgängig, Ziel-Konfetti, Serie,
-      Belohnung, Tierwahl, Rückblick (Kalender, Tage/Wochen), Dunkelmodus.
+- [x] Without a cookie, `/`, `/index.html`, all JS files, CSS and the manifest return status 403 without app
+      content.
+- [x] The icons (`/apple-touch-icon.png`, `/icons/*`) can be reached without a cookie, otherwise iOS shows only
+      an "S".
+- [x] `/robots.txt` reachable with `Disallow: /`.
+- [x] Wrong code → 403; right code → 303 + cookie; GET on `/zugang` → redirect; PUT → 405.
+- [x] With a cookie: home page 200 with CSP (without `unsafe-inline`), `X-Frame-Options`, `X-Robots-Tag`,
+      `Referrer-Policy`, HSTS; the app script (`assets/index-….js`) live identical to the upload.
+- [x] The secret scan finds nothing; no `eval`, no external addresses in the app code.
+- [x] Checked locally: no CSP errors in the console; a drink named `<img onerror=…>` is shown as text; a backup
+      with `__proto__`, junk values, a wrong format and > 2 MB is rejected or cleaned up, existing data stays.
+- [x] Reminders: `/api/push` without the code 403, with the code the right public key; an invalid ID, a foreign
+      push address, a wrong type and > 4 KB are rejected; schedule `*/15 * * * *` active.
+- [x] Push checked end to end (Chrome/FCM) and confirmed on the iPhone (Apple); title e.g. "Anna, time for a
+      sip 💧", text "800 ml to go to your goal 🐾".
+- [x] Checked offline (headless Chrome): after the first load all files are cached; with the server switched
+      off the app starts, and logging and saving work.
+- [x] Checked locally: setup, logging, adding later, delete/undo, goal confetti, streak, reward, choosing an
+      animal, history (calendar, days/weeks), dark mode.
 
-Netlify-Einstellung: Neue Projekte des Teams liegen hinter einem Netlify-Login. Für Schlabber gilt
-er nur für Vorschau-Deploys (`sso_login_context: non_production`), die Live-Seite schützt der eigene
-Zugangscode – sonst käme die zweite Person ohne Netlify-Konto nicht hinein.
+Netlify setting: new projects of the team sit behind a Netlify login. For Schlabber it applies only to preview
+deploys (`sso_login_context: non_production`); the live site is protected by its own access code – otherwise the
+second person could not get in without a Netlify account.
 
-## 8. Betrieb
-- Adresse: siehe ANLEITUNG.md. Code anzeigen/wechseln: `werkzeug/zugang.py`.
-- Updates: Dateien in `src/` ändern → `python3 -I werkzeug/deploy.py`.
-- Notfall: Projekt bei Netlify löschen; die Apps laufen offline weiter, Daten bleiben auf den Geräten.
+## 8. Operation
+- Address: see [GUIDE.md](GUIDE.md). Show/change the code: `werkzeug/zugang.py`.
+- Updates: change files in `src/` → `python3 -I werkzeug/deploy.py`.
+- Emergency: delete the project at Netlify; the apps keep running offline, the data stays on the devices.
 
-## 9. Restrisiken
-- Wer das entsperrte iPhone hat, sieht die Daten (wie bei jeder App).
-- iOS kann Website-Daten löschen, wenn die Home-Bildschirm-App lange nicht geöffnet wird oder man sie
-  löscht → regelmäßig „Sicherung“ machen (die App erinnert alle 30 Tage).
-- Der Zugangscode schützt die App-Dateien, nicht die Daten; die liegen ohnehin nur auf dem Gerät.
-- Die Werte sind Durchschnitte; einzelne Marken und Rezepte weichen ein paar Prozent ab.
+## 9. Remaining risks
+- Whoever has the unlocked iPhone sees the data (as with any app).
+- iOS may delete website data if the Home Screen app is not opened for a long time or is deleted → make a
+  "backup" regularly (the app reminds you every 30 days).
+- The access code protects the app files, not the data; that lives only on the device anyway.
+- The values are averages; individual brands and recipes differ by a few percent.
