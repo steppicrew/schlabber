@@ -57,9 +57,16 @@
           ]
         ],
         [
-          "Sicherung",
+          "Sicherung und Export",
           [
-            "Nur wenn du es auslöst, schreibt Schlabber alle Daten in eine Datei an den Ort, den du wählst; Schlabber selbst schickt sie nirgendwohin. Die Datei ist nicht verschlüsselt. Was danach mit ihr geschieht, liegt bei dir und dem Ort, an dem du sie gespeichert hast. Beim Einspielen liest Schlabber nur die Datei, die du auswählst."
+            "Nur wenn du es auslöst, schreibt Schlabber alle Daten in eine Datei an den Ort, den du wählst; Schlabber selbst schickt sie nirgendwohin. Die Sicherung enthält außerdem, was du eingeschaltet hattest (Erinnerungen, Health Connect, Apps, an die gesendet wird), damit ein neues Gerät es dir wieder anbieten kann; Berechtigungen selbst enthält sie nicht. Auf Wunsch schützt du die Datei mit einem Passwort: Dann ist sie auf deinem Gerät verschlüsselt (AES-256), und ohne das Passwort kann niemand sie lesen – auch wir nicht, ein vergessenes Passwort lässt sich nicht wiederherstellen. Ohne Passwort ist die Datei nicht verschlüsselt. Beim Einspielen liest Schlabber nur die Datei, die du auswählst.",
+            "Ebenso nur auf deinen Wunsch erstellt Schlabber Pro eine Tabelle (CSV) oder einen Bericht (PDF) deiner Einträge für den gewählten Zeitraum und übergibt sie an den Ort oder die App, die du wählst. Was danach mit Sicherung oder Export geschieht, liegt bei dir und dem Ort, an dem du sie gespeichert hast."
+          ]
+        ],
+        [
+          "Kauf von Schlabber Pro",
+          [
+            "Schlabber Pro kaufst du über Google Play. Bezahlung, Konto und Beleg wickelt Google Play ab, nach der [Datenschutzerklärung von Google](https://policies.google.com/privacy). Die App spricht dafür nur mit der Play-Store-App auf deinem Gerät, nicht mit dem Internet, und erfährt dabei nur, ob Pro gekauft ist – keine Namen, keine Zahlungsdaten. Deine Getränke und dein Profil bekommt Google dabei nicht."
           ]
         ],
         [
@@ -71,7 +78,7 @@
         [
           "Keine Weitergabe",
           [
-            "Deine Daten werden an niemanden weitergegeben, auch nicht an die Entwickler. Die Android-App enthält keinen Code Dritter, der sie empfängt."
+            "Deine Daten werden an niemanden weitergegeben, auch nicht an die Entwickler. Die Android-App enthält keinen Code Dritter, der sie empfängt; die Kaufbibliothek von Google Play bekommt nur den Kauf selbst zu sehen, und ihr Telemetrie-Teil ist entfernt."
           ]
         ],
         [
@@ -135,9 +142,16 @@
           ]
         ],
         [
-          "Backup",
+          "Backup and export",
           [
-            "Only when you ask for it, Schlabber writes all its data into one file at the place you pick; Schlabber itself sends it nowhere. The file is not encrypted. What happens to it after that is up to you and the place you saved it to. Restoring reads only the file you pick."
+            "Only when you ask for it, Schlabber writes all its data into one file at the place you pick; Schlabber itself sends it nowhere. The backup also records what you had switched on (reminders, Health Connect, apps it sends to), so a new device can offer it to you again; it contains no permissions themselves. If you like, you protect the file with a password: it is then encrypted on your device (AES-256), and nobody can read it without the password – not even us; a forgotten password cannot be recovered. Without a password the file is not encrypted. Restoring reads only the file you pick.",
+            "Likewise only when you ask, Schlabber Pro makes a table (CSV) or a report (PDF) of your entries for the period you choose and hands it to the place or app you pick. What happens to a backup or export after that is up to you and the place you saved it to."
+          ]
+        ],
+        [
+          "Buying Schlabber Pro",
+          [
+            "You buy Schlabber Pro through Google Play. Google Play handles payment, account and receipt, under [Google's privacy policy](https://policies.google.com/privacy). For this the app talks only to the Play Store app on your device, not to the internet, and learns only whether Pro was bought – no names, no payment details. Google does not get your drinks or your profile from this."
           ]
         ],
         [
@@ -149,7 +163,7 @@
         [
           "No sharing",
           [
-            "Your data is never shared with anyone, including the developers. The Android app contains no third-party code that receives it."
+            "Your data is never shared with anyone, including the developers. The Android app contains no third-party code that receives it; Google Play's purchase library sees only the purchase itself, and its telemetry part is removed."
           ]
         ],
         [

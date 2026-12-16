@@ -1,7 +1,6 @@
-Die erste Version von Schlabber für Android:
-• Eine Katze, die sich mit allem füllt, was du trinkst
-• Über 45 Getränke mit echtem Wasseranteil, eigene Getränke
-• Tagesziel aus Profil und Geburtsjahr, wächst mit
-• Kalender, Tage am Stück und Tiere zum Sammeln
-• Erinnerungen, Health Connect und Austausch mit anderen Apps
-• Ohne Internet-Berechtigung, ohne Werbung, ohne Konto
+Neu in Schlabber:
+• Schlabber Pro: Export als Tabelle (CSV) und Bericht (PDF) für Woche, Monat, Jahr oder einen Zeitraum – einmal kaufen, alle künftigen Pro-Funktionen inklusive
+• Sicherung auf Wunsch mit Passwort geschützt
+• Neues Handy: Sicherung schon beim ersten Start einspielen, Erinnerungen und Health Connect gleich wieder einschalten
+• Sojamilch, Favoriten-Stern direkt beim Hinzufügen
+• Alle Texte in 24 Sprachen

@@ -1,7 +1,6 @@
-The first version of Schlabber for Android:
-• A cat that fills up with everything you drink
-• More than 45 drinks with their real water content, your own drinks
-• Daily goal from your profile and year of birth, grows with you
-• Calendar, days in a row and animals to collect
-• Reminders, Health Connect and exchange with other apps
-• No internet permission, no ads, no account
+New in Schlabber:
+• Schlabber Pro: export as a table (CSV) and a report (PDF) for a week, month, year or any period – buy once, every future Pro feature included
+• Backups can be protected with a password
+• New phone: restore a backup right at the first start and switch reminders and Health Connect back on
+• Soy milk, and a favourite star right in the add dialog
+• All texts in 24 languages
