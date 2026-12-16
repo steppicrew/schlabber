@@ -1,5 +1,5 @@
 // The Android status and navigation bars (the app runs edge to edge under them). The native side
-// reports their heights, which feed --sat/--sab next to env(safe-area-inset-*) (older WebViews report
+// reports their sizes, which feed --sat/--sab/--sal/--sar next to env(safe-area-inset-*) (older WebViews report
 // 0 there), and sets their icons dark on the light theme and light on the dark one.
 import { plugin, type Listener } from './native.ts';
 
@@ -17,6 +17,8 @@ export function startSystemBars(): void {
   void bars.addListener('insets', (i) => {
     root.setProperty('--inset-top', `${i.top}px`);
     root.setProperty('--inset-bottom', `${i.bottom}px`);
+    root.setProperty('--inset-left', `${i.left}px`);
+    root.setProperty('--inset-right', `${i.right}px`);
   });
   bars.refresh().catch(() => {});
 

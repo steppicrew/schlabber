@@ -17,6 +17,9 @@ $shared: (
   // systemBars.ts, because older WebViews report 0 for env() there
   'sat': max(env(safe-area-inset-top, 0px), var(--inset-top, 0px)),
   'sab': max(env(safe-area-inset-bottom, 0px), var(--inset-bottom, 0px)),
+  // left and right: in landscape the navigation buttons and a camera cutout sit at the sides
+  'sal': max(env(safe-area-inset-left, 0px), var(--inset-left, 0px)),
+  'sar': max(env(safe-area-inset-right, 0px), var(--inset-right, 0px)),
 );
 
 // Light theme (default).

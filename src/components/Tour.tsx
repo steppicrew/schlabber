@@ -46,15 +46,15 @@ export function useAutoTour(): void {
 
 const PAD = 8;   // room around the lit-up control
 
-/** The heights of the status bar and Android's navigation bar in px, as the CSS sees them (--sat/--sab
+/** The sizes of the status bar, Android's navigation bar and a camera cutout in px, as the CSS sees them (--sat/--sab
  *  combine env(safe-area-inset-*) with the insets the SystemBars plugin reports), measured on a probe. */
-function barInsets(): { top: number; bottom: number } {
+function barInsets(): { top: number; bottom: number; left: number; right: number } {
   const probe = document.createElement('div');
   probe.className = 'bar-probe';
   document.body.appendChild(probe);
   const r = probe.getBoundingClientRect();
   probe.remove();
-  return { top: r.top, bottom: window.innerHeight - r.bottom };
+  return { top: r.top, bottom: window.innerHeight - r.bottom, left: r.left, right: window.innerWidth - r.right };
 }
 
 export function Tour(): JSX.Element | null {
@@ -67,7 +67,7 @@ export function Tour(): JSX.Element | null {
   const end = useCallback((): void => {
     st.dismiss('tour', TOUR_DONE);
     useUi.setState({ tour: null });
-    document.getElementById('quick')?.scrollTo({ left: 0, behavior: 'smooth' });   // back to the newest drinks
+    document.getElementById('quick')?.scrollTo({ left: 0, top: 0, behavior: 'smooth' });   // back to the newest drinks
   }, []);
   const goTo = useCallback((i: number): void => {
     if (i >= steps.length) end();
@@ -86,8 +86,8 @@ export function Tour(): JSX.Element | null {
     const r = el?.getBoundingClientRect();
     if (!r || r.width === 0) {
       h.style.setProperty('display', 'none');
-      b.style.removeProperty('top');
-      b.style.removeProperty('bottom');
+      for (const k of ['top', 'bottom', 'left', 'right']) b.style.removeProperty(k);
+      b.classList.remove('side');
       return;
     }
     h.style.removeProperty('display');
@@ -95,12 +95,30 @@ export function Tour(): JSX.Element | null {
     h.style.setProperty('top', `${r.top - PAD}px`);
     h.style.setProperty('width', `${r.width + 2 * PAD}px`);
     h.style.setProperty('height', `${r.height + 2 * PAD}px`);
-    // the bubble goes under the control if it fits there, else above it; for a control too tall for
-    // either (the animal) it sits at the bottom of the screen, over the control's lower part
     // the room between the system bars (status bar, Android's navigation buttons), not the whole screen
     const bars = barInsets();
     const gap = PAD + 12;
-    const need = b.offsetHeight + gap + 16;
+    const edge = 16;
+    // landscape: beside the control if there is room (the cat on the left, the drink bar on the right)
+    const roomLeft = r.left - bars.left - gap - edge;
+    const roomRight = window.innerWidth - bars.right - r.right - gap - edge;
+    const side = window.innerWidth > window.innerHeight && Math.max(roomLeft, roomRight) >= 320 ? (roomRight >= roomLeft ? 'right' : 'left') : null;
+    b.classList.toggle('side', side !== null);
+    if (side) {
+      b.style.setProperty('left', side === 'right' ? `${r.right + gap}px` : `${bars.left + edge}px`);
+      b.style.setProperty('right', side === 'left' ? `${window.innerWidth - r.left + gap}px` : `${bars.right + edge}px`);
+      b.classList.remove('below', 'above');
+      const h = b.offsetHeight;   // measured at its new width
+      const top = Math.min(Math.max(r.top + r.height / 2 - h / 2, bars.top + edge), window.innerHeight - bars.bottom - edge - h);
+      b.style.setProperty('top', `${Math.max(bars.top + edge, top)}px`);
+      b.style.removeProperty('bottom');
+      return;
+    }
+    b.style.removeProperty('left');
+    b.style.removeProperty('right');
+    // otherwise under the control if it fits there, else above it; for a control too tall for either
+    // (the cat upright) at the bottom of the screen, over the control's lower part
+    const need = b.offsetHeight + gap + edge;
     const fitsBelow = window.innerHeight - bars.bottom - r.bottom >= need;
     const fitsAbove = r.top - bars.top >= need;
     b.classList.toggle('below', fitsBelow);
@@ -109,7 +127,7 @@ export function Tour(): JSX.Element | null {
       b.style.setProperty('top', `${r.bottom + gap}px`);
       b.style.removeProperty('bottom');
     } else {
-      b.style.setProperty('bottom', fitsAbove ? `${window.innerHeight - r.top + gap}px` : `${bars.bottom + 16}px`);
+      b.style.setProperty('bottom', fitsAbove ? `${window.innerHeight - r.top + gap}px` : `${bars.bottom + edge}px`);
       b.style.removeProperty('top');
     }
   }, [el]);

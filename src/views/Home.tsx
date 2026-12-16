@@ -87,7 +87,7 @@ export function Home(): JSX.Element {
   useEffect(() => {
     if (first === shownFirst.current) return;
     shownFirst.current = first;
-    bar.current?.scrollTo({ left: 0, behavior: 'smooth' });
+    bar.current?.scrollTo({ left: 0, top: 0, behavior: 'smooth' });   // top: the bar stands upright in landscape
   }, [first]);
   const tile = (d: st.Drink, isRecent: boolean): JSX.Element => (
     <button key={(isRecent ? 'r-' : 'q-') + d.id} className={clsx('qd', isRecent && 'recent')} onClick={() => openAdd(d.id)}
