@@ -1,16 +1,18 @@
 // Sharing an achievement as a picture (see lib/shareCard.ts): today's goal, or a new animal.
 import { animalById } from '../data.ts';
+import { CONFIG } from '../generated/config.ts';
 import * as st from '../store.ts';
 import { num, t } from '../i18n/index.ts';
 import { renderCard, type Card } from '../lib/shareCard.ts';
 import { liters } from '../lib/format.ts';
 import { toast } from '../ui.ts';
 import { shareFile } from './common.tsx';
+import { recommendText } from './recommend.tsx';
 
 async function share(card: Card): Promise<void> {
   try {
-    const png = await renderCard(card);
-    await shareFile(png, `schlabber-${st.today()}.png`, t('share.button'), '', t('share.downloaded'));
+    const png = await renderCard({ ...card, qr: { ...CONFIG.qrWebsite, url: CONFIG.website } });
+    await shareFile(png, `schlabber-${st.today()}.png`, t('share.button'), '', t('share.downloaded'), recommendText());
   } catch { toast(t('common.failed')); }
 }
 

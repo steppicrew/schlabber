@@ -17,14 +17,14 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 /**
- * Hands a file to Android's share menu (Signal, WhatsApp, Drive, e-mail …). The WebView has no Web
+ * Hands a file or a message to Android's share menu (Signal, WhatsApp, Drive, e-mail …). The WebView has no Web
  * Share API, and a download link does nothing there. The file goes to the app's cache, where the
  * FileProvider (res/xml/file_paths.xml) lends it to the chosen app; the previous one is replaced.
  */
 @CapacitorPlugin(name = "Share")
 public class SharePlugin extends Plugin {
 
-    /** {name, type, data (base64), title}. */
+    /** {name, type, data (base64), title, text}: text goes along as the message (Signal, WhatsApp show it). */
     @PluginMethod
     public void file(PluginCall call) {
         String name = call.getString("name", "schlabber");
@@ -54,10 +54,20 @@ public class SharePlugin extends Plugin {
             .setType(type)
             .putExtra(Intent.EXTRA_STREAM, uri)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        String text = call.getString("text", "");
+        if (!text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
         send.setClipData(ClipData.newRawUri(name, uri));   // lets the chooser show a preview
         Intent chooser = Intent.createChooser(send, call.getString("title", ""));
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         getActivity().startActivity(chooser);
+        call.resolve();
+    }
+
+    /** Shares a message, e.g. a link: {text, title}. */
+    @PluginMethod
+    public void text(PluginCall call) {
+        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.getString("text", ""));
+        getActivity().startActivity(Intent.createChooser(send, call.getString("title", "")));
         call.resolve();
     }
 }

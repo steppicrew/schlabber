@@ -53,7 +53,10 @@ export async function shareText(text: string, name: string, type: string, title:
 }
 
 /** The Android app's share menu (the WebView has no Web Share API). */
-const nativeShare = plugin<{ file(o: { name: string; type: string; data: string; title: string }): Promise<void> }>('Share');
+const nativeShare = plugin<{
+  file(o: { name: string; type: string; data: string; title: string; text?: string }): Promise<void>;
+  text(o: { text: string; title: string }): Promise<void>;
+}>('Share');
 
 /** Base64 of a blob, without the data-URL prefix. */
 const base64 = (blob: Blob): Promise<string> => new Promise((resolve, reject) => {
@@ -64,16 +67,16 @@ const base64 = (blob: Blob): Promise<string> => new Promise((resolve, reject) =>
 });
 
 /** Shares a file: Android's share menu in the app, the Web Share API or a download in a browser.
- *  shared / downloaded: the toasts for the two ways ('' for none). */
-export async function shareFile(blob: Blob, name: string, title: string, shared: string, downloaded: string): Promise<boolean> {
+ *  shared / downloaded: the toasts for the two ways ('' for none); text: a message to go with it. */
+export async function shareFile(blob: Blob, name: string, title: string, shared: string, downloaded: string, text = ''): Promise<boolean> {
   if (nativeShare) {
-    try { await nativeShare.file({ name, type: blob.type, data: await base64(blob), title }); if (shared) toast(shared); return true; }
+    try { await nativeShare.file({ name, type: blob.type, data: await base64(blob), title, text }); if (shared) toast(shared); return true; }
     catch { toast(t('common.failed')); return false; }
   }
   const file = new File([blob], name, { type: blob.type });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title });
+      await navigator.share({ files: [file], title, ...(text ? { text } : {}) });
       if (shared) toast(shared);
       return true;
     }
@@ -85,4 +88,13 @@ export async function shareFile(blob: Blob, name: string, title: string, shared:
   setTimeout(() => URL.revokeObjectURL(url), 5000);
   toast(downloaded);
   return true;
+}
+
+/** Shares a message (a link): Android's share menu, the Web Share API, else false (offer copying instead). */
+export async function shareMessage(text: string, title: string): Promise<boolean> {
+  try {
+    if (nativeShare) { await nativeShare.text({ text, title }); return true; }
+    if (navigator.share) { await navigator.share({ text, title }); return true; }
+  } catch (e) { if (e instanceof Error && e.name === 'AbortError') return true; }
+  return false;
 }

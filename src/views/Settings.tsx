@@ -13,7 +13,7 @@ import { isNative } from '../native.ts';
 import { CONFIG } from '../generated/config.ts';
 import { TopBar } from '../components/common.tsx';
 import { go, toast } from '../ui.ts';
-import { lastBackupText, openAdxRevoke, openBackup, openExport, openGoal, openProfile, openRestore, openWipe } from '../sheets/index.ts';
+import { lastBackupText, openAdxRevoke, openBackup, openExport, openGoal, openProfile, openRecommend, openRestore, openWipe } from '../sheets/index.ts';
 import { startTour } from '../components/Tour.tsx';
 
 
@@ -38,6 +38,7 @@ export function Settings(): JSX.Element {
         <div className="card">
           <button className="set-row" onClick={() => go('drinks')}><span className="grow"><span className="t">{t('settings.drinks')}</span><span className="s">{t('settings.drinksSub')}</span></span><span className="chev">›</span></button>
           <button className="set-row" onClick={() => { go('home'); startTour(); }}><span className="grow"><span className="t">{t('settings.tour')}</span><span className="s">{t('settings.tourSub')}</span></span><span className="chev">›</span></button>
+          <button className="set-row" onClick={openRecommend}><span className="grow"><span className="t">{t('recommend.title')}</span><span className="s">{t('recommend.sub')}</span></span><span className="chev">›</span></button>
           <button className="set-row" onClick={() => go('animals')}><span className="grow"><span className="t">{t('settings.animals')}</span><span className="s">{t('settings.animalsSub', { n: s.animals.unlocked.length, total: ANIMALS.length })}</span></span><span className="chev">›</span></button>
           <label className="set-row"><span className="grow"><span className="t">{t('settings.dayStart')}</span><span className="s">{t('settings.dayStartSub')}</span></span>
             <select className="input" value={s.settings.dayStart} onChange={(e) => st.setSetting('dayStart', +e.target.value)}>{[0, 1, 2, 3, 4, 5].map((h) => <option key={h} value={h}>{h}:00</option>)}</select></label>
@@ -60,7 +61,7 @@ export function Settings(): JSX.Element {
           <div className="btns"><button className="btn danger small" onClick={openWipe}>{t('settings.wipe')}</button></div>
         </div>
         <p className="foot-note">{t('settings.foot1', { n: s.entries.length })}<br />{t('settings.foot2')}<br />{t('settings.by')}{' '}
-          <a className="link" href="https://github.com/zissis2019" target="_blank" rel="noopener noreferrer">zissis2019</a> · <a className="link" href={`${CONFIG.privacy}${locale()}.html`} target="_blank" rel="noopener noreferrer">{t('settings.privacy')}</a> · <a className="link" href={`mailto:${CONFIG.contact}`}>{t('settings.contact')}</a></p>
+          <a className="link" href="https://github.com/zissis2019" target="_blank" rel="noopener noreferrer">zissis2019</a> · <a className="link" href={`${CONFIG.website}${locale()}.html`} target="_blank" rel="noopener noreferrer">{t('recommend.website')}</a> · <a className="link" href={`${CONFIG.privacy}${locale()}.html`} target="_blank" rel="noopener noreferrer">{t('settings.privacy')}</a> · <a className="link" href={`mailto:${CONFIG.contact}`}>{t('settings.contact')}</a></p>
       </div>
     </section>
   );

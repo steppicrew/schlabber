@@ -369,6 +369,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .rev-b { opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s; pointer-events: none; }
 .rev-b.show { opacity: 1; transform: none; pointer-events: auto; }
 .small-note { font-size: 13px !important; margin-top: 10px; }
+.qr { background: #fff; border-radius: var(--r); padding: 18px; width: min(280px, 100%); margin: 18px auto 8px; box-shadow: 0 2px 14px var(--shadow); }
+.qr svg { display: block; width: 100%; height: auto; fill: #1D2733; }   // dark on white in both themes: scanners need the contrast
+.qr-url { text-align: center; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; margin-bottom: 8px; }
 .small-note.warn { color: var(--yellow-ink); background: var(--yellow); border-radius: 12px; padding: 8px 12px; }
 
 /* Drinks from other apps (Android app): sender drink → Schlabber drink + amount */

@@ -14,6 +14,8 @@ export interface Card {
   title: string;
   lines: string[];
   footer: string;
+  /** a QR code in the corner (viewBox and path, see werkzeug/konfig.py) and the address under the footer */
+  qr?: { viewBox: string; path: string; url: string };
 }
 
 /** The custom properties the .animal rules use, resolved for the theme on screen. */
@@ -112,10 +114,30 @@ export async function renderCard(card: Card): Promise<Blob> {
     y += 6;
   });
 
-  // footer
+  // footer, with the QR code to the website beside it
   ctx.fillStyle = color('--muted', '#5B6B7B');
-  ctx.font = `700 34px ${font}`;
-  ctx.fillText(card.footer, W / 2, H - 56);
+  if (!card.qr) {
+    ctx.font = `700 34px ${font}`;
+    ctx.fillText(card.footer, W / 2, H - 56);
+  } else {
+    const size = 168, pad = 14, x = W - 56 - size, y = H - 56 - size;
+    ctx.textAlign = 'left';
+    ctx.font = `700 34px ${font}`;
+    ctx.fillText(card.footer, 64, H - 108);
+    ctx.font = `600 28px ${font}`;
+    ctx.fillText(card.qr.url.replace(/^https:\/\//, '').replace(/\/$/, ''), 64, H - 64);
+    ctx.fillStyle = '#fff';   // dark on white in both themes: scanners need the contrast
+    ctx.beginPath();
+    ctx.roundRect(x - pad, y - pad, size + 2 * pad, size + 2 * pad, 18);
+    ctx.fill();
+    const modules = Number(card.qr.viewBox.split(' ')[2]) || 1;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size / modules, size / modules);
+    ctx.fillStyle = '#1D2733';
+    ctx.fill(new Path2D(card.qr.path));
+    ctx.restore();
+  }
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('png'))), 'image/png'));
 }
