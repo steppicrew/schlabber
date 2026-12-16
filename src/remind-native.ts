@@ -1,34 +1,38 @@
-// Reminders in the Android app: scheduled on the phone with local notifications, no server, no network.
-// Same rule as the web version's server (netlify/lib/push-core.mjs due()): from `from` o'clock every
-// `every` minutes up to `to` o'clock, and none for the rest of a day once its goal is reached.
-// Notifications are planned HORIZON days ahead and replanned whenever the app's data changes, so
-// today's text knows how much is left. A phone left alone longer than that stops reminding.
+// Reminders in the Android app: scheduled on the phone, no server, no network. Same rule as the web
+// version's server (netlify/lib/push-core.mjs due()): from `from` o'clock every `every` minutes up to
+// `to` o'clock, and none for the rest of a day once its goal is reached.
+// The native Remind plugin (android/.../remind/Reminders.java) keeps only the next reminder scheduled
+// and writes its text when it fires, from the state handed over here after every change. Texts fixed
+// in advance went stale when a battery saver held a reminder back until after the next drink.
 import * as st from './store.ts';
 import { plugin } from './native.ts';
-import { locale, num, t as tr } from './i18n/index.ts';
+import { num, t as tr } from './i18n/index.ts';
 
-interface Notification {
-  id: number; title: string; body: string; channelId: string; smallIcon: string;
-  schedule?: { at: Date; allowWhileIdle: boolean };
-}
 type Permission = 'granted' | 'denied' | 'prompt' | 'prompt-with-rationale';
-/** The part of @capacitor/local-notifications the app uses. */
+/** The part of @capacitor/local-notifications still in use: the permission, and clearing the reminders
+ *  that versions up to 1.0.8 planned with it. */
 interface LocalNotifications {
   getPending(): Promise<{ notifications: { id: number }[] }>;
   cancel(o: { notifications: { id: number }[] }): Promise<void>;
-  schedule(o: { notifications: Notification[] }): Promise<unknown>;
-  createChannel(o: { id: string; name: string; description: string; importance: number }): Promise<void>;
   checkPermissions(): Promise<{ display: Permission }>;
   requestPermissions(): Promise<{ display: Permission }>;
 }
+interface RemindState {
+  from: number; to: number; every: number; dayStart: number;
+  day: string; reached: boolean; today: string; generic: string; titles: string[];
+  channel: string; channelDesc: string;
+}
+export interface PowerState { maker: string; optimized: boolean; restricted: boolean }
+interface Remind {
+  set(o: RemindState): Promise<void>;
+  off(): Promise<void>;
+  test(o: { title: string; body: string }): Promise<void>;
+  power(): Promise<PowerState>;
+  openSettings(): Promise<void>;
+}
 
 const LN = plugin<LocalNotifications>('LocalNotifications');
-const HORIZON = 14;
-const BASE_ID = 1000;          // ids BASE_ID + day * 100 + slot; the test uses TEST_ID
-const TEST_ID = 999;
-const CHANNEL = 'erinnerung';
-
-// Texts in the active language at planning time; a language change replans (locale is in sync's sig).
+const RM = plugin<Remind>('Remind');
 const TITLES = ['remind.title1', 'remind.title2', 'remind.title3', 'remind.title4'];
 
 function title(n: number, name: string): string {
@@ -44,32 +48,19 @@ function todayText(): string | null {
   return tr(st.totalOn(t) > 0 ? 'remind.left' : 'remind.nothing', { ml: num(left) });
 }
 
-/** Every reminder from now on for HORIZON days, as LocalNotifications wants them. */
-function plan(p: st.PushSettings): Notification[] {
+function current(p: st.PushSettings): RemindState {
   const name = st.state().profile?.name || '';
   const today = todayText();
-  const goalDone = st.reached(st.today());
-  const now = Date.now();
-  const out: Notification[] = [];
-  for (let day = 0; day < HORIZON; day++) {
-    // Calendar days; a reminder before "Neuer Tag beginnt um" still says the generic text.
-    const base = new Date(); base.setHours(0, 0, 0, 0); base.setDate(base.getDate() + day);
-    let slot = 0;
-    for (let min = p.from * 60; min <= p.to * 60; min += p.every, slot++) {
-      const at = new Date(base); at.setMinutes(min);
-      if (at.getTime() <= now + 60000) continue;
-      if (day === 0 && goalDone) continue;
-      out.push({
-        id: BASE_ID + day * 100 + slot,
-        title: title(day + slot, name),
-        body: day === 0 && today ? today : tr('remind.generic'),
-        channelId: CHANNEL,
-        smallIcon: 'ic_stat_schlabber',
-        schedule: { at, allowWhileIdle: true },
-      });
-    }
-  }
-  return out;
+  return {
+    from: p.from, to: p.to, every: p.every, dayStart: st.state().settings.dayStart,
+    day: st.today(), reached: today === null, today: today ?? '', generic: tr('remind.generic'),
+    titles: TITLES.map((_, i) => title(i, name)), channel: tr('remind.channel'), channelDesc: tr('remind.channelDesc'),
+  };
+}
+
+function rm(): Remind {
+  if (!RM) throw new Error(tr('errors.noNotif'));
+  return RM;
 }
 
 function ln(): LocalNotifications {
@@ -77,17 +68,15 @@ function ln(): LocalNotifications {
   return LN;
 }
 
-async function cancelAll(): Promise<void> {
+let cleared = false;
+/** Once per start: the reminders older versions planned ahead, and an alarm left behind while the
+ *  reminders are off (a restored backup turns them off without asking the phone). */
+async function clearOld(on: boolean): Promise<void> {
+  if (cleared) return;
+  cleared = true;
   const { notifications } = await ln().getPending();
   if (notifications.length) await ln().cancel({ notifications: notifications.map((n) => ({ id: n.id })) });
-}
-
-let channelLang = '';
-/** Creates the channel, or renames it after a language change (Android keeps the user's settings). */
-async function channel(): Promise<void> {
-  if (channelLang === locale()) return;
-  await ln().createChannel({ id: CHANNEL, name: tr('remind.channel'), description: tr('remind.channelDesc'), importance: 4 });
-  channelLang = locale();
+  if (!on) await rm().off();
 }
 
 /** Always 'ok': the permission is asked when reminders are switched on. */
@@ -104,33 +93,39 @@ export async function enable(): Promise<void> {
 
 export async function disable(): Promise<void> {
   st.setPush({ on: false, sent: '' });
-  await cancelAll();
+  await rm().off();
 }
 
 export async function sendTest(): Promise<void> {
-  await channel();
-  await ln().schedule({ notifications: [{
-    id: TEST_ID, title: title(0, st.state().profile?.name || ''), body: todayText() || tr('remind.done'),
-    channelId: CHANNEL, smallIcon: 'ic_stat_schlabber',   // no schedule: shown right away, not after an inexact alarm
-  }] });
+  await rm().test({ title: title(0, st.state().profile?.name || ''), body: todayText() || tr('remind.done') });
+}
+
+/** Whether battery saving may hold the reminders back; null in the browser. */
+export const power = async (): Promise<PowerState | null> => (RM ? RM.power() : null);
+export const openAppSettings = async (): Promise<void> => rm().openSettings();
+
+/** A short fingerprint: settings.push.sent keeps at most 60 characters, a full state is longer. */
+function hash(text: string): string {
+  let h = 5381;
+  for (let i = 0; i < text.length; i++) h = (Math.imul(h, 33) ^ text.charCodeAt(i)) >>> 0;
+  return `${text.length}.${h.toString(36)}`;
 }
 
 let running: Promise<void> | null = null;
 let again = false;
-/** Replans when anything that shapes the reminders changed; overlapping calls collapse into one more run. */
+/** Hands the current state to the phone when anything the reminder says or when it comes changed;
+ *  overlapping calls collapse into one more run. */
 export async function sync(force = false): Promise<void> {
   const p = st.state().settings.push;
-  if (!p.on) return;
-  const t = st.today();
-  const sig = `${t}|${todayText() || 'done'}|${p.from}|${p.to}|${p.every}|${st.state().profile?.name || ''}|${locale()}`;
+  if (!p.on) { await clearOld(false).catch(() => {}); return; }
+  const s = current(p);
+  const sig = hash(JSON.stringify(s));
   if (!force && p.sent === sig) return;
   if (running) { again = true; return running; }
   running = (async () => {
     try {
-      await channel();
-      await cancelAll();
-      const list = plan(p);
-      if (list.length) await ln().schedule({ notifications: list });
+      await clearOld(true);
+      await rm().set(s);
       st.setPush({ sent: sig });
     } finally {
       running = null;

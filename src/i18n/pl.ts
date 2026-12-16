@@ -247,6 +247,8 @@ const pl: Catalogue = {
   'remind.homescreen': 'Otwórz Schlabbera ikoną na ekranie głównym (nie w Safari), wtedy włączysz tu przypomnienia.',
   'remind.unsupported': 'Ta przeglądarka nie obsługuje powiadomień.',
   'remind.denied': 'Powiadomienia dla Schlabbera są zablokowane. Możesz je włączyć w Ustawienia ➔ Powiadomienia ➔ Schlabber.',
+  'remind.battery': 'Twój telefon oszczędza baterię, wstrzymując Schlabber w tle – przypomnienia przychodzą wtedy za późno albo wcale. W ustawieniach aplikacji ustaw Bateria na „Bez ograniczeń”.',
+  'remind.batteryOpen': 'Otwórz ustawienia',
   'remind.toggle': 'Przypominaj mi o piciu',
   'remind.toggleSub': 'Powiadomienie otwiera Schlabbera · milknie po osiągnięciu celu',
   'remind.from': 'Od',

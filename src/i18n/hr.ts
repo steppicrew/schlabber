@@ -251,6 +251,8 @@ const hr: Catalogue = {
   'remind.homescreen': 'Otvori Schlabber preko ikone na početnom zaslonu (ne u Safariju), pa ovdje možeš uključiti podsjetnike.',
   'remind.unsupported': 'Ovaj preglednik ne može prikazivati obavijesti.',
   'remind.denied': 'Obavijesti su za Schlabber blokirane. Možeš ih dopustiti u Postavke ➔ Obavijesti ➔ Schlabber.',
+  'remind.battery': 'Tvoj mobitel štedi bateriju pauziranjem Schlabbera u pozadini, pa podsjetnici stižu kasno ili uopće ne stižu. U postavkama aplikacije postavi Baterija na „Bez ograničenja”.',
+  'remind.batteryOpen': 'Otvori postavke',
   'remind.toggle': 'Podsjeti me da pijem',
   'remind.toggleSub': 'Obavijest otvara Schlabber · prestaje kad postigneš cilj',
   'remind.from': 'Od',

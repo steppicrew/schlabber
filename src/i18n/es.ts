@@ -247,6 +247,8 @@ const es: Catalogue = {
   'remind.homescreen': 'Abre Schlabber desde su icono en la pantalla de inicio (no en Safari) y podrás activar aquí los recordatorios.',
   'remind.unsupported': 'Este navegador no puede mostrar notificaciones.',
   'remind.denied': 'Las notificaciones están bloqueadas para Schlabber. Puedes permitirlas en Ajustes ➔ Notificaciones ➔ Schlabber.',
+  'remind.battery': 'Tu móvil ahorra batería pausando Schlabber en segundo plano, así que los recordatorios llegan tarde o no llegan. En los ajustes de la app, pon Batería en «Sin restricciones».',
+  'remind.batteryOpen': 'Abrir ajustes',
   'remind.toggle': 'Recordarme beber',
   'remind.toggleSub': 'La notificación abre Schlabber · se detiene al cumplir el objetivo',
   'remind.from': 'Desde',

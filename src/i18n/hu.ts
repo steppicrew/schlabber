@@ -247,6 +247,8 @@ const hu: Catalogue = {
   'remind.homescreen': 'Nyisd meg a Schlabbert a kezdőképernyőn lévő ikonjáról (nem a Safariban), és itt bekapcsolhatod az emlékeztetőket.',
   'remind.unsupported': 'Ez a böngésző nem tud értesítéseket megjeleníteni.',
   'remind.denied': 'Az értesítések le vannak tiltva a Schlabbernél. Engedélyezheted őket itt: Beállítások ➔ Értesítések ➔ Schlabber.',
+  'remind.battery': 'A telefonod úgy takarékoskodik az akkuval, hogy a háttérben szünetelteti a Schlabbert – így az emlékeztetők késve vagy egyáltalán nem érkeznek. Az alkalmazás beállításaiban az Akkumulátornál válaszd a „Nincs korlátozás” lehetőséget.',
+  'remind.batteryOpen': 'Beállítások megnyitása',
   'remind.toggle': 'Emlékeztess az ivásra',
   'remind.toggleSub': 'Az értesítés megnyitja a Schlabbert · leáll, ha teljesíted a célod',
   'remind.from': 'Ettől',

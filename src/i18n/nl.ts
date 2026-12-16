@@ -247,6 +247,8 @@ const nl: Catalogue = {
   'remind.homescreen': 'Open Schlabber via het icoon op je beginscherm (niet in Safari), dan kun je hier herinneringen aanzetten.',
   'remind.unsupported': 'Deze browser kan geen meldingen tonen.',
   'remind.denied': 'Meldingen zijn geblokkeerd voor Schlabber. Je kunt ze toestaan via Instellingen ➔ Meldingen ➔ Schlabber.',
+  'remind.battery': 'Je telefoon bespaart batterij door Schlabber op de achtergrond te pauzeren, waardoor herinneringen te laat of helemaal niet komen. Zet in de app-instellingen Batterij op ‘Geen beperkingen’.',
+  'remind.batteryOpen': 'Instellingen openen',
   'remind.toggle': 'Herinner me aan drinken',
   'remind.toggleSub': 'De melding opent Schlabber · stopt zodra je je doel haalt',
   'remind.from': 'Van',

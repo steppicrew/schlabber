@@ -247,6 +247,8 @@ const da: Catalogue = {
   'remind.homescreen': 'Åbn Schlabber fra ikonet på hjemmeskærmen (ikke i Safari), så kan du slå påmindelser til her.',
   'remind.unsupported': 'Denne browser kan ikke vise notifikationer.',
   'remind.denied': 'Notifikationer er blokeret for Schlabber. Du kan tillade dem under Indstillinger ➔ Notifikationer ➔ Schlabber.',
+  'remind.battery': 'Din telefon sparer strøm ved at sætte Schlabber på pause i baggrunden, så påmindelser kommer for sent eller slet ikke. Sæt Batteri til “Ingen begrænsninger” i appens indstillinger.',
+  'remind.batteryOpen': 'Åbn indstillinger',
   'remind.toggle': 'Mind mig om at drikke',
   'remind.toggleSub': 'Notifikationen åbner Schlabber · stopper, når du når dit mål',
   'remind.from': 'Fra',

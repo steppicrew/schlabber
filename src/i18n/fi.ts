@@ -247,6 +247,8 @@ const fi: Catalogue = {
   'remind.homescreen': 'Avaa Schlabber sen kuvakkeesta aloitusnäytöltä (ei Safarissa), niin voit ottaa muistutukset käyttöön täällä.',
   'remind.unsupported': 'Tämä selain ei pysty näyttämään ilmoituksia.',
   'remind.denied': 'Ilmoitukset on estetty Schlabberilta. Voit sallia ne kohdassa Asetukset ➔ Ilmoitukset ➔ Schlabber.',
+  'remind.battery': 'Puhelimesi säästää akkua keskeyttämällä Schlabberin taustalla, joten muistutukset tulevat myöhässä tai eivät ollenkaan. Valitse sovelluksen asetuksista Akku-kohtaan ”Ei rajoituksia”.',
+  'remind.batteryOpen': 'Avaa asetukset',
   'remind.toggle': 'Muistuta juomaan',
   'remind.toggleSub': 'Ilmoitus avaa Schlabberin · loppuu, kun saavutat tavoitteesi',
   'remind.from': 'Alkaen',

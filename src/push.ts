@@ -66,6 +66,10 @@ export const sendTest = async (): Promise<void> => {
   await api({ action: 'test', id: st.state().settings.push.id });
 };
 
+/** Android app: whether battery saving may hold the reminders back, and Schlabber's app settings. */
+export const power = local.power;
+export const openAppSettings = local.openAppSettings;
+
 let busy = false;
 /** Tells the server the current window and whether today's goal is reached (only when something changed). */
 export async function sync(force = false): Promise<void> {

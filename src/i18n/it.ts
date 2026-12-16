@@ -247,6 +247,8 @@ const it: Catalogue = {
   'remind.homescreen': 'Apri Schlabber dalla sua icona nella schermata Home (non in Safari), poi qui potrai attivare i promemoria.',
   'remind.unsupported': 'Questo browser non può mostrare notifiche.',
   'remind.denied': 'Le notifiche per Schlabber sono bloccate. Puoi consentirle in Impostazioni ➔ Notifiche ➔ Schlabber.',
+  'remind.battery': 'Il tuo telefono risparmia batteria mettendo in pausa Schlabber in background, quindi i promemoria arrivano in ritardo o non arrivano. Nelle impostazioni dell’app, imposta Batteria su «Nessuna restrizione».',
+  'remind.batteryOpen': 'Apri impostazioni',
   'remind.toggle': 'Ricordami di bere',
   'remind.toggleSub': 'La notifica apre Schlabber · si ferma quando raggiungi l’obiettivo',
   'remind.from': 'Dalle',

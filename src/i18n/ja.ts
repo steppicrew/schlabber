@@ -247,6 +247,8 @@ const ja: Catalogue = {
   'remind.homescreen': 'ホーム画面のアイコンからSchlabberを開くと（Safariではなく）、ここでリマインダーをオンにできます。',
   'remind.unsupported': 'このブラウザは通知を表示できません。',
   'remind.denied': 'Schlabberの通知がブロックされています。設定 ➔ 通知 ➔ Schlabber で許可できます。',
+  'remind.battery': 'スマホがバッテリー節約のためにSchlabberをバックグラウンドで停止しているため、リマインダーが遅れたり届かなかったりします。アプリの設定でバッテリーを「制限なし」にしてください。',
+  'remind.batteryOpen': '設定を開く',
   'remind.toggle': '水分補給をリマインド',
   'remind.toggleSub': '通知からSchlabberが開く · 目標を達成したら止まる',
   'remind.from': '開始',

@@ -247,6 +247,8 @@ const cs: Catalogue = {
   'remind.homescreen': 'Otevři Schlabber ikonou na ploše (ne v Safari), pak tu můžeš připomínky zapnout.',
   'remind.unsupported': 'Tento prohlížeč neumí zobrazovat oznámení.',
   'remind.denied': 'Oznámení jsou pro Schlabber zablokovaná. Povolit je můžeš v Nastavení ➔ Oznámení ➔ Schlabber.',
+  'remind.battery': 'Tvůj telefon šetří baterii tím, že Schlabber na pozadí pozastavuje – připomínky pak chodí pozdě nebo vůbec. V nastavení aplikace nastav u Baterie „Bez omezení“.',
+  'remind.batteryOpen': 'Otevřít nastavení',
   'remind.toggle': 'Připomínat pití',
   'remind.toggleSub': 'Oznámení otevře Schlabber · přestane, jakmile splníš cíl',
   'remind.from': 'Od',

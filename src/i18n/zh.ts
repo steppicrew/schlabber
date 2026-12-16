@@ -247,6 +247,8 @@ const zh: Catalogue = {
   'remind.homescreen': '请从主屏幕上的图标打开Schlabber（不要在Safari中打开），然后就能在这里开启提醒。',
   'remind.unsupported': '这个浏览器无法显示通知。',
   'remind.denied': 'Schlabber的通知已被屏蔽。你可以在 设置 ➔ 通知 ➔ Schlabber 中允许。',
+  'remind.battery': '你的手机为省电会在后台暂停 Schlabber，提醒因此会延迟或收不到。请在应用设置中将电池设为“无限制”。',
+  'remind.batteryOpen': '打开设置',
   'remind.toggle': '提醒我喝水',
   'remind.toggleSub': '通知会打开Schlabber · 达标后停止',
   'remind.from': '从',

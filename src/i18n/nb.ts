@@ -247,6 +247,8 @@ const nb: Catalogue = {
   'remind.homescreen': 'Åpne Schlabber fra ikonet på startskjermen (ikke i Safari), så kan du slå på påminnelser her.',
   'remind.unsupported': 'Denne nettleseren kan ikke vise varsler.',
   'remind.denied': 'Varsler er blokkert for Schlabber. Du kan tillate dem under Innstillinger ➔ Varslinger ➔ Schlabber.',
+  'remind.battery': 'Telefonen din sparer batteri ved å sette Schlabber på pause i bakgrunnen, så påminnelser kommer for sent eller ikke i det hele tatt. Sett Batteri til «Ingen begrensninger» i appinnstillingene.',
+  'remind.batteryOpen': 'Åpne innstillinger',
   'remind.toggle': 'Minn meg på å drikke',
   'remind.toggleSub': 'Varselet åpner Schlabber · stopper når du når målet',
   'remind.from': 'Fra',

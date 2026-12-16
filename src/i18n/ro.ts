@@ -247,6 +247,8 @@ const ro: Catalogue = {
   'remind.homescreen': 'Deschide Schlabber din pictograma de pe ecranul principal (nu din Safari), apoi poți porni mementourile aici.',
   'remind.unsupported': 'Acest browser nu poate afișa notificări.',
   'remind.denied': 'Notificările sunt blocate pentru Schlabber. Le poți permite în Setări ➔ Notificări ➔ Schlabber.',
+  'remind.battery': 'Telefonul tău economisește bateria punând Schlabber pe pauză în fundal, așa că mementourile vin târziu sau deloc. În setările aplicației, setează Baterie la „Fără restricții”.',
+  'remind.batteryOpen': 'Deschide setările',
   'remind.toggle': 'Amintește-mi să beau',
   'remind.toggleSub': 'Notificarea deschide Schlabber · se oprește când ți-ai atins ținta',
   'remind.from': 'De la',

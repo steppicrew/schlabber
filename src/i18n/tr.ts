@@ -247,6 +247,8 @@ const trCat: Catalogue = {
   'remind.homescreen': 'Schlabber’ı ana ekrandaki simgesinden aç (Safari’de değil), sonra hatırlatıcıları buradan açabilirsin.',
   'remind.unsupported': 'Bu tarayıcı bildirim gösteremiyor.',
   'remind.denied': 'Schlabber için bildirimler engelli. Ayarlar ➔ Bildirimler ➔ Schlabber altından izin verebilirsin.',
+  'remind.battery': 'Telefonun pil tasarrufu için Schlabber’ı arka planda duraklatıyor; bu yüzden hatırlatmalar geç geliyor ya da hiç gelmiyor. Uygulama ayarlarında Pil seçeneğini “Kısıtlama yok” olarak ayarla.',
+  'remind.batteryOpen': 'Ayarları aç',
   'remind.toggle': 'İçmeyi hatırlat',
   'remind.toggleSub': 'Bildirim Schlabber’ı açar · hedefe ulaşınca durur',
   'remind.from': 'Başlangıç',

@@ -247,6 +247,8 @@ const sv: Catalogue = {
   'remind.homescreen': 'Öppna Schlabber från ikonen på hemskärmen (inte i Safari), så kan du slå på påminnelser här.',
   'remind.unsupported': 'Den här webbläsaren kan inte visa notiser.',
   'remind.denied': 'Notiser är blockerade för Schlabber. Du kan tillåta dem under Inställningar ➔ Notiser ➔ Schlabber.',
+  'remind.battery': 'Din telefon sparar batteri genom att pausa Schlabber i bakgrunden, så påminnelser kommer sent eller inte alls. Ställ in Batteri på ”Inga begränsningar” i appens inställningar.',
+  'remind.batteryOpen': 'Öppna inställningar',
   'remind.toggle': 'Påminn mig om att dricka',
   'remind.toggleSub': 'Notisen öppnar Schlabber · slutar när du nått ditt mål',
   'remind.from': 'Från',

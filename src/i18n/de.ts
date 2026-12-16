@@ -245,6 +245,8 @@ const de: Catalogue = {
   'remind.homescreen': 'Öffne Schlabber über das Icon auf dem Home-Bildschirm (nicht in Safari), dann kannst du hier Erinnerungen einschalten.',
   'remind.unsupported': 'Dieser Browser kann keine Mitteilungen anzeigen.',
   'remind.denied': 'Mitteilungen sind für Schlabber gesperrt. Erlauben kannst du sie unter Einstellungen ➔ Mitteilungen ➔ Schlabber.',
+  'remind.battery': 'Dein Handy spart Akku, indem es Schlabber im Hintergrund anhält – dann kommen Erinnerungen zu spät oder gar nicht. Stell in den App-Einstellungen unter Akku „Keine Einschränkungen“ ein.',
+  'remind.batteryOpen': 'Einstellungen öffnen',
   'remind.toggle': 'Ans Trinken erinnern',
   'remind.toggleSub': 'Mitteilung öffnet direkt Schlabber · stoppt, sobald dein Ziel erreicht ist',
   'remind.from': 'Von',

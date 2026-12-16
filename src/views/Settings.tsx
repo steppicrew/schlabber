@@ -1,4 +1,4 @@
-import { Fragment, useState, type JSX, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type JSX, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { ANIMALS } from '../data.ts';
 import * as st from '../store.ts';
@@ -108,9 +108,37 @@ function ReminderCard({ p }: { p: st.PushSettings }): JSX.Element {
         <div className="set-row"><span className="grow"><span className="t">{t('remind.to')}</span></span>{opt('to', hours(15, 23), (h) => `${h}:00`)}</div>
         <div className="set-row"><span className="grow"><span className="t">{t('remind.every')}</span></span>{opt('every', [60, 90, 120, 180], (m) => (m === 90 ? t('remind.h90') : t('remind.hours', { n: m / 60 })))}</div>
         <div className="btns"><button className="btn soft small" disabled={busy} onClick={() => void test()}>{t('remind.test')}</button></div>
+        <PowerHint />
       </>}
       {note}
     </>
+  );
+}
+
+/** Makers whose battery saving is known to hold reminders back (dontkillmyapp.com). */
+const STRICT_MAKERS = ['xiaomi', 'redmi', 'poco', 'huawei', 'honor', 'samsung', 'oneplus', 'oppo', 'realme', 'vivo', 'meizu', 'asus', 'tecno', 'infinix'];
+
+/** Android app: a hint while battery saving may hold the reminders back, with a way to Schlabber's app settings. */
+function PowerHint(): JSX.Element | null {
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const check = (): void => {
+      push.power().then((s) => {
+        if (live) setHold(!!s && (s.restricted || (s.optimized && STRICT_MAKERS.includes(s.maker))));
+      }).catch(() => {});
+    };
+    check();
+    const back = (): void => { if (!document.hidden) check(); };   // after a visit to the settings
+    document.addEventListener('visibilitychange', back);
+    return () => { live = false; document.removeEventListener('visibilitychange', back); };
+  }, []);
+  if (!hold) return null;
+  return (
+    <div className="small-note warn">
+      <p>{t('remind.battery')}</p>
+      <div className="btns"><button className="btn soft small" onClick={() => void push.openAppSettings().catch(() => {})}>{t('remind.batteryOpen')} ➔</button></div>
+    </div>
   );
 }
 

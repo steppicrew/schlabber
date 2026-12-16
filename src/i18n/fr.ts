@@ -247,6 +247,8 @@ const fr: Catalogue = {
   'remind.homescreen': 'Ouvre Schlabber depuis son icône sur l’écran d’accueil (pas dans Safari), tu pourras alors activer les rappels ici.',
   'remind.unsupported': 'Ce navigateur ne peut pas afficher de notifications.',
   'remind.denied': 'Les notifications sont bloquées pour Schlabber. Tu peux les autoriser dans Réglages ➔ Notifications ➔ Schlabber.',
+  'remind.battery': 'Ton téléphone économise la batterie en mettant Schlabber en pause en arrière-plan : les rappels arrivent alors en retard, voire pas du tout. Dans les paramètres de l’app, règle Batterie sur « Aucune restriction ».',
+  'remind.batteryOpen': 'Ouvrir les paramètres',
   'remind.toggle': 'Me rappeler de boire',
   'remind.toggleSub': 'La notification ouvre Schlabber · s’arrête une fois l’objectif atteint',
   'remind.from': 'De',
