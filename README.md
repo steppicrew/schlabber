@@ -78,6 +78,9 @@ Kopie in [PRIVACY.md](PRIVACY.md). Der Text steht pro Sprache in `werkzeug/priva
 mehr = ein Eintrag mehr); `werkzeug/privacy.py` erzeugt daraus PRIVACY.md und je Sprache eine Seite in
 `docs/privacy/`, deren `index.html` zur Sprache des Browsers weiterleitet.
 
+Webseite: https://steppicrew.github.io/schlabber/ – `werkzeug/website.py` baut sie aus den Play-Texten in
+`store-listing/` (je Sprache eine Seite in `docs/`).
+
 ## Sicherheit
 
 - Zugangscode vor jeder Datei (Edge Function, Rate-Limit, nur Hash auf dem Server)

@@ -5,9 +5,14 @@
 
 The keys and their meaning are in .env.example. src/generated/config.ts is committed, so the app and its deploy
 work from a plain clone. The privacy policy has its own generator: werkzeug/privacy.py.
+
+The links to recommend the app (Google Play, the website) go into config.ts with a QR code each, made here with
+qrencode: two constants do not need a QR library in the app.
 """
+import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +20,8 @@ ROOT = os.path.dirname(HERE)
 ENV_FILE = os.path.join(ROOT, '.env')
 CONFIG_TS = os.path.join(ROOT, 'src', 'generated', 'config.ts')
 CONFIG_XML = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res', 'values', 'config.xml')
-KEYS = ('CONTACT_EMAIL', 'PRIVACY_URL')
+CAPACITOR = os.path.join(ROOT, 'capacitor.config.json')
+KEYS = ('CONTACT_EMAIL', 'PRIVACY_URL', 'WEBSITE_URL')
 
 
 def read_env(path: str) -> dict[str, str]:
@@ -42,9 +48,25 @@ def config() -> dict[str, str]:
         out[key] = value
     if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[a-z]{2,}', out['CONTACT_EMAIL']):
         raise SystemExit('CONTACT_EMAIL ist keine E-Mail-Adresse.')
-    if not out['PRIVACY_URL'].startswith('https://'):
-        raise SystemExit('PRIVACY_URL muss mit https:// beginnen.')
+    for key in ('PRIVACY_URL', 'WEBSITE_URL'):
+        if not out[key].startswith('https://'):
+            raise SystemExit(f'{key} muss mit https:// beginnen.')
+    with open(CAPACITOR, encoding='utf-8') as f:
+        app_id = str(json.load(f)['appId'])
+    out['PLAY_URL'] = f'https://play.google.com/store/apps/details?id={app_id}'
     return out
+
+
+def qr(url: str) -> tuple[str, str]:
+    """A QR code as (viewBox, path): one square path per dark module, no quiet zone (the app adds padding)."""
+    try:
+        out = subprocess.run(['qrencode', '-t', 'ASCII', '-m', '0', '-l', 'M', url],
+                             check=True, capture_output=True, text=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        raise SystemExit(f'qrencode fehlt oder scheitert ({e}); installieren, z. B. pacman -S qrencode.') from e
+    rows = [line[::2] for line in out.splitlines() if line]   # qrencode's ASCII draws a module as two characters
+    path = ''.join(f'M{x} {y}h1v1h-1z' for y, row in enumerate(rows) for x, c in enumerate(row) if c == '#')
+    return f'0 0 {len(rows)} {len(rows)}', path
 
 
 def js_string(value: str) -> str:
@@ -57,8 +79,17 @@ def render_config_ts(values: dict[str, str]) -> str:
         'export const CONFIG = Object.freeze({\n'
         f"  contact: {js_string(values['CONTACT_EMAIL'])},\n"
         f"  privacy: {js_string(values['PRIVACY_URL'])},\n"
+        f"  website: {js_string(values['WEBSITE_URL'])},\n"
+        f"  play: {js_string(values['PLAY_URL'])},\n"
+        f"  qrWebsite: {qr_ts(values['WEBSITE_URL'])},\n"
+        f"  qrPlay: {qr_ts(values['PLAY_URL'])},\n"
         '} as const);\n'
     )
+
+
+def qr_ts(url: str) -> str:
+    view_box, path = qr(url)
+    return f'{{ viewBox: {js_string(view_box)}, path: {js_string(path)} }}'
 
 
 def xml_text(value: str) -> str:
