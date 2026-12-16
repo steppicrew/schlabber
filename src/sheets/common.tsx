@@ -4,6 +4,7 @@ import { date as fmtDate, t } from '../i18n/index.ts';
 import { closeSheet, toast, useUi } from '../ui.ts';
 import { blub, celebrate, confetti, dropAnimation } from '../lib/effects.ts';
 import { signed } from '../lib/format.ts';
+import { plugin } from '../native.ts';
 
 /** A sheet's title row: optional icon, title, optional subline, optional extra button and the close button. */
 export function SheetHead({ icon, title, sub, extra }: { icon?: ReactNode; title: ReactNode; sub?: ReactNode; extra?: ReactNode }): JSX.Element {
@@ -48,7 +49,27 @@ export function afterAdd(e: st.Entry, before: number, pendingBefore: number, ope
 /** Shares a text as a file through Android's share sheet (or downloads it in a browser); true when done.
  *  shared / downloaded: the toasts for the two ways. */
 export async function shareText(text: string, name: string, type: string, title: string, shared: string, downloaded: string): Promise<boolean> {
-  const file = new File([text], name, { type });
+  return shareFile(new Blob([text], { type }), name, title, shared, downloaded);
+}
+
+/** The Android app's share menu (the WebView has no Web Share API). */
+const nativeShare = plugin<{ file(o: { name: string; type: string; data: string; title: string }): Promise<void> }>('Share');
+
+/** Base64 of a blob, without the data-URL prefix. */
+const base64 = (blob: Blob): Promise<string> => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(String(r.result).replace(/^[^,]*,/, ''));
+  r.onerror = () => reject(r.error ?? new Error('read'));
+  r.readAsDataURL(blob);
+});
+
+/** Shares a file: Android's share menu in the app, the Web Share API or a download in a browser. */
+export async function shareFile(blob: Blob, name: string, title: string, shared: string, downloaded: string): Promise<boolean> {
+  if (nativeShare) {
+    try { await nativeShare.file({ name, type: blob.type, data: await base64(blob), title }); toast(shared); return true; }
+    catch { toast(t('common.failed')); return false; }
+  }
+  const file = new File([blob], name, { type: blob.type });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title });
