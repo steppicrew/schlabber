@@ -533,7 +533,7 @@ const da: Catalogue = {
   'tour.cat.t': 'Dit dyr fyldes op',
   'tour.cat.b': 'Jo mere du drikker, jo fyldigere bliver det. Det tæller det vand, din krop holder på fra en drik: vand og te næsten helt, kaffe lidt mindre, alkoholiske drikke meget mindre, og spiritus trækker endda vand ud. Ovenover ser du, hvor meget af dit dagsmål du har nået.',
   'tour.quick.t': 'Tilføj med ét tryk',
-  'tour.quick.b': 'Tryk på en drik for at tilføje den. Schlabber husker din seneste mængde (og mælk) for hver drik. De drikke, du har tilføjet senest, kommer først, derefter dine favoritter (★ under Indstillinger → Drikke).',
+  'tour.quick.b': 'Tryk på en drik for at tilføje den. Schlabber husker din seneste mængde (og mælk) for hver drik. De drikke, du har tilføjet senest, kommer først, derefter dine favoritter (★ under Indstillinger ➔ Drikke).',
   'tour.all.t': 'Alle drikke',
   'tour.all.b': 'Her finder du alle drikke, kan lave dine egne og ændre den sædvanlige glasstørrelse. Du kan ændre dag og tid, når du tilføjer.',
   'tour.streak.t': 'Dage i træk',

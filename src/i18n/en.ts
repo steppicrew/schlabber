@@ -533,7 +533,7 @@ const en: Catalogue = {
   'tour.cat.t': 'Your animal fills up',
   'tour.cat.b': 'The more you drink, the fuller it gets. It counts the water your body keeps from a drink: water and tea almost fully, coffee a little less, alcoholic drinks much less, and spirits even take water away. Above it you see how much of your daily goal you’ve reached.',
   'tour.quick.t': 'Add with one tap',
-  'tour.quick.b': 'Tap a drink to add it. Schlabber remembers your last amount (and milk) for each drink. The drinks you added last come first, then your favorites (★ under Settings → Drinks).',
+  'tour.quick.b': 'Tap a drink to add it. Schlabber remembers your last amount (and milk) for each drink. The drinks you added last come first, then your favorites (★ under Settings ➔ Drinks).',
   'tour.all.t': 'All drinks',
   'tour.all.b': 'Here you find every drink, can make your own and change the usual glass size. You can change the day and time when adding.',
   'tour.streak.t': 'Days in a row',

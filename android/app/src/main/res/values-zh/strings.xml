@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">接收来自%1$s的饮品？</string>
-    <string name="connect_text">%1$s想在Schlabber中记录这些饮品。它只能创建、修改和删除自己的记录，无法读取Schlabber中的任何内容。你随时可以在Schlabber的 设置 → 其他应用 中断开它。</string>
+    <string name="connect_text">%1$s想在Schlabber中记录这些饮品。它只能创建、修改和删除自己的记录，无法读取Schlabber中的任何内容。你随时可以在Schlabber的 设置 ➔ 其他应用 中断开它。</string>
     <string name="connect_cancel">取消</string>
     <string name="connect_allow">允许</string>
 </resources>

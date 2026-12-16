@@ -533,7 +533,7 @@ const pl: Catalogue = {
   'tour.cat.t': 'Twój zwierzak się napełnia',
   'tour.cat.b': 'Im więcej pijesz, tym jest pełniejszy. Liczy wodę, którą organizm zatrzymuje z napoju: wodę i herbatę prawie w całości, kawę trochę mniej, napoje z alkoholem dużo mniej, a mocny alkohol nawet zabiera wodę. Nad nim widzisz, ile celu dziennego już masz.',
   'tour.quick.t': 'Dodaj jednym stuknięciem',
-  'tour.quick.b': 'Stuknij napój, by go dodać. Schlabber pamięta ostatnią ilość (i mleko) dla każdego napoju. Najpierw są ostatnio dodane napoje, potem ulubione (★ w Ustawienia → Napoje).',
+  'tour.quick.b': 'Stuknij napój, by go dodać. Schlabber pamięta ostatnią ilość (i mleko) dla każdego napoju. Najpierw są ostatnio dodane napoje, potem ulubione (★ w Ustawienia ➔ Napoje).',
   'tour.all.t': 'Wszystkie napoje',
   'tour.all.b': 'Tu znajdziesz każdy napój, stworzysz własny i zmienisz zwykłą wielkość szklanki. Przy dodawaniu możesz zmienić dzień i godzinę.',
   'tour.streak.t': 'Dni z rzędu',

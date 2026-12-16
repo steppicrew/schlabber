@@ -533,7 +533,7 @@ const nb: Catalogue = {
   'tour.cat.t': 'Dyret ditt fylles opp',
   'tour.cat.b': 'Jo mer du drikker, desto fullere blir det. Det teller vannet kroppen beholder fra en drikke: vann og te nesten helt, kaffe litt mindre, alkoholholdige drikker mye mindre, og brennevin tar til og med bort vann. Over ser du hvor mye av dagsmålet du har nådd.',
   'tour.quick.t': 'Legg til med ett trykk',
-  'tour.quick.b': 'Trykk på en drikke for å legge den til. Schlabber husker den siste mengden din (og melk) for hver drikke. Drikkene du la til sist, kommer først, så favorittene dine (★ under Innstillinger → Drikker).',
+  'tour.quick.b': 'Trykk på en drikke for å legge den til. Schlabber husker den siste mengden din (og melk) for hver drikke. Drikkene du la til sist, kommer først, så favorittene dine (★ under Innstillinger ➔ Drikker).',
   'tour.all.t': 'Alle drikker',
   'tour.all.b': 'Her finner du alle drikker, kan lage dine egne og endre den vanlige glasstørrelsen. Du kan endre dag og klokkeslett når du legger til.',
   'tour.streak.t': 'Dager på rad',

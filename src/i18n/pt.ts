@@ -533,7 +533,7 @@ const pt: Catalogue = {
   'tour.cat.t': 'O teu animal enche-se',
   'tour.cat.b': 'Quanto mais bebes, mais cheio fica. Conta a água que o corpo retém de uma bebida: água e chá quase toda, o café um pouco menos, as bebidas alcoólicas muito menos, e as aguardentes até retiram água. Por cima vês quanto da tua meta já atingiste.',
   'tour.quick.t': 'Adicionar com um toque',
-  'tour.quick.b': 'Toca numa bebida para a adicionar. O Schlabber lembra-se da última quantidade (e do leite) de cada bebida. Primeiro vêm as últimas que adicionaste, depois as tuas favoritas (★ em Definições → Bebidas).',
+  'tour.quick.b': 'Toca numa bebida para a adicionar. O Schlabber lembra-se da última quantidade (e do leite) de cada bebida. Primeiro vêm as últimas que adicionaste, depois as tuas favoritas (★ em Definições ➔ Bebidas).',
   'tour.all.t': 'Todas as bebidas',
   'tour.all.b': 'Aqui encontras todas as bebidas, podes criar as tuas e mudar o tamanho habitual do copo. Ao adicionar, podes mudar o dia e a hora.',
   'tour.streak.t': 'Dias seguidos',

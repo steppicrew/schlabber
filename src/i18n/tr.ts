@@ -533,7 +533,7 @@ const trCat: Catalogue = {
   'tour.cat.t': 'Hayvanın doluyor',
   'tour.cat.b': 'Ne kadar çok içersen o kadar dolar. Bedeninin bir içecekten tuttuğu suyu sayar: su ve çay neredeyse tamamen, kahve biraz daha az, alkollü içecekler çok daha az, sert içkiler ise su bile kaybettirir. Üstünde günlük hedefinin ne kadarına ulaştığını görürsün.',
   'tour.quick.t': 'Tek dokunuşla ekle',
-  'tour.quick.b': 'Eklemek için bir içeceğe dokun. Schlabber her içecek için son miktarını (ve sütünü) hatırlar. Önce son eklediğin içecekler, sonra favorilerin gelir (★ Ayarlar → İçecekler altında).',
+  'tour.quick.b': 'Eklemek için bir içeceğe dokun. Schlabber her içecek için son miktarını (ve sütünü) hatırlar. Önce son eklediğin içecekler, sonra favorilerin gelir (★ Ayarlar ➔ İçecekler altında).',
   'tour.all.t': 'Tüm içecekler',
   'tour.all.b': 'Burada tüm içecekleri bulur, kendi içeceklerini oluşturur ve alışık olduğun bardak boyunu değiştirirsin. Eklerken günü ve saati değiştirebilirsin.',
   'tour.streak.t': 'Üst üste günler',

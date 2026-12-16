@@ -533,7 +533,7 @@ const es: Catalogue = {
   'tour.cat.t': 'Tu animal se llena',
   'tour.cat.b': 'Cuanto más bebes, más se llena. Cuenta el agua que tu cuerpo retiene de una bebida: el agua y el té casi entera, el café un poco menos, las bebidas alcohólicas mucho menos, y los destilados incluso quitan agua. Arriba ves cuánto de tu objetivo diario llevas.',
   'tour.quick.t': 'Añadir con un toque',
-  'tour.quick.b': 'Toca una bebida para añadirla. Schlabber recuerda tu última cantidad (y la leche) de cada bebida. Primero van las que añadiste por última vez y luego tus favoritas (★ en Ajustes → Bebidas).',
+  'tour.quick.b': 'Toca una bebida para añadirla. Schlabber recuerda tu última cantidad (y la leche) de cada bebida. Primero van las que añadiste por última vez y luego tus favoritas (★ en Ajustes ➔ Bebidas).',
   'tour.all.t': 'Todas las bebidas',
   'tour.all.b': 'Aquí encuentras todas las bebidas, puedes crear las tuyas y cambiar el tamaño de vaso habitual. Al añadir puedes cambiar el día y la hora.',
   'tour.streak.t': 'Días seguidos',

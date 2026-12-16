@@ -533,7 +533,7 @@ const sv: Catalogue = {
   'tour.cat.t': 'Ditt djur fylls upp',
   'tour.cat.b': 'Ju mer du dricker, desto fullare blir det. Det räknar vattnet som kroppen behåller från en dryck: vatten och te nästan helt, kaffe lite mindre, alkoholhaltiga drycker mycket mindre, och sprit tar till och med bort vatten. Ovanför ser du hur mycket av dagsmålet du har nått.',
   'tour.quick.t': 'Lägg till med ett tryck',
-  'tour.quick.b': 'Tryck på en dryck för att lägga till den. Schlabber minns din senaste mängd (och mjölk) för varje dryck. Drycker du lade till senast kommer först, sedan dina favoriter (★ under Inställningar → Drycker).',
+  'tour.quick.b': 'Tryck på en dryck för att lägga till den. Schlabber minns din senaste mängd (och mjölk) för varje dryck. Drycker du lade till senast kommer först, sedan dina favoriter (★ under Inställningar ➔ Drycker).',
   'tour.all.t': 'Alla drycker',
   'tour.all.b': 'Här hittar du alla drycker, kan skapa egna och ändra den vanliga glasstorleken. Du kan ändra dag och tid när du lägger till.',
   'tour.streak.t': 'Dagar i rad',

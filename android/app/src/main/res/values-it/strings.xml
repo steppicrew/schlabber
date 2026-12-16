@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">Ricevere bevande da %1$s?</string>
-    <string name="connect_text">%1$s vuole registrare queste bevande in Schlabber. Può solo creare, modificare ed eliminare le proprie voci e non può leggere nulla da Schlabber. Puoi scollegarla quando vuoi in Schlabber, in Impostazioni → Altre app.</string>
+    <string name="connect_text">%1$s vuole registrare queste bevande in Schlabber. Può solo creare, modificare ed eliminare le proprie voci e non può leggere nulla da Schlabber. Puoi scollegarla quando vuoi in Schlabber, in Impostazioni ➔ Altre app.</string>
     <string name="connect_cancel">Annulla</string>
     <string name="connect_allow">Consenti</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">Vastaanotetaanko juomia sovelluksesta %1$s?</string>
-    <string name="connect_text">%1$s haluaa kirjata nämä juomat Schlabberiin. Se voi vain luoda, muuttaa ja poistaa omia merkintöjään eikä voi lukea Schlabberista mitään. Voit katkaista yhteyden milloin tahansa Schlabberissa kohdassa Asetukset → Muut sovellukset.</string>
+    <string name="connect_text">%1$s haluaa kirjata nämä juomat Schlabberiin. Se voi vain luoda, muuttaa ja poistaa omia merkintöjään eikä voi lukea Schlabberista mitään. Voit katkaista yhteyden milloin tahansa Schlabberissa kohdassa Asetukset ➔ Muut sovellukset.</string>
     <string name="connect_cancel">Peruuta</string>
     <string name="connect_allow">Salli</string>
 </resources>

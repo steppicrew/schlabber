@@ -533,7 +533,7 @@ const cs: Catalogue = {
   'tour.cat.t': 'Tvoje zvířátko se plní',
   'tour.cat.b': 'Čím víc piješ, tím je plnější. Počítá vodu, kterou si tělo z nápoje ponechá: vodu a čaj skoro celé, kávu o něco méně, alkoholické nápoje mnohem méně a destiláty vodu dokonce berou. Nad ním vidíš, kolik z denního cíle už máš.',
   'tour.quick.t': 'Přidat jedním klepnutím',
-  'tour.quick.b': 'Klepnutím na nápoj ho přidáš. Schlabber si u každého nápoje pamatuje poslední množství (a mléko). Nejdřív jsou naposledy přidané nápoje, pak oblíbené (★ v Nastavení → Nápoje).',
+  'tour.quick.b': 'Klepnutím na nápoj ho přidáš. Schlabber si u každého nápoje pamatuje poslední množství (a mléko). Nejdřív jsou naposledy přidané nápoje, pak oblíbené (★ v Nastavení ➔ Nápoje).',
   'tour.all.t': 'Všechny nápoje',
   'tour.all.b': 'Tady najdeš všechny nápoje, vytvoříš vlastní a změníš obvyklou velikost sklenice. Při přidávání můžeš změnit den a čas.',
   'tour.streak.t': 'Dny v řadě',

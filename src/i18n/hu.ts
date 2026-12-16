@@ -533,7 +533,7 @@ const hu: Catalogue = {
   'tour.cat.t': 'Az állatod megtelik',
   'tour.cat.b': 'Minél többet iszol, annál jobban megtelik. Azt a vizet számolja, amit a szervezeted megtart egy italból: a vizet és a teát szinte teljesen, a kávét kicsit kevésbé, az alkoholos italokat sokkal kevésbé, a tömény pedig még vizet is elvon. Fölötte látod, a napi célod hány százalékát érted el.',
   'tour.quick.t': 'Hozzáadás egy koppintással',
-  'tour.quick.b': 'Koppints egy italra a hozzáadáshoz. A Schlabber minden italnál megjegyzi a legutóbbi mennyiséget (és a tejet). A legutóbb hozzáadott italok jönnek először, aztán a kedvenceid (★ a Beállítások → Italok alatt).',
+  'tour.quick.b': 'Koppints egy italra a hozzáadáshoz. A Schlabber minden italnál megjegyzi a legutóbbi mennyiséget (és a tejet). A legutóbb hozzáadott italok jönnek először, aztán a kedvenceid (★ a Beállítások ➔ Italok alatt).',
   'tour.all.t': 'Összes ital',
   'tour.all.b': 'Itt minden italt megtalálsz, létrehozhatsz sajátot, és módosíthatod a szokásos pohárméretet. Hozzáadáskor a napot és az időpontot is megváltoztathatod.',
   'tour.streak.t': 'Napok egymás után',

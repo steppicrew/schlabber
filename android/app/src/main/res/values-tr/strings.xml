@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">%1$s uygulamasından içecek alınsın mı?</string>
-    <string name="connect_text">%1$s bu içecekleri Schlabber’a kaydetmek istiyor. Yalnızca kendi kayıtlarını oluşturabilir, değiştirebilir ve silebilir; Schlabber’dan hiçbir şey okuyamaz. Bağlantıyı istediğin zaman Schlabber’da Ayarlar → Diğer uygulamalar altından kesebilirsin.</string>
+    <string name="connect_text">%1$s bu içecekleri Schlabber’a kaydetmek istiyor. Yalnızca kendi kayıtlarını oluşturabilir, değiştirebilir ve silebilir; Schlabber’dan hiçbir şey okuyamaz. Bağlantıyı istediğin zaman Schlabber’da Ayarlar ➔ Diğer uygulamalar altından kesebilirsin.</string>
     <string name="connect_cancel">İptal</string>
     <string name="connect_allow">İzin ver</string>
 </resources>

@@ -533,7 +533,7 @@ const ro: Catalogue = {
   'tour.cat.t': 'Animalul tău se umple',
   'tour.cat.b': 'Cu cât bei mai mult, cu atât se umple mai tare. Numără apa pe care corpul o reține dintr-o băutură: apa și ceaiul aproape complet, cafeaua puțin mai puțin, băuturile alcoolice mult mai puțin, iar tăria chiar elimină apă. Deasupra vezi cât din ținta zilnică ai atins.',
   'tour.quick.t': 'Adaugi cu o atingere',
-  'tour.quick.b': 'Atinge o băutură ca s-o adaugi. Schlabber ține minte ultima cantitate (și laptele) pentru fiecare băutură. Primele sunt băuturile adăugate ultima dată, apoi favoritele (★ în Setări → Băuturi).',
+  'tour.quick.b': 'Atinge o băutură ca s-o adaugi. Schlabber ține minte ultima cantitate (și laptele) pentru fiecare băutură. Primele sunt băuturile adăugate ultima dată, apoi favoritele (★ în Setări ➔ Băuturi).',
   'tour.all.t': 'Toate băuturile',
   'tour.all.b': 'Aici găsești toate băuturile, îți poți crea propriile băuturi și poți schimba mărimea obișnuită a paharului. La adăugare poți schimba ziua și ora.',
   'tour.streak.t': 'Zile la rând',

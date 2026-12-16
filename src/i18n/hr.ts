@@ -537,7 +537,7 @@ const hr: Catalogue = {
   'tour.cat.t': 'Tvoja životinja se puni',
   'tour.cat.b': 'Što više piješ, to je punija. Broji vodu koju tijelo zadrži iz pića: vodu i čaj gotovo potpuno, kavu malo manje, alkoholna pića puno manje, a žestica vodu čak oduzima. Iznad nje vidiš koliko je dnevnog cilja postignuto.',
   'tour.quick.t': 'Dodaj jednim dodirom',
-  'tour.quick.b': 'Dodirni piće da ga dodaš. Schlabber za svako piće pamti tvoju zadnju količinu (i mlijeko). Prvo dolaze zadnje dodana pića, zatim omiljena (★ u Postavke → Pića).',
+  'tour.quick.b': 'Dodirni piće da ga dodaš. Schlabber za svako piće pamti tvoju zadnju količinu (i mlijeko). Prvo dolaze zadnje dodana pića, zatim omiljena (★ u Postavke ➔ Pića).',
   'tour.all.t': 'Sva pića',
   'tour.all.b': 'Ovdje su sva pića, možeš napraviti svoja i promijeniti uobičajenu veličinu čaše. Pri dodavanju možeš promijeniti dan i vrijeme.',
   'tour.streak.t': 'Dani zaredom',

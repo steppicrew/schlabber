@@ -533,7 +533,7 @@ const nl: Catalogue = {
   'tour.cat.t': 'Je dier vult zich',
   'tour.cat.b': 'Hoe meer je drinkt, hoe voller het wordt. Het telt het water dat je lichaam uit een drankje vasthoudt: water en thee bijna helemaal, koffie iets minder, alcoholische drankjes veel minder, en sterke drank onttrekt zelfs water. Erboven zie je hoeveel van je dagdoel je hebt gehaald.',
   'tour.quick.t': 'Toevoegen met één tik',
-  'tour.quick.b': 'Tik op een drankje om het toe te voegen. Schlabber onthoudt per drankje je laatste hoeveelheid (en melk). De laatst toegevoegde drankjes komen eerst, dan je favorieten (★ bij Instellingen → Drankjes).',
+  'tour.quick.b': 'Tik op een drankje om het toe te voegen. Schlabber onthoudt per drankje je laatste hoeveelheid (en melk). De laatst toegevoegde drankjes komen eerst, dan je favorieten (★ bij Instellingen ➔ Drankjes).',
   'tour.all.t': 'Alle drankjes',
   'tour.all.b': 'Hier vind je elk drankje, kun je je eigen maken en de gebruikelijke glasgrootte aanpassen. Bij het toevoegen kun je dag en tijd wijzigen.',
   'tour.streak.t': 'Dagen op rij',

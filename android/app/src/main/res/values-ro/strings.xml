@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">Primești băuturi de la %1$s?</string>
-    <string name="connect_text">%1$s vrea să adauge aceste băuturi în Schlabber. Poate doar să creeze, să modifice și să șteargă propriile intrări și nu poate citi nimic din Schlabber. O poți deconecta oricând în Schlabber, la Setări → Alte aplicații.</string>
+    <string name="connect_text">%1$s vrea să adauge aceste băuturi în Schlabber. Poate doar să creeze, să modifice și să șteargă propriile intrări și nu poate citi nimic din Schlabber. O poți deconecta oricând în Schlabber, la Setări ➔ Alte aplicații.</string>
     <string name="connect_cancel">Anulează</string>
     <string name="connect_allow">Permite</string>
 </resources>

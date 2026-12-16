@@ -374,7 +374,7 @@ const de: Catalogue = {
   'tour.cat.t': 'Dein Tier füllt sich',
   'tour.cat.b': 'Je mehr du trinkst, desto voller wird sie. Gezählt wird, was dein Körper vom Getränk an Wasser behält: Wasser und Tee fast ganz, Kaffee etwas weniger, Alkoholisches deutlich weniger, Schnaps zieht sogar Wasser ab. Darüber siehst du, wie viel Prozent deines Tagesziels geschafft sind.',
   'tour.quick.t': 'Mit einem Tipp eintragen',
-  'tour.quick.b': 'Tippe ein Getränk an, um es einzutragen. Schlabber merkt sich deine letzte Menge (und Milch) pro Getränk. Vorne stehen die Getränke, die du zuletzt eingetragen hast, dahinter deine Favoriten (★ unter Einstellungen → Getränke).',
+  'tour.quick.b': 'Tippe ein Getränk an, um es einzutragen. Schlabber merkt sich deine letzte Menge (und Milch) pro Getränk. Vorne stehen die Getränke, die du zuletzt eingetragen hast, dahinter deine Favoriten (★ unter Einstellungen ➔ Getränke).',
   'tour.all.t': 'Alle Getränke',
   'tour.all.b': 'Hier findest du alle Getränke, kannst eigene anlegen und die übliche Glasgröße ändern. Tag und Uhrzeit kannst du beim Eintragen ändern.',
   'tour.streak.t': 'Tage am Stück',

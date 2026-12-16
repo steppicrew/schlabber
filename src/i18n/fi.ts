@@ -533,7 +533,7 @@ const fi: Catalogue = {
   'tour.cat.t': 'Eläimesi täyttyy',
   'tour.cat.b': 'Mitä enemmän juot, sitä täydemmäksi se tulee. Se laskee veden, jonka kehosi pitää juomasta: veden ja teen lähes kokonaan, kahvin hieman vähemmän, alkoholijuomat paljon vähemmän, ja väkevät jopa vievät vettä. Yläpuolella näet, kuinka paljon päivätavoitteestasi olet saavuttanut.',
   'tour.quick.t': 'Lisää yhdellä napautuksella',
-  'tour.quick.b': 'Napauta juomaa lisätäksesi sen. Schlabber muistaa jokaisen juoman viimeisimmän määrän (ja maidon). Viimeksi lisätyt juomat tulevat ensin, sitten suosikkisi (★ kohdassa Asetukset → Juomat).',
+  'tour.quick.b': 'Napauta juomaa lisätäksesi sen. Schlabber muistaa jokaisen juoman viimeisimmän määrän (ja maidon). Viimeksi lisätyt juomat tulevat ensin, sitten suosikkisi (★ kohdassa Asetukset ➔ Juomat).',
   'tour.all.t': 'Kaikki juomat',
   'tour.all.b': 'Täältä löydät kaikki juomat, voit luoda omia ja muuttaa tavallista lasikokoa. Päivää ja kellonaikaa voit muuttaa lisätessä.',
   'tour.streak.t': 'Päiviä putkeen',

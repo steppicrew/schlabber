@@ -533,7 +533,7 @@ const fr: Catalogue = {
   'tour.cat.t': 'Ton animal se remplit',
   'tour.cat.b': 'Plus tu bois, plus il se remplit. Il compte l’eau que ton corps garde d’une boisson : l’eau et le thé presque entièrement, le café un peu moins, les boissons alcoolisées beaucoup moins, et les alcools forts retirent même de l’eau. Au-dessus, tu vois où tu en es de ton objectif.',
   'tour.quick.t': 'Ajouter d’un geste',
-  'tour.quick.b': 'Touche une boisson pour l’ajouter. Schlabber retient ta dernière quantité (et le lait) pour chaque boisson. Les boissons ajoutées en dernier viennent d’abord, puis tes favoris (★ dans Réglages → Boissons).',
+  'tour.quick.b': 'Touche une boisson pour l’ajouter. Schlabber retient ta dernière quantité (et le lait) pour chaque boisson. Les boissons ajoutées en dernier viennent d’abord, puis tes favoris (★ dans Réglages ➔ Boissons).',
   'tour.all.t': 'Toutes les boissons',
   'tour.all.b': 'Ici, tu trouves toutes les boissons, tu peux créer les tiennes et changer la taille de verre habituelle. En ajoutant, tu peux changer le jour et l’heure.',
   'tour.streak.t': 'Jours d’affilée',

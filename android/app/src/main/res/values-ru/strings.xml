@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">Получать напитки от %1$s?</string>
-    <string name="connect_text">%1$s хочет записывать эти напитки в Schlabber. Приложение может только создавать, изменять и удалять свои собственные записи и ничего не может читать из Schlabber. Отключить его можно в любое время в Schlabber в разделе Настройки → Другие приложения.</string>
+    <string name="connect_text">%1$s хочет записывать эти напитки в Schlabber. Приложение может только создавать, изменять и удалять свои собственные записи и ничего не может читать из Schlabber. Отключить его можно в любое время в Schlabber в разделе Настройки ➔ Другие приложения.</string>
     <string name="connect_cancel">Отмена</string>
     <string name="connect_allow">Разрешить</string>
 </resources>

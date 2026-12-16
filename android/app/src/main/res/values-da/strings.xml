@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">Modtag drikke fra %1$s?</string>
-    <string name="connect_text">%1$s vil registrere disse drikke i Schlabber. Den kan kun oprette, ændre og slette sine egne registreringer og kan ikke læse noget fra Schlabber. Du kan til enhver tid afbryde forbindelsen i Schlabber under Indstillinger → Andre apps.</string>
+    <string name="connect_text">%1$s vil registrere disse drikke i Schlabber. Den kan kun oprette, ændre og slette sine egne registreringer og kan ikke læse noget fra Schlabber. Du kan til enhver tid afbryde forbindelsen i Schlabber under Indstillinger ➔ Andre apps.</string>
     <string name="connect_cancel">Annuller</string>
     <string name="connect_allow">Tillad</string>
 </resources>

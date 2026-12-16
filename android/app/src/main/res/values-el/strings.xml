@@ -2,7 +2,7 @@
 <resources>
     <!-- ADX approval screen (ConnectActivity). %1$s is the sending app's name. -->
     <string name="connect_title">Λήψη ποτών από %1$s;</string>
-    <string name="connect_text">Το %1$s θέλει να καταγράψει αυτά τα ποτά στο Schlabber. Μπορεί μόνο να δημιουργεί, να αλλάζει και να διαγράφει τις δικές του καταχωρίσεις και δεν μπορεί να διαβάσει τίποτα από το Schlabber. Μπορείς να το αποσυνδέσεις όποτε θες στο Schlabber, στις Ρυθμίσεις → Άλλες εφαρμογές.</string>
+    <string name="connect_text">Το %1$s θέλει να καταγράψει αυτά τα ποτά στο Schlabber. Μπορεί μόνο να δημιουργεί, να αλλάζει και να διαγράφει τις δικές του καταχωρίσεις και δεν μπορεί να διαβάσει τίποτα από το Schlabber. Μπορείς να το αποσυνδέσεις όποτε θες στο Schlabber, στις Ρυθμίσεις ➔ Άλλες εφαρμογές.</string>
     <string name="connect_cancel">Ακύρωση</string>
     <string name="connect_allow">Να επιτρέπεται</string>
 </resources>
