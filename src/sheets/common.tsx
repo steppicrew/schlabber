@@ -45,30 +45,3 @@ export function afterAdd(e: st.Entry, before: number, pendingBefore: number, ope
   if (st.pendingRewards() > pendingBefore) setTimeout(openReward, crossed ? 3000 : 1200);
 }
 
-/* ---------- backup */
-export async function backupFile(): Promise<void> {
-  const text = st.exportBackup();
-  const name = t('backup.fileName', { day: st.today() });
-  const file = new File([text], name, { type: 'application/json' });
-  try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: t('backup.title') });
-      toast(t('backup.created'));
-      return;
-    }
-  } catch (e) { if (e instanceof Error && e.name === 'AbortError') return; }
-  const url = URL.createObjectURL(file);
-  const a = document.createElement('a');
-  a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-  toast(t('backup.downloaded'));
-}
-
-export async function backupText(): Promise<void> {
-  const text = st.exportBackup();
-  try { await navigator.clipboard.writeText(text); toast(t('backup.copied')); }
-  catch { toast(t('backup.copyFailed')); }
-}
-
-export const lastBackupText = (ts: number): string => (ts ? t('settings.lastBackup', { date: fmtDate(new Date(ts)) }) : t('settings.noBackup'));

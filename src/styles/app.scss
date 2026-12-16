@@ -369,6 +369,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .rev-b { opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .4s; pointer-events: none; }
 .rev-b.show { opacity: 1; transform: none; pointer-events: auto; }
 .small-note { font-size: 13px !important; margin-top: 10px; }
+.small-note.warn { color: var(--yellow-ink); background: var(--yellow); border-radius: 12px; padding: 8px 12px; }
 
 /* Drinks from other apps (Android app): sender drink → Schlabber drink + amount */
 .adx-row { display: grid; grid-template-columns: 1fr 84px auto; gap: 6px 10px; }

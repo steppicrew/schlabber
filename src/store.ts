@@ -13,6 +13,8 @@ const KEY = 'schlabber.v1';
 export const MAX_IMPORT = 2 * 1024 * 1024;
 const MAX_ENTRIES = 50000;
 const MAX_GONE = 5000;
+/** An Android package name (apps to send to, apps never to suggest). */
+const PACKAGE = /^[A-Za-z][\w]*(\.[A-Za-z][\w]*)+$/;
 const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 /* ------------------------------------------------------------------ types */
@@ -297,8 +299,35 @@ function migrateEntries(data: Data): void {
   }
 }
 
-/** Merge a validated backup into the current state. Nothing already here is lost. Returns how many entries were new. */
-export function importBackup(text: unknown): number {
+/** What was switched on on the phone a backup came from. Permissions themselves can't travel, but a
+ *  restore can offer to switch these on again (and so ask for the permissions anew). */
+export interface BackupPhone {
+  /** reminders were on, with these hours */
+  reminders: { from: number; to: number; every: number } | null;
+  /** drinks were written to Health Connect */
+  health: boolean;
+  /** apps the drinks were sent to (package names) */
+  send: string[];
+}
+function cleanPhone(x: unknown): BackupPhone | null {
+  if (!plain(x)) return null;
+  const r = plain(x.reminders) ? { from: int(x.reminders.from, 5, 14, 9), to: int(x.reminders.to, 15, 23, 21), every: int(x.reminders.every, 60, 180, 120) } : null;
+  const send = Array.isArray(x.send) ? [...new Set((x.send as unknown[]).filter((p): p is string => typeof p === 'string' && PACKAGE.test(p)))].slice(0, 20) : [];
+  return { reminders: r, health: x.health === true, send };
+}
+
+export interface RestoreResult {
+  /** entries that were new */
+  added: number;
+  /** profile, favourites and settings were taken over (the app had no entries yet) */
+  whole: boolean;
+  /** what was switched on on the old phone, to offer again */
+  phone: BackupPhone | null;
+}
+
+/** Merge a validated backup into the current state. Nothing already here is lost. Into an app without
+ *  entries (a new phone) it also brings the profile, favourites and settings. */
+export function importBackup(text: unknown): RestoreResult {
   if (typeof text !== 'string' || text.length > MAX_IMPORT) throw new Error(t('errors.tooBig'));
   let obj: unknown;
   try { obj = safeParse(text.trim()); } catch { throw new Error(t('errors.invalid')); }
@@ -306,27 +335,42 @@ export function importBackup(text: unknown): number {
   const b = sanitize(obj.data);
   if (b.v < DATA_VERSION) migrateEntries(b);
   const before = S.entries.length;
+  const whole = before === 0;
   const ids = new Set(S.entries.map((e) => e.id));
   for (const e of b.entries) if (!ids.has(e.id)) S.entries.push(e);
-  if (!S.profile && b.profile) S.profile = b.profile;
+  if (b.profile && (whole || !S.profile)) S.profile = b.profile;
   const goals = new Map(b.goals.map((g) => [g.from, g.ml]));
-  for (const g of S.goals) goals.set(g.from, g.ml);
+  if (!whole) for (const g of S.goals) goals.set(g.from, g.ml);
   S.goals = [...goals].sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([from, ml]) => ({ from, ml }));
   for (const c of b.drinks.custom) if (!S.drinks.custom.some((x) => x.id === c.id)) S.drinks.custom.push(c);
   for (const [id, e] of Object.entries(b.drinks.edits)) if (!S.drinks.edits[id]) S.drinks.edits[id] = e;
   for (const [k, m] of Object.entries(b.adx.map)) if (!S.adx.map[k]) S.adx.map[k] = m;
+  S.adx.gone = [...new Set([...S.adx.gone, ...b.adx.gone])].slice(-MAX_GONE);
   S.animals.unlocked = [...new Set([...S.animals.unlocked, ...b.animals.unlocked])];
   S.animals.granted = Math.max(S.animals.granted, b.animals.granted);
+  if (b.animals.unlocked.includes(b.animals.active) && whole) S.animals.active = b.animals.active;
+  if (whole) {
+    // a new phone: favourites, last amounts and settings come along; the reminders stay off until
+    // switched on again here (which asks for the permission), with the old hours ready
+    S.drinks.quick = b.drinks.quick;
+    S.drinks.last = { ...b.drinks.last, ...S.drinks.last };
+    const push = S.settings.push;
+    S.settings = { ...b.settings, push, lastBackup: S.settings.lastBackup };
+    setLang(S.settings.lang);
+  }
+  const phone = cleanPhone(obj.phone);
+  if (whole && phone?.reminders) S.settings.push = cleanPush({ ...S.settings.push, ...phone.reminders, on: false });
   S.entries.sort((x, y) => x.t - y.t);
   save();
-  return S.entries.length - before;
+  return { added: S.entries.length - before, whole, phone };
 }
 
-export function exportBackup(): string {
+/** The backup as JSON text. phone: what is switched on here, so a restore elsewhere can offer it again. */
+export function exportBackup(phone: BackupPhone | null = null): string {
   S.settings.lastBackup = Date.now();
   save();
   const data = { ...S, settings: { ...S.settings, push: undefined } };   // reminder sign-up is per phone
-  return JSON.stringify({ app: 'schlabber', v: 1, exported: new Date().toISOString(), data });
+  return JSON.stringify({ app: 'schlabber', v: 1, exported: new Date().toISOString(), data, ...(phone && { phone }) });
 }
 
 /* ------------------------------------------------------------------ changes for other apps (ADX, Health Connect) */
@@ -677,7 +721,6 @@ export function setSetting<K extends 'dayStart' | 'sound' | 'lang'>(k: K, v: Set
   save();
 }
 export function dismiss(k: string, v: string): void { S.settings.dismissed[k] = v; save(); }
-const PACKAGE = /^[A-Za-z][\w]*(\.[A-Za-z][\w]*)+$/;
 /** "Never ask again": the home screen stops suggesting to connect this app. */
 export function neverOffer(pkg: string): void {
   if (!PACKAGE.test(pkg) || S.settings.adxNever.includes(pkg)) return;

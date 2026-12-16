@@ -10,6 +10,7 @@ import { BackIcon } from '../components/icons.tsx';
 import * as health from '../health.ts';
 import * as push from '../push.ts';
 import { go, onBack, toast } from '../ui.ts';
+import { openRestore } from '../sheets/index.ts';
 
 type StepId = 'hello' | 'name' | 'sex' | 'born' | 'health' | 'height' | 'weight' | 'activity' | 'day' | 'remind' | 'goal';
 /** The questions in order; Health Connect only where it is installed, reminders only where they work. */
@@ -96,7 +97,8 @@ export function Onboard(): JSX.Element {
   switch (id) {
     case 'hello': body = <>
       <AnimalView id="ob-animal" className="hero-animal" animal={ANIMALS[0]!} frac={filled ? 0.6 : 0} animate />
-      <h1>{t('onboard.hello')}</h1><p className="lead">{t('onboard.helloLead')}</p></>; break;
+      <h1>{t('onboard.hello')}</h1><p className="lead">{t('onboard.helloLead')}</p>
+      <p className="lead"><button className="link" onClick={openRestore}>{t('onboard.restore')}</button></p></>; break;
     case 'name': body = <>
       <h1>{t('onboard.name')}</h1><p className="lead">{t('onboard.nameLead')}</p>
       <input className="input name-input" id="ob-name" maxLength={30} value={p.name} placeholder={t('onboard.namePh')} autoComplete="given-name" autoFocus

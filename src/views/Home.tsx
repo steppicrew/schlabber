@@ -8,7 +8,7 @@ import { countTo } from '../lib/effects.ts';
 import { AnimalView, DrinkIcon } from '../components/common.tsx';
 import { CalIcon, GearIcon, PawIcon } from '../components/icons.tsx';
 import { go, toast, useUi } from '../ui.ts';
-import { backupFile, openAdd, openCatalog, openProfile, openReward } from '../sheets/index.ts';
+import { openAdd, openBackup, openCatalog, openProfile, openReward } from '../sheets/index.ts';
 import { useAutoTour } from '../components/Tour.tsx';
 import * as adx from '../adx.ts';
 
@@ -122,7 +122,7 @@ export function Home(): JSX.Element {
             <button className="x" onClick={() => dismiss('nachtrag', td)} aria-label={t('common.hide')}>✕</button></div>
         )}
         {backupDue && (
-          <div className="banner"><span className="b-ico">💾</span><span>{t('home.backupDue')} <button className="link" onClick={() => void backupFile()}>{t('home.backupNow')}</button></span>
+          <div className="banner"><span className="b-ico">💾</span><span>{t('home.backupDue')} <button className="link" onClick={openBackup}>{t('home.backupNow')}</button></span>
             <button className="x" onClick={() => dismiss('backup', month)} aria-label={t('common.hide')}>✕</button></div>
         )}
         {!pending && st.profileCheckDue() && (

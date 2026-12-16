@@ -11,7 +11,7 @@ import { isNative } from '../native.ts';
 import { CONFIG } from '../generated/config.ts';
 import { TopBar } from '../components/common.tsx';
 import { go, toast } from '../ui.ts';
-import { backupFile, backupText, lastBackupText, openAdxRevoke, openGoal, openProfile, openRestore, openWipe } from '../sheets/index.ts';
+import { lastBackupText, openAdxRevoke, openBackup, openGoal, openProfile, openRestore, openWipe } from '../sheets/index.ts';
 import { startTour } from '../components/Tour.tsx';
 
 
@@ -51,7 +51,7 @@ export function Settings(): JSX.Element {
         <div className="sec-title">{t('settings.data')}</div>
         <div className="card">
           <p>{t('settings.dataLead')}{lastBackupText(s.settings.lastBackup)}</p>
-          <div className="btns"><button className="btn soft small" onClick={() => void backupFile()}>{t('settings.backupFile')}</button><button className="btn soft small" onClick={() => void backupText()}>{t('settings.backupText')}</button></div>
+          <div className="btns"><button className="btn soft small" onClick={openBackup}>{t('settings.backup')}</button></div>
           <div className="btns"><button className="btn ghost small" onClick={openRestore}>{t('settings.restore')}</button></div>
           <div className="btns"><button className="btn danger small" onClick={openWipe}>{t('settings.wipe')}</button></div>
         </div>

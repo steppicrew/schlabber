@@ -76,15 +76,51 @@ describe('backup', () => {
     expect(obj.data.settings.push).toBeUndefined();
     localStorage.clear();
     st.load();
-    expect(st.importBackup(text)).toBe(1);
-    expect(st.importBackup(text)).toBe(0);   // merging twice adds nothing
+    expect(st.importBackup(text).added).toBe(1);
+    expect(st.importBackup(text).added).toBe(0);   // merging twice adds nothing
   });
 
   it('imports an old backup and migrates it', () => {
-    const n = st.importBackup(JSON.stringify({ app: 'schlabber', v: 1, data: legacy }));
+    const n = st.importBackup(JSON.stringify({ app: 'schlabber', v: 1, data: legacy })).added;
     expect(n).toBe(2);
     expect(st.state().entries.find((e) => e.id === 'aaaaaa01')!.pct).toBe(99);
     expect(st.state().profile?.name).toBe('Mia');
+  });
+
+  it('brings profile, favourites and settings to a new phone, and what was switched on', () => {
+    st.setProfile({ name: 'Ole', sex: 'm', born: 1980, bornMonth: 3, height: 185, weight: 90, activity: 2 }, null);
+    st.addEntry({ d: 'bier', ml: 500, day: st.today(), t: Date.now() });
+    st.setSetting('dayStart', 3);
+    st.toggleQuick('cola');
+    st.neverOffer('org.example.diary');
+    const text = st.exportBackup({ reminders: { from: 8, to: 20, every: 90 }, health: true, send: ['de.steppicrew.kladde'] });
+    localStorage.clear();
+    st.load();
+    st.setProfile({ name: 'Neu', sex: 'w', born: 2000, bornMonth: 0, height: 160, weight: 55, activity: 1 }, null);   // the onboarding
+    const r = st.importBackup(text);
+    expect(r.whole).toBe(true);
+    expect(r.phone).toEqual({ reminders: { from: 8, to: 20, every: 90 }, health: true, send: ['de.steppicrew.kladde'] });
+    const s = st.state();
+    expect(s.profile?.name).toBe('Ole');
+    expect(s.settings.dayStart).toBe(3);
+    expect(s.drinks.quick).toContain('cola');
+    expect(s.settings.adxNever).toEqual(['org.example.diary']);
+    expect(s.settings.push).toMatchObject({ on: false, from: 8, to: 20, every: 90 });   // ready, but asked again
+  });
+
+  it('only merges entries into a phone that already has some', () => {
+    st.setProfile({ name: 'Ole', sex: 'm', born: 1980, bornMonth: 3, height: 185, weight: 90, activity: 2 }, null);
+    st.addEntry({ d: 'bier', ml: 500, day: st.today(), t: Date.now() });
+    const text = st.exportBackup();
+    localStorage.clear();
+    st.load();
+    st.setProfile({ name: 'Hier', sex: 'w', born: 2000, bornMonth: 0, height: 160, weight: 55, activity: 1 }, null);
+    st.addEntry({ d: 'wasser', ml: 250, day: st.today(), t: Date.now() });
+    st.setSetting('dayStart', 1);
+    const r = st.importBackup(text);
+    expect(r).toMatchObject({ added: 1, whole: false, phone: null });
+    expect(st.state().profile?.name).toBe('Hier');
+    expect(st.state().settings.dayStart).toBe(1);
   });
 
   it('rejects what is not a Schlabber backup', () => {
