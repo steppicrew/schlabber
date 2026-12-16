@@ -19,15 +19,22 @@ KEEP IT UP
 • Reached your goal for a whole week? A surprise animal is waiting – more than 15 to collect
 • Reminders at the times you choose
 • A short tour explains everything on first start
+• On phones and tablets, upright or on its side
 
 PRIVATE BY DESIGN
 • The app has no internet permission: your data never leaves your phone
 • No ads, no tracking, no account
-• Backups as a file that you keep yourself
+• Backups as a file that you keep yourself – protected with a password if you like
+• New phone? Restore your backup on first start, done
 
 WORKS WITH YOUR OTHER APPS
-• Health Connect (if you switch it on): Schlabber writes your drinks as hydration
+• Health Connect (if you switch it on): Schlabber writes your drinks as hydration and, if you ask, takes your weight and height from it
 • Receive drinks from other apps, such as Steppi's Beer Counter, and send them to others, such as a journal like Kladde – on your phone only, only with your permission
+
+SCHLABBER PRO (optional one-time purchase)
+• Export as a table (CSV) or a report with chart (PDF), e.g. for your doctor – for a week, month, year or any period
+• Buy once, every future Pro feature included
+• Everything else stays free
 
 Schlabber was created by zissis2019; the Android app builds on it.
 

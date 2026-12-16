@@ -19,15 +19,22 @@ BÖYLE DEVAM
 • Koca bir hafta boyunca hedefine mi ulaştın? Seni sürpriz bir hayvan bekliyor – toplanacak 15’ten fazla hayvan var
 • Seçtiğin saatlerde hatırlatıcılar
 • İlk açılışta kısa bir tur her şeyi anlatır
+• Telefonlarda ve tabletlerde, dik ya da yan
 
 TASARIMDAN GİZLİ
 • Uygulamanın internet izni yok: verilerin telefonundan hiç çıkmaz
 • Reklam yok, takip yok, hesap yok
-• Kendin sakladığın dosya olarak yedekler
+• Kendin sakladığın dosya olarak yedekler – istersen parolayla korumalı
+• Yeni telefon mu? Yedeğini ilk açılışta geri yükle, bu kadar
 
 DİĞER UYGULAMALARINLA ÇALIŞIR
-• Health Connect (açarsan): Schlabber içeceklerini hidrasyon olarak yazar
+• Health Connect (açarsan): Schlabber içeceklerini hidrasyon olarak yazar ve istersen kilonu ve boyunu oradan alır
 • Steppi's Beer Counter gibi başka uygulamalardan içecek al ve Kladde gibi bir günlüğe gönder – yalnızca telefonunda, yalnızca senin izninle
+
+SCHLABBER PRO (isteğe bağlı tek seferlik satın alma)
+• Tablo (CSV) ya da grafikli rapor (PDF) olarak dışa aktar, örneğin doktorun için – bir hafta, ay, yıl ya da istediğin bir dönem için
+• Bir kez satın al, gelecekteki tüm Pro özellikleri dahil
+• Geri kalan her şey ücretsiz kalır
 
 Schlabber’ı zissis2019 yarattı; Android uygulaması onun üzerine kuruludur.
 

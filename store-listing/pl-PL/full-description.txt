@@ -19,15 +19,22 @@ NIE ODPUSZCZAJ
 • Cel osiągnięty przez cały tydzień? Czeka zwierzak-niespodzianka – ponad 15 do zebrania
 • Przypomnienia o wybranych przez ciebie godzinach
 • Krótki przewodnik wyjaśnia wszystko przy pierwszym uruchomieniu
+• Na telefonach i tabletach, pionowo lub poziomo
 
 PRYWATNOŚĆ OD PODSTAW
 • Aplikacja nie ma uprawnień do internetu: twoje dane nigdy nie opuszczają telefonu
 • Bez reklam, bez śledzenia, bez konta
-• Kopie zapasowe jako plik, który zostaje u ciebie
+• Kopie zapasowe jako plik, który zostaje u ciebie – chronione hasłem, jeśli chcesz
+• Nowy telefon? Przywróć kopię zapasową przy pierwszym uruchomieniu i gotowe
 
 DZIAŁA Z INNYMI APLIKACJAMI
-• Health Connect (jeśli go włączysz): Schlabber zapisuje twoje napoje jako nawodnienie
+• Health Connect (jeśli go włączysz): Schlabber zapisuje twoje napoje jako nawodnienie i, jeśli zechcesz, pobiera z niego twoją wagę i wzrost
 • Odbieraj napoje z innych aplikacji, np. Steppi's Beer Counter, i wysyłaj je do innych, np. do dziennika takiego jak Kladde – tylko na telefonie i tylko za twoją zgodą
+
+SCHLABBER PRO (opcjonalny jednorazowy zakup)
+• Eksport jako tabela (CSV) lub raport z wykresem (PDF), np. dla lekarza – za tydzień, miesiąc, rok lub dowolny okres
+• Kupujesz raz, a wszystkie przyszłe funkcje Pro są w cenie
+• Wszystko inne pozostaje bezpłatne
 
 Schlabbera stworzył zissis2019; aplikacja na Androida na nim bazuje.
 

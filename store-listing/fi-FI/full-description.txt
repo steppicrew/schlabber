@@ -19,15 +19,22 @@ PYSY MUKANA
 • Saavutitko tavoitteesi kokonaisen viikon? Yllätyseläin odottaa – yli 15 kerättävää
 • Muistutukset valitsemiisi aikoihin
 • Lyhyt esittelykierros selittää kaiken ensimmäisellä käynnistyskerralla
+• Puhelimissa ja tableteissa, pysty- tai vaakasuunnassa
 
 YKSITYINEN JO SUUNNITTELUSTA
 • Sovelluksella ei ole internet-oikeutta: tietosi eivät koskaan poistu puhelimestasi
 • Ei mainoksia, ei seurantaa, ei tiliä
-• Varmuuskopiot tiedostona, jonka säilytät itse
+• Varmuuskopiot tiedostona, jonka säilytät itse – halutessasi salasanalla suojattuna
+• Uusi puhelin? Palauta varmuuskopiosi ensimmäisellä käynnistyskerralla, valmista
 
 TOIMII MUIDEN SOVELLUSTESI KANSSA
-• Health Connect (jos otat sen käyttöön): Schlabber kirjoittaa juomasi nesteytyksenä
+• Health Connect (jos otat sen käyttöön): Schlabber kirjoittaa juomasi nesteytyksenä ja hakee sieltä pyynnöstäsi painosi ja pituutesi
 • Vastaanota juomia muista sovelluksista, kuten Steppi's Beer Counter, ja lähetä niitä toisiin, kuten Kladden kaltaiseen päiväkirjaan – vain puhelimessasi ja vain luvallasi
+
+SCHLABBER PRO (vapaaehtoinen kertaosto)
+• Vienti taulukkona (CSV) tai kaaviollisena raporttina (PDF), esim. lääkärillesi – viikolta, kuukaudelta, vuodelta tai mistä tahansa jaksosta
+• Osta kerran, kaikki tulevat Pro-ominaisuudet sisältyvät
+• Kaikki muu pysyy ilmaisena
 
 Schlabberin loi zissis2019; Android-sovellus perustuu siihen.
 

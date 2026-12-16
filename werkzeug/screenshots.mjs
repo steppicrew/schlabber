@@ -115,7 +115,8 @@ const SCENES = [
       await page.fill('#ob-name', nameFor(lang));
       await next();
       await page.locator('.choice button').first().click();
-      for (let i = 0; i < 5; i++) { await next(); await page.waitForTimeout(150); }
+      // on through the steps (their number depends on what the browser offers) to the goal and its why
+      for (let i = 0; i < 12 && !(await page.locator('.explain').isVisible()); i++) { await next(); await page.waitForTimeout(150); }
       await page.waitForSelector('.explain');
     },
   },

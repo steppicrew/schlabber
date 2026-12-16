@@ -19,15 +19,22 @@ DRANBLEIBEN
 • Eine Woche lang dein Ziel geschafft? Dann wartet ein Überraschungstier – über 15 sind zu sammeln
 • Erinnerungen zu den Zeiten, die du wählst
 • Ein kurzer Rundgang erklärt alles beim ersten Start
+• Auf Handy und Tablet, hochkant und quer
 
 PRIVAT VON GRUND AUF
 • Die App hat keine Internet-Berechtigung: Deine Daten verlassen dein Handy nicht
 • Keine Werbung, kein Tracking, kein Konto
-• Sicherung als Datei, die du selbst aufbewahrst
+• Sicherung als Datei, die du selbst aufbewahrst – auf Wunsch mit Passwort geschützt
+• Neues Handy? Sicherung beim ersten Start einspielen, fertig
 
 PASST ZU DEINEN ANDEREN APPS
-• Health Connect (wenn du es einschaltest): Schlabber schreibt deine Getränke als Flüssigkeitszufuhr
+• Health Connect (wenn du es einschaltest): Schlabber schreibt deine Getränke als Flüssigkeitszufuhr und übernimmt auf Wunsch Gewicht und Größe
 • Getränke aus anderen Apps empfangen, zum Beispiel aus Steppis Bierzähler, und an andere senden, etwa an ein Tagebuch wie Kladde – nur auf dem Handy, nur mit deiner Erlaubnis
+
+SCHLABBER PRO (einmaliger Kauf, freiwillig)
+• Export als Tabelle (CSV) oder als Bericht mit Diagramm (PDF), z. B. für die Ärztin – für Woche, Monat, Jahr oder einen beliebigen Zeitraum
+• Einmal kaufen, alle künftigen Pro-Funktionen inklusive
+• Alles andere bleibt kostenlos
 
 Schlabber stammt von zissis2019; die Android-App baut darauf auf.
 

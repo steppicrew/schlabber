@@ -19,15 +19,22 @@ TARTS KI
 • Egy egész héten át teljesítetted a célod? Meglepetésállat vár rád – több mint 15 gyűjthető
 • Emlékeztetők az általad választott időpontokban
 • Rövid bemutató magyaráz el mindent az első indításkor
+• Telefonon és tableten, álló vagy fekvő helyzetben
 
 ALAPBÓL PRIVÁT
 • Az alkalmazásnak nincs internetengedélye: az adataid soha nem hagyják el a telefonodat
 • Nincs reklám, nincs követés, nincs fiók
-• Mentések fájlként, amelyet te magad őrzöl
+• Mentések fájlként, amelyet te magad őrzöl – ha szeretnéd, jelszóval védve
+• Új telefon? Az első indításkor állítsd vissza a mentésed, és kész
 
 EGYÜTTMŰKÖDIK A TÖBBI ALKALMAZÁSODDAL
-• Health Connect (ha bekapcsolod): a Schlabber hidratálásként írja be az italaidat
+• Health Connect (ha bekapcsolod): a Schlabber hidratálásként írja be az italaidat, és ha kéred, onnan veszi át a testsúlyodat és a magasságodat
 • Fogadj italokat más alkalmazásokból, például a Steppi's Beer Counterből, és küldd őket tovább másoknak, például egy naplóba, mint a Kladde – csak a telefonodon, csak az engedélyeddel
+
+SCHLABBER PRO (opcionális, egyszeri vásárlás)
+• Exportálás táblázatként (CSV) vagy grafikonos jelentésként (PDF), pl. az orvosodnak – egy hétre, hónapra, évre vagy bármely időszakra
+• Egyszer veszed meg, és minden jövőbeli Pro-funkció benne van
+• Minden más ingyenes marad
 
 A Schlabbert zissis2019 alkotta meg; az Android-alkalmazás erre épül.
 

@@ -19,15 +19,22 @@ GARDER LE RYTHME
 • Objectif atteint une semaine entière ? Un animal surprise t’attend – plus de 15 à collectionner
 • Des rappels aux heures que tu choisis
 • Une courte visite explique tout au premier lancement
+• Sur téléphone et tablette, à la verticale ou à l’horizontale
 
 PRIVÉ PAR CONCEPTION
 • L’app n’a pas d’autorisation Internet : tes données ne quittent jamais ton téléphone
 • Pas de pub, pas de pistage, pas de compte
-• Des sauvegardes sous forme de fichier que tu gardes toi-même
+• Des sauvegardes sous forme de fichier que tu gardes toi-même – protégées par un mot de passe si tu veux
+• Nouveau téléphone ? Restaure ta sauvegarde au premier lancement, c’est fait
 
 COMPATIBLE AVEC TES AUTRES APPS
-• Health Connect (si tu l’actives) : Schlabber y écrit tes boissons comme hydratation
+• Health Connect (si tu l’actives) : Schlabber y écrit tes boissons comme hydratation et, si tu le demandes, y récupère ton poids et ta taille
 • Reçois des boissons d’autres apps, comme Steppi’s Beer Counter, et envoie-les à d’autres, comme un journal tel que Kladde – uniquement sur ton téléphone, uniquement avec ton accord
+
+SCHLABBER PRO (achat unique facultatif)
+• Export en tableau (CSV) ou en rapport avec graphique (PDF), p. ex. pour ton médecin – pour une semaine, un mois, une année ou n’importe quelle période
+• Un seul achat, toutes les futures fonctions Pro incluses
+• Tout le reste demeure gratuit
 
 Schlabber a été créé par zissis2019 ; l’app Android s’appuie dessus.
 

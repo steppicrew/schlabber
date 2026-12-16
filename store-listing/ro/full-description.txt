@@ -19,15 +19,22 @@ CIFRE ONESTE
 • Ți-ai atins ținta o săptămână întreagă? Te așteaptă un animal surpriză – peste 15 de adunat
 • Mementouri la orele pe care le alegi
 • Un tur scurt explică totul la prima pornire
+• Pe telefoane și tablete, în poziție verticală sau orizontală
 
 PRIVAT DIN PRINCIPIU
 • Aplicația nu are permisiune de internet: datele tale nu părăsesc niciodată telefonul
 • Fără reclame, fără urmărire, fără cont
-• Copii de siguranță ca fișier, pe care le păstrezi tu
+• Copii de siguranță ca fișier, pe care le păstrezi tu – protejate cu parolă, dacă vrei
+• Telefon nou? Restaurează copia de siguranță la prima pornire, gata
 
 MERGE CU CELELALTE APLICAȚII ALE TALE
-• Health Connect (dacă îl pornești): Schlabber îți scrie băuturile ca hidratare
+• Health Connect (dacă îl pornești): Schlabber îți scrie băuturile ca hidratare și, la cerere, îți preia de acolo greutatea și înălțimea
 • Primește băuturi de la alte aplicații, precum Steppi's Beer Counter, și trimite-le altora, precum un jurnal ca Kladde – doar pe telefonul tău, doar cu permisiunea ta
+
+SCHLABBER PRO (achiziție unică opțională)
+• Export ca tabel (CSV) sau raport cu grafic (PDF), de ex. pentru medicul tău – pentru o săptămână, o lună, un an sau orice perioadă
+• Cumperi o dată, toate funcțiile Pro viitoare sunt incluse
+• Restul rămâne gratuit
 
 Schlabber a fost creat de zissis2019; aplicația Android se bazează pe el.
 

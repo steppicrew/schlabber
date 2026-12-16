@@ -19,15 +19,22 @@ VYDRŽ
 • Cíl splněný celý týden? Čeká tě zvířátko jako překvapení – přes 15 ke sbírání
 • Připomínky v časech, které si vybereš
 • Krátká prohlídka vše vysvětlí při prvním spuštění
+• Na telefonech i tabletech, na výšku i na šířku
 
 SOUKROMÍ OD ZÁKLADU
 • Aplikace nemá oprávnění k internetu: tvoje data nikdy neopustí telefon
 • Žádné reklamy, žádné sledování, žádný účet
-• Zálohy jako soubor, který máš u sebe
+• Zálohy jako soubor, který máš u sebe – pokud chceš, chráněné heslem
+• Nový telefon? Obnov zálohu při prvním spuštění a je hotovo
 
 FUNGUJE S DALŠÍMI APLIKACEMI
-• Health Connect (pokud ho zapneš): Schlabber zapisuje tvoje nápoje jako hydrataci
+• Health Connect (pokud ho zapneš): Schlabber zapisuje tvoje nápoje jako hydrataci a pokud chceš, přebírá z něj tvoji váhu a výšku
 • Přijímej nápoje z jiných aplikací, třeba ze Steppi's Beer Counter, a posílej je dalším, třeba do deníku jako Kladde – jen v telefonu a jen s tvým svolením
+
+SCHLABBER PRO (volitelný jednorázový nákup)
+• Export jako tabulka (CSV) nebo přehled s grafem (PDF), např. pro lékaře – za týden, měsíc, rok nebo libovolné období
+• Koupíš jednou a všechny budoucí funkce Pro máš v ceně
+• Všechno ostatní zůstává zdarma
 
 Schlabber vytvořil zissis2019; aplikace pro Android na něm staví.
 

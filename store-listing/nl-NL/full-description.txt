@@ -19,15 +19,22 @@ VOLHOUDEN
 • Een hele week je doel gehaald? Er wacht een verrassingsdier – meer dan 15 om te verzamelen
 • Herinneringen op de tijden die jij kiest
 • Een korte rondleiding legt bij de eerste start alles uit
+• Op telefoons en tablets, rechtop of gekanteld
 
 PRIVÉ VAN NATURE
 • De app heeft geen internettoestemming: je gegevens verlaten nooit je telefoon
 • Geen reclame, geen tracking, geen account
-• Back-ups als bestand dat je zelf bewaart
+• Back-ups als bestand dat je zelf bewaart – met een wachtwoord beveiligd als je wilt
+• Nieuwe telefoon? Zet je back-up terug bij de eerste start, klaar
 
 WERKT SAMEN MET JE ANDERE APPS
-• Health Connect (als je het aanzet): Schlabber schrijft je drankjes als hydratatie
+• Health Connect (als je het aanzet): Schlabber schrijft je drankjes als hydratatie en haalt er, als je dat wilt, je gewicht en lengte uit
 • Ontvang drankjes van andere apps, zoals Steppi's Beer Counter, en stuur ze naar andere, zoals een dagboek als Kladde – alleen op je telefoon, alleen met jouw toestemming
+
+SCHLABBER PRO (optionele eenmalige aankoop)
+• Exporteren als tabel (CSV) of als rapport met grafiek (PDF), bijv. voor je arts – voor een week, maand, jaar of elke gewenste periode
+• Eén keer kopen, alle toekomstige Pro-functies inbegrepen
+• Al het andere blijft gratis
 
 Schlabber is gemaakt door zissis2019; de Android-app bouwt erop voort.
 

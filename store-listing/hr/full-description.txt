@@ -19,15 +19,22 @@ USTRAJ
 • Cilj postignut cijeli tjedan? Čeka te životinja iznenađenja – više od 15 za skupljanje
 • Podsjetnici u vrijeme koje odabereš
 • Kratki obilazak sve objašnjava pri prvom pokretanju
+• Na mobitelima i tabletima, uspravno ili položeno
 
 PRIVATNOST OD PRVOG DANA
 • Aplikacija nema dopuštenje za internet: tvoji podaci nikad ne napuštaju mobitel
 • Bez oglasa, bez praćenja, bez računa
-• Sigurnosne kopije kao datoteka koju čuvaš kod sebe
+• Sigurnosne kopije kao datoteka koju čuvaš kod sebe – zaštićene lozinkom ako želiš
+• Novi mobitel? Vrati sigurnosnu kopiju pri prvom pokretanju i gotovo
 
 RADI S TVOJIM DRUGIM APLIKACIJAMA
-• Health Connect (ako ga uključiš): Schlabber zapisuje tvoja pića kao hidraciju
+• Health Connect (ako ga uključiš): Schlabber zapisuje tvoja pića kao hidraciju te, ako želiš, iz njega preuzima tvoju težinu i visinu
 • Primaj pića iz drugih aplikacija, npr. Steppi's Beer Counter, i šalji ih drugima, npr. u dnevnik Kladde – samo na mobitelu i samo uz tvoje dopuštenje
+
+SCHLABBER PRO (neobavezna jednokratna kupnja)
+• Izvoz kao tablica (CSV) ili izvješće s grafikonom (PDF), npr. za liječnika – za tjedan, mjesec, godinu ili bilo koje razdoblje
+• Kupiš jednom i sve buduće Pro značajke su uključene
+• Sve ostalo ostaje besplatno
 
 Schlabber je izradio zissis2019; aplikacija za Android temelji se na njemu.
 

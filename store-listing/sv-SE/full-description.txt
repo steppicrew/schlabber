@@ -19,15 +19,22 @@ HÅLL I
 • Nått ditt mål en hel vecka? Ett överraskningsdjur väntar – fler än 15 att samla
 • Påminnelser vid de tider du väljer
 • En kort rundtur förklarar allt vid första start
+• På mobiler och surfplattor, stående eller liggande
 
 PRIVAT FRÅN GRUNDEN
 • Appen har ingen internetbehörighet: din data lämnar aldrig din mobil
 • Ingen reklam, ingen spårning, inget konto
-• Säkerhetskopior som en fil som du själv behåller
+• Säkerhetskopior som en fil som du själv behåller – skyddade med lösenord om du vill
+• Ny mobil? Återställ din säkerhetskopia vid första start, klart
 
 FUNGERAR MED DINA ANDRA APPAR
-• Health Connect (om du slår på det): Schlabber skriver dina drycker som vätskeintag
+• Health Connect (om du slår på det): Schlabber skriver dina drycker som vätskeintag och hämtar, om du vill, din vikt och längd därifrån
 • Ta emot drycker från andra appar, som Steppi's Beer Counter, och skicka dem till andra, som en dagbok som Kladde – bara på din mobil, bara med ditt tillstånd
+
+SCHLABBER PRO (valfritt engångsköp)
+• Exportera som tabell (CSV) eller rapport med diagram (PDF), t.ex. till din läkare – för en vecka, en månad, ett år eller valfri period
+• Köp en gång, alla framtida Pro-funktioner ingår
+• Allt annat förblir gratis
 
 Schlabber skapades av zissis2019; Android-appen bygger på den.
 
