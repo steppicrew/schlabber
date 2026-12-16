@@ -1,6 +1,6 @@
 {
   "$comment": "Privacy policy per language. werkzeug/privacy.py renders it into PRIVACY.md and the public pages (PRIVACY_PAGE_DIR). A block is a paragraph (string) or a bullet list (array); **bold**, [text](url) and {{CONTACT_EMAIL}} work inside. Add a language by adding an entry here and to LANGUAGES. Keep the facts in sync with what the app does.",
-  "effectiveDate": "2026-12-15",
+  "effectiveDate": "2026-12-16",
   "languages": {
     "de": "Deutsch",
     "en": "English"
@@ -31,7 +31,7 @@
         [
           "Was gespeichert wird, und wo",
           [
-            "Dein Profil (Name, Geschlecht, Alter, Größe, Gewicht, Aktivität), dein Tagesziel, deine Einträge (Getränk, Menge, Uhrzeit), eigene Getränke, Tiere und Einstellungen liegen nur im privaten Speicher der App auf deinem Gerät. Andere Apps kommen nicht heran. Die Android-Sicherung in die Cloud ist für die App ausgeschaltet, es wird also nichts in ein Online-Backup kopiert."
+            "Dein Profil (Name, Geschlecht, Geburtsjahr und -monat, Größe, Gewicht, Aktivität), dein Tagesziel, deine Einträge (Getränk, Menge, Uhrzeit), eigene Getränke, Tiere und Einstellungen liegen nur im privaten Speicher der App auf deinem Gerät. Andere Apps kommen nicht heran. Die Android-Sicherung in die Cloud ist für die App ausgeschaltet, es wird also nichts in ein Online-Backup kopiert."
           ]
         ],
         [
@@ -109,7 +109,7 @@
         [
           "What is stored, and where",
           [
-            "Your profile (name, sex, age, height, weight, activity), your daily goal, your entries (drink, amount, time), your own drinks, animals and settings are stored only in the app's private storage on your device. Other apps cannot read it. Android cloud backup is turned off for the app, so nothing is copied to an online backup."
+            "Your profile (name, sex, year and month of birth, height, weight, activity), your daily goal, your entries (drink, amount, time), your own drinks, animals and settings are stored only in the app's private storage on your device. Other apps cannot read it. Android cloud backup is turned off for the app, so nothing is copied to an online backup."
           ]
         ],
         [

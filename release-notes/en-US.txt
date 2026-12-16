@@ -1,0 +1,7 @@
+The first version of Schlabber for Android:
+• A cat that fills up with everything you drink
+• More than 45 drinks with their real water content, your own drinks
+• Daily goal from your profile and year of birth, grows with you
+• Calendar, days in a row and animals to collect
+• Reminders, Health Connect and exchange with other apps
+• No internet permission, no ads, no account

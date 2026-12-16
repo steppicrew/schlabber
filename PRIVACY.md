@@ -6,7 +6,7 @@ Deutsch · English
 
 # Schlabber · Datenschutzerklärung
 
-*Stand: 2026-12-15*
+*Stand: 2026-12-16*
 
 Schlabber ist eine Trink-App mit Katze: Du trägst ein, was du trinkst, und die Katze füllt sich. Schlabber stammt von [zissis2019](https://github.com/zissis2019); die Android-App baut darauf auf. Was du einträgst, bleibt auf deinem Gerät.
 
@@ -16,7 +16,7 @@ Die Android-App hat keine Internet-Berechtigung. Das ist nicht nur ein Versprech
 
 ## Was gespeichert wird, und wo
 
-Dein Profil (Name, Geschlecht, Alter, Größe, Gewicht, Aktivität), dein Tagesziel, deine Einträge (Getränk, Menge, Uhrzeit), eigene Getränke, Tiere und Einstellungen liegen nur im privaten Speicher der App auf deinem Gerät. Andere Apps kommen nicht heran. Die Android-Sicherung in die Cloud ist für die App ausgeschaltet, es wird also nichts in ein Online-Backup kopiert.
+Dein Profil (Name, Geschlecht, Geburtsjahr und -monat, Größe, Gewicht, Aktivität), dein Tagesziel, deine Einträge (Getränk, Menge, Uhrzeit), eigene Getränke, Tiere und Einstellungen liegen nur im privaten Speicher der App auf deinem Gerät. Andere Apps kommen nicht heran. Die Android-Sicherung in die Cloud ist für die App ausgeschaltet, es wird also nichts in ein Online-Backup kopiert.
 
 ## Daten aus anderen Apps und an andere Apps
 
@@ -61,7 +61,7 @@ Fragen bitte per E-Mail an schlabber@steppicrew.de.
 
 # Schlabber · Privacy policy
 
-*Last updated: 2026-12-15*
+*Last updated: 2026-12-16*
 
 Schlabber is a drinking tracker with a cat: you log what you drink and the cat fills up. Schlabber was created by [zissis2019](https://github.com/zissis2019); the Android app builds on it. What you record stays on your device.
 
@@ -71,7 +71,7 @@ The Android app has no internet permission. This is not just a promise: Android 
 
 ## What is stored, and where
 
-Your profile (name, sex, age, height, weight, activity), your daily goal, your entries (drink, amount, time), your own drinks, animals and settings are stored only in the app's private storage on your device. Other apps cannot read it. Android cloud backup is turned off for the app, so nothing is copied to an online backup.
+Your profile (name, sex, year and month of birth, height, weight, activity), your daily goal, your entries (drink, amount, time), your own drinks, animals and settings are stored only in the app's private storage on your device. Other apps cannot read it. Android cloud backup is turned off for the app, so nothing is copied to an online backup.
 
 ## Data from and to other apps
 
