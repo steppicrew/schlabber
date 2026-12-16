@@ -56,6 +56,7 @@ export function Tour(): JSX.Element | null {
   const end = useCallback((): void => {
     st.dismiss('tour', TOUR_DONE);
     useUi.setState({ tour: null });
+    document.getElementById('quick')?.scrollTo({ left: 0, behavior: 'smooth' });   // back to the newest drinks
   }, []);
   const goTo = useCallback((i: number): void => {
     if (i >= steps.length) end();
@@ -69,6 +70,8 @@ export function Tour(): JSX.Element | null {
     const h = hole.current;
     const b = bubble.current;
     if (!h || !b) return;
+    // a control off screen (e.g. "all drinks" at the end of the scrolling drink bar) is scrolled into view first
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
     const r = el?.getBoundingClientRect();
     if (!r || r.width === 0) {
       h.style.setProperty('display', 'none');
