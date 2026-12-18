@@ -32,6 +32,9 @@ import java.util.Locale;
  * picked up again, which is when it helps. One alarm per reminder also stays within the alarms per
  * hour Android grants an app it rates as rarely used. A late reminder is still shown up to the end
  * of the reminder hours of its day, with the text it has then.
+ *
+ * A reminder is only shown while the day is behind schedule: the goal is spread evenly over the
+ * reminder hours, and someone who has already drunk what is due by the following reminder gets none.
  */
 public final class Reminders {
     static final String ACTION_FIRE = "de.steppicrew.schlabber.remind.FIRE";
@@ -77,6 +80,20 @@ public final class Reminders {
         return String.format(Locale.ROOT, "%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
     }
 
+    /**
+     * Whether a reminder at {@code at} is worth showing: less drunk than the share of the goal that is
+     * due by the next reminder, with the goal spread evenly from {@code from} to {@code to} o'clock.
+     */
+    static boolean behind(long at, int total, int goal, int from, int to, int every) {
+        if (goal <= 0) return true;   // nothing known: remind as before
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(at);
+        int span = (to - from) * 60;
+        int next = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE) + every - from * 60;
+        double due = span <= 0 ? 1 : Math.max(0, Math.min(1, next / (double) span));
+        return total < goal * due;
+    }
+
     private static PendingIntent alarmIntent(Context context, long at, long slot) {
         Intent intent = new Intent(context, RemindReceiver.class).setAction(ACTION_FIRE)
             .putExtra(EXTRA_AT, at).putExtra(EXTRA_SLOT, slot);
@@ -113,7 +130,9 @@ public final class Reminders {
         if (at > 0 && now <= end.getTimeInMillis()) {
             String body;
             if (dayKey(now, p.getInt("dayStart", 0)).equals(p.getString("day", ""))) {
-                body = p.getBoolean("reached", false) ? null : p.getString("today", "");
+                body = p.getBoolean("reached", false)
+                    || !behind(now, p.getInt("total", 0), p.getInt("goal", 0), p.getInt("from", 9), p.getInt("to", 21), p.getInt("every", 120))
+                    ? null : p.getString("today", "");
             } else {
                 body = p.getString("generic", "");   // a new day the app has not seen yet
             }

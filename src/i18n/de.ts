@@ -240,7 +240,7 @@ const de: Catalogue = {
   'adx.stream.hydration': 'Wasserwirkung',
   'adx.via': 'Aus App',
 
-  'remind.noteNative': 'Dein Handy plant die Erinnerungen selbst, ohne Server. Für heute hören sie auf, sobald Schlabber weiß, dass dein Ziel erreicht ist.',
+  'remind.noteNative': 'Dein Handy plant die Erinnerungen selbst, ohne Server. Für heute hören sie auf, sobald Schlabber weiß, dass dein Ziel erreicht ist. Auch solange du gut im Plan liegst, bleiben sie still: Eine kommt nur, wenn du weniger getrunken hast, als du bis zur nächsten Erinnerung brauchst, um dein Ziel rechtzeitig zu schaffen.',
   'remind.noteWeb': 'Auf dem Server liegen nur deine Erinnerungszeiten, eine verschlüsselte Push-Adresse und ob dein Ziel heute erreicht ist. Keine Getränke, keine Mengen, kein Name – den Text der Mitteilung schreibt dein Handy selbst.',
   'remind.homescreen': 'Öffne Schlabber über das Icon auf dem Home-Bildschirm (nicht in Safari), dann kannst du hier Erinnerungen einschalten.',
   'remind.unsupported': 'Dieser Browser kann keine Mitteilungen anzeigen.',

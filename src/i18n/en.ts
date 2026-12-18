@@ -242,7 +242,7 @@ const en: Catalogue = {
   'adx.stream.hydration': 'Hydration',
   'adx.via': 'From app',
 
-  'remind.noteNative': 'Your phone schedules the reminders itself, without a server. They stop for the day as soon as Schlabber knows you’ve reached your goal.',
+  'remind.noteNative': 'Your phone schedules the reminders itself, without a server. They stop for the day as soon as Schlabber knows you’ve reached your goal. While you’re ahead of schedule they stay quiet too: one only comes if you’ve drunk less than you need by the next reminder to reach your goal on time.',
   'remind.noteWeb': 'The server only keeps your reminder times, an encrypted push address and whether you reached today’s goal. No drinks, no amounts, no name – your phone writes the notification text itself.',
   'remind.homescreen': 'Open Schlabber from its icon on the home screen (not in Safari), then you can turn on reminders here.',
   'remind.unsupported': 'This browser can’t show notifications.',

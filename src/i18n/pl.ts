@@ -242,7 +242,7 @@ const pl: Catalogue = {
   'adx.stream.hydration': 'Nawodnienie',
   'adx.via': 'Z aplikacji',
 
-  'remind.noteNative': 'Telefon sam planuje przypomnienia, bez serwera. Na dany dzień milkną, gdy tylko Schlabber wie, że cel jest osiągnięty.',
+  'remind.noteNative': 'Telefon sam planuje przypomnienia, bez serwera. Na dany dzień milkną, gdy tylko Schlabber wie, że cel jest osiągnięty. Milczą też, gdy wyprzedzasz plan: przypomnienie przychodzi tylko wtedy, gdy wypito mniej, niż trzeba do następnego przypomnienia, by zdążyć z celem.',
   'remind.noteWeb': 'Serwer przechowuje tylko godziny przypomnień, zaszyfrowany adres push i to, czy dzisiejszy cel jest osiągnięty. Żadnych napojów, ilości ani imienia – tekst powiadomienia tworzy sam telefon.',
   'remind.homescreen': 'Otwórz Schlabbera ikoną na ekranie głównym (nie w Safari), wtedy włączysz tu przypomnienia.',
   'remind.unsupported': 'Ta przeglądarka nie obsługuje powiadomień.',

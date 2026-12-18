@@ -46,4 +46,27 @@ public class RemindersTest {
         assertEquals("2026-12-16", Reminders.dayKey(at(16, 23, 0), 0));
         assertEquals("2026-12-15", Reminders.dayKey(at(16, 2, 0), 3));
     }
+
+    @Test
+    public void quietWhenAheadOfSchedule() {
+        // 9 to 21 o'clock every 2 hours, goal 2400: by 14:00 the 12:00 reminder expects 1000 ml
+        assertEquals(false, Reminders.behind(at(16, 12, 0), 1920, 2400, 9, 21, 120));
+        assertEquals(true, Reminders.behind(at(16, 12, 0), 900, 2400, 9, 21, 120));
+    }
+
+    @Test
+    public void firstReminderOfTheDay() {
+        assertEquals(true, Reminders.behind(at(16, 9, 0), 0, 2400, 9, 21, 120));
+        assertEquals(false, Reminders.behind(at(16, 9, 0), 500, 2400, 9, 21, 120));
+    }
+
+    @Test
+    public void lastReminderWantsTheWholeGoal() {
+        assertEquals(true, Reminders.behind(at(16, 21, 0), 2300, 2400, 9, 21, 120));
+    }
+
+    @Test
+    public void unknownGoalStillReminds() {
+        assertEquals(true, Reminders.behind(at(16, 12, 0), 5000, 0, 9, 21, 120));
+    }
 }

@@ -242,7 +242,7 @@ const da: Catalogue = {
   'adx.stream.hydration': 'Hydrering',
   'adx.via': 'Fra app',
 
-  'remind.noteNative': 'Din telefon planlægger selv påmindelserne, uden server. De stopper for dagen, så snart Schlabber ved, at du har nået dit mål.',
+  'remind.noteNative': 'Din telefon planlægger selv påmindelserne, uden server. De stopper for dagen, så snart Schlabber ved, at du har nået dit mål. De er også stille, så længe du er foran planen: der kommer kun en, hvis du har drukket mindre, end du skal nå inden næste påmindelse for at nå dit mål i tide.',
   'remind.noteWeb': 'Serveren gemmer kun dine påmindelsestider, en krypteret push-adresse, og om du har nået dagens mål. Ingen drikke, ingen mængder, intet navn – din telefon skriver selv notifikationsteksten.',
   'remind.homescreen': 'Åbn Schlabber fra ikonet på hjemmeskærmen (ikke i Safari), så kan du slå påmindelser til her.',
   'remind.unsupported': 'Denne browser kan ikke vise notifikationer.',

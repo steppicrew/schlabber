@@ -57,6 +57,8 @@ public class RemindPlugin extends Plugin {
             .putInt("dayStart", call.getInt("dayStart", 0))
             .putString("day", day)
             .putBoolean("reached", reached)
+            .putInt("total", call.getInt("total", 0))
+            .putInt("goal", call.getInt("goal", 0))
             .putString("today", today)
             .putString("generic", call.getString("generic", ""))
             .putString("titles", titles.length() > 0 ? titles.toString() : "Schlabber")

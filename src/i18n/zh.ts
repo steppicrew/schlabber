@@ -242,7 +242,7 @@ const zh: Catalogue = {
   'adx.stream.hydration': '补水量',
   'adx.via': '来自应用',
 
-  'remind.noteNative': '提醒由手机自己安排，不需要服务器。一旦Schlabber知道你达成了目标，当天就不再提醒。',
+  'remind.noteNative': '提醒由手机自己安排，不需要服务器。一旦Schlabber知道你达成了目标，当天就不再提醒。如果你进度超前，也不会提醒：只有当你喝的量少于到下一次提醒为止按时达成目标所需的量时，才会提醒。',
   'remind.noteWeb': '服务器只保存你的提醒时间、一个加密的推送地址，以及你今天是否达标。不保存饮品、分量或姓名——通知文字由你的手机自己生成。',
   'remind.homescreen': '请从主屏幕上的图标打开Schlabber（不要在Safari中打开），然后就能在这里开启提醒。',
   'remind.unsupported': '这个浏览器无法显示通知。',

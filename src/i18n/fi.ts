@@ -242,7 +242,7 @@ const fi: Catalogue = {
   'adx.stream.hydration': 'Nesteytys',
   'adx.via': 'Sovelluksesta',
 
-  'remind.noteNative': 'Puhelimesi ajastaa muistutukset itse, ilman palvelinta. Ne loppuvat päiväksi heti, kun Schlabber tietää, että olet saavuttanut tavoitteesi.',
+  'remind.noteNative': 'Puhelimesi ajastaa muistutukset itse, ilman palvelinta. Ne loppuvat päiväksi heti, kun Schlabber tietää, että olet saavuttanut tavoitteesi. Ne pysyvät hiljaa myös silloin, kun olet aikataulua edellä: muistutus tulee vain, jos olet juonut vähemmän kuin tarvitset seuraavaan muistutukseen mennessä ehtiäksesi tavoitteeseen ajoissa.',
   'remind.noteWeb': 'Palvelin säilyttää vain muistutusaikasi, salatun push-osoitteen ja tiedon, saavutitko tämän päivän tavoitteen. Ei juomia, ei määriä, ei nimeä – puhelimesi kirjoittaa ilmoituksen tekstin itse.',
   'remind.homescreen': 'Avaa Schlabber sen kuvakkeesta aloitusnäytöltä (ei Safarissa), niin voit ottaa muistutukset käyttöön täällä.',
   'remind.unsupported': 'Tämä selain ei pysty näyttämään ilmoituksia.',

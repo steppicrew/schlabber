@@ -242,7 +242,7 @@ const trCat: Catalogue = {
   'adx.stream.hydration': 'Hidrasyon',
   'adx.via': 'Uygulamadan',
 
-  'remind.noteNative': 'Telefonun hatırlatıcıları sunucu olmadan kendisi planlar. Schlabber hedefine ulaştığını öğrenir öğrenmez o gün için dururlar.',
+  'remind.noteNative': 'Telefonun hatırlatıcıları sunucu olmadan kendisi planlar. Schlabber hedefine ulaştığını öğrenir öğrenmez o gün için dururlar. Programın önündeyken de sessiz kalırlar: yalnızca hedefine zamanında ulaşmak için bir sonraki hatırlatıcıya kadar içmen gerekenden azını içtiysen gelir.',
   'remind.noteWeb': 'Sunucu yalnızca hatırlatma saatlerini, şifreli bir push adresini ve bugünkü hedefe ulaşıp ulaşmadığını saklar. İçecek, miktar ya da isim yok – bildirim metnini telefonun kendisi yazar.',
   'remind.homescreen': 'Schlabber’ı ana ekrandaki simgesinden aç (Safari’de değil), sonra hatırlatıcıları buradan açabilirsin.',
   'remind.unsupported': 'Bu tarayıcı bildirim gösteremiyor.',

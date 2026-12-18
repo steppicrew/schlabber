@@ -242,7 +242,7 @@ const nl: Catalogue = {
   'adx.stream.hydration': 'Hydratatie',
   'adx.via': 'Uit app',
 
-  'remind.noteNative': 'Je telefoon plant de herinneringen zelf, zonder server. Ze stoppen voor die dag zodra Schlabber weet dat je je doel hebt gehaald.',
+  'remind.noteNative': 'Je telefoon plant de herinneringen zelf, zonder server. Ze stoppen voor die dag zodra Schlabber weet dat je je doel hebt gehaald. Ook als je voorloopt blijven ze stil: er komt er alleen een als je minder hebt gedronken dan je tot de volgende herinnering nodig hebt om je doel op tijd te halen.',
   'remind.noteWeb': 'De server bewaart alleen je herinneringstijden, een versleuteld pushadres en of je het doel van vandaag hebt gehaald. Geen drankjes, geen hoeveelheden, geen naam – je telefoon schrijft de meldingstekst zelf.',
   'remind.homescreen': 'Open Schlabber via het icoon op je beginscherm (niet in Safari), dan kun je hier herinneringen aanzetten.',
   'remind.unsupported': 'Deze browser kan geen meldingen tonen.',

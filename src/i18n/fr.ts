@@ -242,7 +242,7 @@ const fr: Catalogue = {
   'adx.stream.hydration': 'Hydratation',
   'adx.via': 'Depuis l’app',
 
-  'remind.noteNative': 'Ton téléphone programme lui-même les rappels, sans serveur. Ils s’arrêtent pour la journée dès que Schlabber sait que tu as atteint ton objectif.',
+  'remind.noteNative': 'Ton téléphone programme lui-même les rappels, sans serveur. Ils s’arrêtent pour la journée dès que Schlabber sait que tu as atteint ton objectif. Ils se taisent aussi tant que tu es en avance : un rappel n’arrive que si tu as bu moins que ce qu’il te faut d’ici le prochain pour atteindre ton objectif à temps.',
   'remind.noteWeb': 'Le serveur garde seulement tes heures de rappel, une adresse push chiffrée et si tu as atteint l’objectif du jour. Pas de boissons, pas de quantités, pas de nom – ton téléphone rédige lui-même le texte de la notification.',
   'remind.homescreen': 'Ouvre Schlabber depuis son icône sur l’écran d’accueil (pas dans Safari), tu pourras alors activer les rappels ici.',
   'remind.unsupported': 'Ce navigateur ne peut pas afficher de notifications.',

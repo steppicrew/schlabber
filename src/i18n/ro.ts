@@ -242,7 +242,7 @@ const ro: Catalogue = {
   'adx.stream.hydration': 'Hidratare',
   'adx.via': 'Din aplicația',
 
-  'remind.noteNative': 'Telefonul tău programează singur mementourile, fără server. Se opresc pentru ziua respectivă imediat ce Schlabber știe că ți-ai atins ținta.',
+  'remind.noteNative': 'Telefonul tău programează singur mementourile, fără server. Se opresc pentru ziua respectivă imediat ce Schlabber știe că ți-ai atins ținta. Tac și cât timp ești înaintea planului: un memento vine doar dacă ai băut mai puțin decât îți trebuie până la următorul ca să-ți atingi ținta la timp.',
   'remind.noteWeb': 'Serverul păstrează doar orele mementourilor, o adresă push criptată și dacă ai atins ținta de azi. Fără băuturi, fără cantități, fără nume – textul notificării îl scrie telefonul tău.',
   'remind.homescreen': 'Deschide Schlabber din pictograma de pe ecranul principal (nu din Safari), apoi poți porni mementourile aici.',
   'remind.unsupported': 'Acest browser nu poate afișa notificări.',

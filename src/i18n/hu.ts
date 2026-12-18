@@ -242,7 +242,7 @@ const hu: Catalogue = {
   'adx.stream.hydration': 'Hidratálás',
   'adx.via': 'Alkalmazásból',
 
-  'remind.noteNative': 'A telefonod maga ütemezi az emlékeztetőket, szerver nélkül. Aznapra leállnak, amint a Schlabber tudja, hogy teljesítetted a célod.',
+  'remind.noteNative': 'A telefonod maga ütemezi az emlékeztetőket, szerver nélkül. Aznapra leállnak, amint a Schlabber tudja, hogy teljesítetted a célod. Akkor is csendben maradnak, ha előrébb jársz a tervnél: csak akkor jön emlékeztető, ha kevesebbet ittál, mint amennyi a következőig kell ahhoz, hogy időben elérd a célod.',
   'remind.noteWeb': 'A szerver csak az emlékeztetési időpontjaidat, egy titkosított push-címet és azt tárolja, hogy teljesítetted-e a mai célt. Se italok, se mennyiségek, se név – az értesítés szövegét a telefonod maga írja.',
   'remind.homescreen': 'Nyisd meg a Schlabbert a kezdőképernyőn lévő ikonjáról (nem a Safariban), és itt bekapcsolhatod az emlékeztetőket.',
   'remind.unsupported': 'Ez a böngésző nem tud értesítéseket megjeleníteni.',

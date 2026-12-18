@@ -1,6 +1,7 @@
 // Reminders in the Android app: scheduled on the phone, no server, no network. Same rule as the web
 // version's server (netlify/lib/push-core.mjs due()): from `from` o'clock every `every` minutes up to
-// `to` o'clock, and none for the rest of a day once its goal is reached.
+// `to` o'clock, and none for the rest of a day once its goal is reached. On the phone also none while
+// the day is ahead of schedule (Reminders.behind()); the web server knows no amounts.
 // The native Remind plugin (android/.../remind/Reminders.java) keeps only the next reminder scheduled
 // and writes its text when it fires, from the state handed over here after every change. Texts fixed
 // in advance went stale when a battery saver held a reminder back until after the next drink.
@@ -19,7 +20,7 @@ interface LocalNotifications {
 }
 interface RemindState {
   from: number; to: number; every: number; dayStart: number;
-  day: string; reached: boolean; today: string; generic: string; titles: string[];
+  day: string; reached: boolean; total: number; goal: number; today: string; generic: string; titles: string[];
   channel: string; channelDesc: string;
 }
 export interface PowerState { maker: string; optimized: boolean; restricted: boolean }
@@ -51,9 +52,10 @@ function todayText(): string | null {
 function current(p: st.PushSettings): RemindState {
   const name = st.state().profile?.name || '';
   const today = todayText();
+  const day = st.today();
   return {
     from: p.from, to: p.to, every: p.every, dayStart: st.state().settings.dayStart,
-    day: st.today(), reached: today === null, today: today ?? '', generic: tr('remind.generic'),
+    day, reached: today === null, total: Math.round(st.totalOn(day)), goal: Math.round(st.goalOn(day)), today: today ?? '', generic: tr('remind.generic'),
     titles: TITLES.map((_, i) => title(i, name)), channel: tr('remind.channel'), channelDesc: tr('remind.channelDesc'),
   };
 }

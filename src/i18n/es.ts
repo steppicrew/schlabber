@@ -242,7 +242,7 @@ const es: Catalogue = {
   'adx.stream.hydration': 'Hidratación',
   'adx.via': 'Desde la app',
 
-  'remind.noteNative': 'Tu móvil programa los recordatorios él solo, sin servidor. Se detienen por hoy en cuanto Schlabber sabe que has cumplido tu objetivo.',
+  'remind.noteNative': 'Tu móvil programa los recordatorios él solo, sin servidor. Se detienen por hoy en cuanto Schlabber sabe que has cumplido tu objetivo. También callan mientras vas por delante: solo llega uno si has bebido menos de lo que necesitas antes del siguiente recordatorio para cumplir tu objetivo a tiempo.',
   'remind.noteWeb': 'El servidor solo guarda tus horas de recordatorio, una dirección push cifrada y si has cumplido el objetivo de hoy. Ni bebidas, ni cantidades, ni nombre: tu móvil escribe él mismo el texto de la notificación.',
   'remind.homescreen': 'Abre Schlabber desde su icono en la pantalla de inicio (no en Safari) y podrás activar aquí los recordatorios.',
   'remind.unsupported': 'Este navegador no puede mostrar notificaciones.',

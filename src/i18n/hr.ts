@@ -246,7 +246,7 @@ const hr: Catalogue = {
   'adx.stream.hydration': 'Hidracija',
   'adx.via': 'Iz aplikacije',
 
-  'remind.noteNative': 'Mobitel sam zakazuje podsjetnike, bez poslužitelja. Za taj dan prestaju čim Schlabber zna da je cilj postignut.',
+  'remind.noteNative': 'Mobitel sam zakazuje podsjetnike, bez poslužitelja. Za taj dan prestaju čim Schlabber zna da je cilj postignut. Šute i dok si ispred plana: podsjetnik stiže samo ako si popio/la manje nego što ti treba do sljedećeg podsjetnika da cilj stigneš na vrijeme.',
   'remind.noteWeb': 'Poslužitelj čuva samo vremena podsjetnika, šifriranu push adresu i podatak je li današnji cilj postignut. Bez pića, količina i imena – tekst obavijesti tvoj mobitel piše sam.',
   'remind.homescreen': 'Otvori Schlabber preko ikone na početnom zaslonu (ne u Safariju), pa ovdje možeš uključiti podsjetnike.',
   'remind.unsupported': 'Ovaj preglednik ne može prikazivati obavijesti.',

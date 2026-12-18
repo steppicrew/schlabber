@@ -242,7 +242,7 @@ const it: Catalogue = {
   'adx.stream.hydration': 'Idratazione',
   'adx.via': 'Dall’app',
 
-  'remind.noteNative': 'Il tuo telefono programma da solo i promemoria, senza server. Si fermano per la giornata appena Schlabber sa che hai raggiunto l’obiettivo.',
+  'remind.noteNative': 'Il tuo telefono programma da solo i promemoria, senza server. Si fermano per la giornata appena Schlabber sa che hai raggiunto l’obiettivo. Tacciono anche finché sei in anticipo: ne arriva uno solo se hai bevuto meno di quanto ti serve entro il prossimo promemoria per raggiungere l’obiettivo in tempo.',
   'remind.noteWeb': 'Il server conserva solo gli orari dei promemoria, un indirizzo push cifrato e se hai raggiunto l’obiettivo di oggi. Niente bevande, quantità o nomi – il testo della notifica lo scrive il tuo telefono.',
   'remind.homescreen': 'Apri Schlabber dalla sua icona nella schermata Home (non in Safari), poi qui potrai attivare i promemoria.',
   'remind.unsupported': 'Questo browser non può mostrare notifiche.',

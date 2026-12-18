@@ -242,7 +242,7 @@ const cs: Catalogue = {
   'adx.stream.hydration': 'Hydratace',
   'adx.via': 'Z aplikace',
 
-  'remind.noteNative': 'Připomínky si plánuje telefon sám, bez serveru. Na ten den přestanou, jakmile Schlabber ví, že máš cíl splněný.',
+  'remind.noteNative': 'Připomínky si plánuje telefon sám, bez serveru. Na ten den přestanou, jakmile Schlabber ví, že máš cíl splněný. Mlčí i tehdy, když jsi napřed: připomínka přijde, jen když jsi vypil(a) méně, než potřebuješ do další připomínky, abys cíl stihl(a) včas.',
   'remind.noteWeb': 'Server uchovává jen časy připomínek, šifrovanou push adresu a to, zda je dnešní cíl splněný. Žádné nápoje, množství ani jméno – text oznámení si telefon napíše sám.',
   'remind.homescreen': 'Otevři Schlabber ikonou na ploše (ne v Safari), pak tu můžeš připomínky zapnout.',
   'remind.unsupported': 'Tento prohlížeč neumí zobrazovat oznámení.',

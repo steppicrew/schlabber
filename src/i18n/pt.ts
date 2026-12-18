@@ -242,7 +242,7 @@ const pt: Catalogue = {
   'adx.stream.hydration': 'Hidratação',
   'adx.via': 'Da app',
 
-  'remind.noteNative': 'O teu telemóvel agenda os lembretes sozinho, sem servidor. Param nesse dia assim que o Schlabber sabe que atingiste a meta.',
+  'remind.noteNative': 'O teu telemóvel agenda os lembretes sozinho, sem servidor. Param nesse dia assim que o Schlabber sabe que atingiste a meta. Também ficam calados enquanto estás adiantado: só chega um se bebeste menos do que precisas até ao próximo lembrete para atingires a meta a tempo.',
   'remind.noteWeb': 'O servidor guarda apenas as horas dos lembretes, um endereço push encriptado e se atingiste a meta de hoje. Sem bebidas, quantidades ou nome – o texto da notificação é escrito pelo teu telemóvel.',
   'remind.homescreen': 'Abre o Schlabber a partir do ícone no ecrã principal (não no Safari) e depois podes ligar aqui os lembretes.',
   'remind.unsupported': 'Este navegador não consegue mostrar notificações.',

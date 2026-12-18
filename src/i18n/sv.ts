@@ -242,7 +242,7 @@ const sv: Catalogue = {
   'adx.stream.hydration': 'Vätskeintag',
   'adx.via': 'Från app',
 
-  'remind.noteNative': 'Mobilen schemalägger påminnelserna själv, utan server. De slutar för dagen så fort Schlabber vet att du har nått ditt mål.',
+  'remind.noteNative': 'Mobilen schemalägger påminnelserna själv, utan server. De slutar för dagen så fort Schlabber vet att du har nått ditt mål. De är också tysta så länge du ligger före planen: en kommer bara om du har druckit mindre än du behöver till nästa påminnelse för att nå målet i tid.',
   'remind.noteWeb': 'Servern sparar bara dina påminnelsetider, en krypterad push-adress och om du har nått dagens mål. Inga drycker, inga mängder, inget namn – mobilen skriver själv notistexten.',
   'remind.homescreen': 'Öppna Schlabber från ikonen på hemskärmen (inte i Safari), så kan du slå på påminnelser här.',
   'remind.unsupported': 'Den här webbläsaren kan inte visa notiser.',
