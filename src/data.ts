@@ -142,6 +142,7 @@ export const DRINKS: DrinkDef[] = [
   D('shot-likoer', 'alkohol', 'Shot (Likör)', 'shot', '#7CB342', 56, 20, { abv: 20, note: 'z. B. Pfeffi, Feigling', src: 'berechnet: ca. 20 % Vol., 25–30 g Zucker/100 ml' }),
 
   D('milch', 'andere', 'Milch', 'glass', '#F5F5F0', 89, 250, { src: `${USDA}: Vollmilch 88,1 %, fettarm 89,5 %` }),
+  D('buttermilch', 'andere', 'Buttermilch', 'glass', '#F4F1E4', 90, 250, { src: `${USDA}: Buttermilch 90,1 %` }),
   D('smoothie', 'andere', 'Smoothie', 'bottle', '#EC6F8F', 86, 250, { src: 'berechnet aus ca. 12 g Zucker + 1,5 g Ballaststoffe/100 ml' }),
 ];
 

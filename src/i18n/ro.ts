@@ -573,6 +573,8 @@ const ro: Catalogue = {
   'drink.shot-likoer.src': CALC('cca 20 % vol., 25–30 g zahăr/100 ml'),
   'drink.milch': 'Lapte',
   'drink.milch.src': `${USDA}: lapte integral 88,1 %, degresat 89,5 %`,
+  'drink.buttermilch': 'Lapte bătut',
+  'drink.buttermilch.src': `${USDA}: lapte bătut 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'calculat din cca 12 g zahăr + 1,5 g fibre/100 ml',
 

@@ -573,6 +573,8 @@ const pt: Catalogue = {
   'drink.shot-likoer.src': CALC('cerca de 20 % vol., 25–30 g de açúcar/100 ml'),
   'drink.milch': 'Leite',
   'drink.milch.src': `${USDA}: gordo 88,1 %, meio-gordo 89,5 %`,
+  'drink.buttermilch': 'Leitelho',
+  'drink.buttermilch.src': `${USDA}: leitelho 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'calculado a partir de cerca de 12 g de açúcar + 1,5 g de fibra/100 ml',
 

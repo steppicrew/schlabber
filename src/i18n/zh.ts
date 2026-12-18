@@ -573,6 +573,8 @@ const zh: Catalogue = {
   'drink.shot-likoer.src': CALC('约20 % vol.，每100 ml含糖25–30 g'),
   'drink.milch': '牛奶',
   'drink.milch.src': `${USDA}：全脂奶88.1 %，低脂奶89.5 %`,
+  'drink.buttermilch': '酪乳',
+  'drink.buttermilch.src': `${USDA}：酪乳90.1 %`,
   'drink.smoothie': '果昔',
   'drink.smoothie.src': '按每100 ml约含12 g糖 + 1.5 g膳食纤维计算',
 

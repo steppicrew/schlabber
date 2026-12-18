@@ -573,6 +573,8 @@ const ja: Catalogue = {
   'drink.shot-likoer.src': CALC('約20 % vol.、糖分25〜30 g/100 ml'),
   'drink.milch': '牛乳',
   'drink.milch.src': `${USDA}：普通牛乳88.1 %、低脂肪乳89.5 %`,
+  'drink.buttermilch': 'バターミルク',
+  'drink.buttermilch.src': `${USDA}：バターミルク90.1 %`,
   'drink.smoothie': 'スムージー',
   'drink.smoothie.src': '糖分 約12 g + 食物繊維1.5 g/100 mlから計算',
 

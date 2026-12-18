@@ -573,6 +573,8 @@ const da: Catalogue = {
   'drink.shot-likoer.src': CALC('ca. 20 % vol., 25–30 g sukker/100 ml'),
   'drink.milch': 'Mælk',
   'drink.milch.src': `${USDA}: sødmælk 88,1 %, letmælk 89,5 %`,
+  'drink.buttermilch': 'Kærnemælk',
+  'drink.buttermilch.src': `${USDA}: kærnemælk 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'beregnet ud fra ca. 12 g sukker + 1,5 g kostfibre/100 ml',
 

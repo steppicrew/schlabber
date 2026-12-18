@@ -573,6 +573,8 @@ const en: Catalogue = {
   'drink.shot-likoer.src': CALC('approx. 20 % vol., 25–30 g sugar/100 ml'),
   'drink.milch': 'Milk',
   'drink.milch.src': `${USDA}: whole milk 88.1 %, low-fat 89.5 %`,
+  'drink.buttermilch': 'Buttermilk',
+  'drink.buttermilch.src': `${USDA}: buttermilk 90.1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'calculated from approx. 12 g sugar + 1.5 g fibre/100 ml',
 

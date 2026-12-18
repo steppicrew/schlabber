@@ -573,6 +573,8 @@ const uk: Catalogue = {
   'drink.shot-likoer.src': CALC('бл. 20 % об., 25–30 г цукру/100 мл'),
   'drink.milch': 'Молоко',
   'drink.milch.src': `${USDA}: незбиране 88,1 %, нежирне 89,5 %`,
+  'drink.buttermilch': 'Маслянка',
+  'drink.buttermilch.src': `${USDA}: маслянка 90,1 %`,
   'drink.smoothie': 'Смузі',
   'drink.smoothie.src': 'розрахунок за бл. 12 г цукру + 1,5 г клітковини/100 мл',
 

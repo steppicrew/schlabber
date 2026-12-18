@@ -573,6 +573,8 @@ const bg: Catalogue = {
   'drink.shot-likoer.src': CALC('ок. 20 % vol., 25–30 g захар/100 ml'),
   'drink.milch': 'Мляко',
   'drink.milch.src': `${USDA}: пълномаслено 88,1 %, нискомаслено 89,5 %`,
+  'drink.buttermilch': 'Мътеница',
+  'drink.buttermilch.src': `${USDA}: мътеница 90,1 %`,
   'drink.smoothie': 'Смути',
   'drink.smoothie.src': 'изчислено от ок. 12 g захар + 1,5 g фибри/100 ml',
 

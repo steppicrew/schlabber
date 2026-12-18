@@ -573,6 +573,8 @@ const ru: Catalogue = {
   'drink.shot-likoer.src': CALC('ок. 20 % об., 25–30 г сахара/100 мл'),
   'drink.milch': 'Молоко',
   'drink.milch.src': `${USDA}: цельное 88,1 %, нежирное 89,5 %`,
+  'drink.buttermilch': 'Пахта',
+  'drink.buttermilch.src': `${USDA}: пахта 90,1 %`,
   'drink.smoothie': 'Смузи',
   'drink.smoothie.src': 'расчёт по ок. 12 г сахара + 1,5 г клетчатки/100 мл',
 

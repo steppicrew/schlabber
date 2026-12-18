@@ -14,7 +14,7 @@ A whole week in a row ➔ a gift with a surprise animal (18 animals).
 ## Features
 
 - **Daily goal** from sex, age, height, weight and activity; weight and height can come from Health Connect
-- **46 drinks** with sourced water content (USDA FoodData Central or the label), alcohol subtracts water,
+- **47 drinks** with sourced water content (USDA FoodData Central or the label), alcohol subtracts water,
   milk options for coffee (soy milk too), your own drinks, a favourite star
 - **Adding later** for past days, editing/deleting entries, "New day starts at" for night owls
 - **Streaks and rewards**: a random animal for every full week, locked animals stay blurred

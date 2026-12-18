@@ -573,6 +573,8 @@ const nl: Catalogue = {
   'drink.shot-likoer.src': CALC('ca. 20 % vol., 25–30 g suiker/100 ml'),
   'drink.milch': 'Melk',
   'drink.milch.src': `${USDA}: volle melk 88,1 %, halfvol 89,5 %`,
+  'drink.buttermilch': 'Karnemelk',
+  'drink.buttermilch.src': `${USDA}: karnemelk 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'berekend uit ca. 12 g suiker + 1,5 g vezels/100 ml',
 

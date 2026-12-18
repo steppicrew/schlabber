@@ -573,6 +573,8 @@ const hu: Catalogue = {
   'drink.shot-likoer.src': CALC('kb. 20 térf.%, 25–30 g cukor/100 ml'),
   'drink.milch': 'Tej',
   'drink.milch.src': `${USDA}: teljes tej 88,1 %, félzsíros 89,5 %`,
+  'drink.buttermilch': 'Író',
+  'drink.buttermilch.src': `${USDA}: író 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'kb. 12 g cukor + 1,5 g rost/100 ml alapján számítva',
 

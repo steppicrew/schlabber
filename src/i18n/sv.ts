@@ -573,6 +573,8 @@ const sv: Catalogue = {
   'drink.shot-likoer.src': CALC('ca 20 % vol., 25–30 g socker/100 ml'),
   'drink.milch': 'Mjölk',
   'drink.milch.src': `${USDA}: standardmjölk 88,1 %, lättmjölk 89,5 %`,
+  'drink.buttermilch': 'Kärnmjölk',
+  'drink.buttermilch.src': `${USDA}: kärnmjölk 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'beräknat utifrån ca 12 g socker + 1,5 g fiber/100 ml',
 

@@ -573,6 +573,8 @@ const fi: Catalogue = {
   'drink.shot-likoer.src': CALC('n. 20 til-%, 25–30 g sokeria/100 ml'),
   'drink.milch': 'Maito',
   'drink.milch.src': `${USDA}: täysmaito 88,1 %, kevytmaito 89,5 %`,
+  'drink.buttermilch': 'Kirnupiimä',
+  'drink.buttermilch.src': `${USDA}: kirnupiimä 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'laskettu n. 12 g sokerista + 1,5 g kuidusta/100 ml',
 

@@ -573,6 +573,8 @@ const el: Catalogue = {
   'drink.shot-likoer.src': CALC('περ. 20 % vol., 25–30 g ζάχαρη/100 ml'),
   'drink.milch': 'Γάλα',
   'drink.milch.src': `${USDA}: πλήρες 88.1 %, ελαφρύ 89.5 %`,
+  'drink.buttermilch': 'Βουτυρόγαλα',
+  'drink.buttermilch.src': `${USDA}: βουτυρόγαλα 90.1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'υπολογισμένο από περ. 12 g ζάχαρη + 1.5 g φυτικές ίνες/100 ml',
 

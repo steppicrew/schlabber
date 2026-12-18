@@ -573,6 +573,8 @@ const nb: Catalogue = {
   'drink.shot-likoer.src': CALC('ca. 20 % vol., 25–30 g sukker/100 ml'),
   'drink.milch': 'Melk',
   'drink.milch.src': `${USDA}: helmelk 88,1 %, lettmelk 89,5 %`,
+  'drink.buttermilch': 'Kjernemelk',
+  'drink.buttermilch.src': `${USDA}: kjernemelk 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'beregnet ut fra ca. 12 g sukker + 1,5 g fiber/100 ml',
 

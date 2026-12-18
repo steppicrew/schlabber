@@ -573,6 +573,8 @@ const trCat: Catalogue = {
   'drink.shot-likoer.src': CALC('yakl. hacimce %20, 25–30 g şeker/100 ml'),
   'drink.milch': 'Süt',
   'drink.milch.src': `${USDA}: tam yağlı %88,1, az yağlı %89,5`,
+  'drink.buttermilch': 'Yayık ayranı',
+  'drink.buttermilch.src': `${USDA}: yayık ayranı %90,1`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'yakl. 12 g şeker + 1,5 g lif/100 ml’den hesaplandı',
 

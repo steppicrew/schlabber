@@ -578,6 +578,8 @@ const sk: Catalogue = {
   'drink.shot-likoer.src': CALC('cca 20 % obj., 25–30 g cukru/100 ml'),
   'drink.milch': 'Mlieko',
   'drink.milch.src': `${USDA}: plnotučné 88,1 %, polotučné 89,5 %`,
+  'drink.buttermilch': 'Cmar',
+  'drink.buttermilch.src': `${USDA}: cmar 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'vypočítané z cca 12 g cukru + 1,5 g vlákniny/100 ml',
 

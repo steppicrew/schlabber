@@ -577,6 +577,8 @@ const hr: Catalogue = {
   'drink.shot-likoer.src': CALC('pribl. 20 % vol., 25–30 g šećera/100 ml'),
   'drink.milch': 'Mlijeko',
   'drink.milch.src': `${USDA}: punomasno 88,1 %, s malo masti 89,5 %`,
+  'drink.buttermilch': 'Mlaćenica',
+  'drink.buttermilch.src': `${USDA}: mlaćenica 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'izračunato iz pribl. 12 g šećera + 1,5 g vlakana/100 ml',
 

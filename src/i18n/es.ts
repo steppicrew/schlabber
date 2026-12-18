@@ -573,6 +573,8 @@ const es: Catalogue = {
   'drink.shot-likoer.src': CALC('aprox. 20 % vol., 25–30 g de azúcar/100 ml'),
   'drink.milch': 'Leche',
   'drink.milch.src': `${USDA}: entera 88,1 %, semidesnatada 89,5 %`,
+  'drink.buttermilch': 'Suero de mantequilla',
+  'drink.buttermilch.src': `${USDA}: suero de mantequilla 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'calculado a partir de aprox. 12 g de azúcar + 1,5 g de fibra/100 ml',
 

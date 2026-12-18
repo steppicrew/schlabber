@@ -573,6 +573,8 @@ const pl: Catalogue = {
   'drink.shot-likoer.src': CALC('ok. 20 % obj., 25–30 g cukru/100 ml'),
   'drink.milch': 'Mleko',
   'drink.milch.src': `${USDA}: pełne 88,1 %, chude 89,5 %`,
+  'drink.buttermilch': 'Maślanka',
+  'drink.buttermilch.src': `${USDA}: maślanka 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'obliczono z ok. 12 g cukru + 1,5 g błonnika/100 ml',
 

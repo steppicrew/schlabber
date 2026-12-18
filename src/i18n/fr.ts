@@ -573,6 +573,8 @@ const fr: Catalogue = {
   'drink.shot-likoer.src': CALC('env. 20 % vol., 25–30 g de sucre/100 ml'),
   'drink.milch': 'Lait',
   'drink.milch.src': `${USDA} : lait entier 88,1 %, demi-écrémé 89,5 %`,
+  'drink.buttermilch': 'Babeurre',
+  'drink.buttermilch.src': `${USDA} : babeurre 90,1 %`,
   'drink.smoothie': 'Smoothie',
   'drink.smoothie.src': 'calculé à partir d’env. 12 g de sucre + 1,5 g de fibres/100 ml',
 
