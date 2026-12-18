@@ -104,7 +104,10 @@ body::after { bottom: 0; height: var(--sab); }
 .animal .empty { fill: var(--empty); }
 .animal .shadow { fill: var(--ink); opacity: .06; }
 .animal .water { transition: transform 1.3s cubic-bezier(.22, 1, .36, 1); }
-.animal .wv path { will-change: transform; }
+/* The waves are wider than the animal and slide sideways; the mask cuts them to its shape. No will-change and a
+   paint clip on the svg: as layers of their own they could show past the mask for a frame when Android redraws
+   the window (a notification), a thin strip from the water level down at the edge of the screen. */
+.animal { contain: paint; }
 .animal .wv.front path { fill: var(--water1); animation: waveA 3.2s linear infinite; }
 .animal .wv.back path { fill: var(--water2); transform: translate(-60px, -7px); animation: waveB 4.6s linear infinite; }
 @keyframes waveA { from { transform: translateX(0); } to { transform: translateX(-120px); } }
