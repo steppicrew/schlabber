@@ -25,7 +25,9 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *
  * The keyboard counts as part of the bottom bar: with adjustResize the window is not shifted up
  * (which pushed the page under the status bar) and, edge to edge, not shrunk either, so the page
- * lifts an open sheet above the keyboard by the reported height itself.
+ * lifts an open sheet above the keyboard by the reported height itself. The WebView gets the insets
+ * without the keyboard: it would shrink its visible area and let the whole page be dragged under
+ * the status bar.
  *
  * The icons' colour follows the theme the page actually shows (setStyle), not only the phone's
  * dark mode that values/values-night can see.
@@ -48,7 +50,9 @@ public class SystemBarsPlugin extends Plugin {
             // kept until the page listens: the first insets arrive before it has loaded
             notifyListeners("insets", data, true);
             // the WebView's own handling still runs, it is what feeds env(safe-area-inset-*)
-            return ViewCompat.onApplyWindowInsets(view, insets);
+            WindowInsetsCompat withoutKeyboard = new WindowInsetsCompat.Builder(insets)
+                .setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE).build();
+            return ViewCompat.onApplyWindowInsets(view, withoutKeyboard);
         });
         webView.post(() -> ViewCompat.requestApplyInsets(webView));
     }

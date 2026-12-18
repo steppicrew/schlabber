@@ -17,6 +17,11 @@ export function startSystemBars(): void {
   void bars.addListener('insets', (i) => {
     root.setProperty('--inset-top', `${i.top}px`);
     root.setProperty('--inset-bottom', `${i.bottom}px`);
+    // The keyboard is part of the bottom inset and the WebView no longer scrolls a field into view itself.
+    const field = document.activeElement;
+    if (i.bottom > 100 && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) {
+      requestAnimationFrame(() => field.scrollIntoView({ block: 'nearest' }));
+    }
     root.setProperty('--inset-left', `${i.left}px`);
     root.setProperty('--inset-right', `${i.right}px`);
   });

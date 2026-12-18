@@ -19,7 +19,9 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; }
+// The page itself never scrolls (only its .scroll areas do), so nothing can slide under the status bar. In the
+// Android app the keyboard covers the page, which lifts an open sheet by its height (--sab, SystemBars plugin).
+html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
   background: var(--bg); color: var(--ink); font: 17px/1.4 var(--font);
   -webkit-font-smoothing: antialiased; overscroll-behavior: none; -webkit-user-select: none; user-select: none;
@@ -435,7 +437,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
 .print-report { display: none; }
 @media print {
   @page { size: A4; margin: 14mm 14mm 16mm; }
-  html, body, #app { height: auto; background: #fff; color: #1B2733; }
+  html, body, #app { height: auto; overflow: visible; background: #fff; color: #1B2733; }
   body::before, body::after { display: none; }
   #app { max-width: none; }
   #app > :not(.print-report), body > :not(#app) { display: none !important; }
