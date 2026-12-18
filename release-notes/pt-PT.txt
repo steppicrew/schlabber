@@ -1,7 +1,6 @@
 Novidades no Schlabber:
-• Os lembretes chegam mais pontuais e mostram sempre a quantidade atual
-• Partilha conquistas: objetivo cumprido ou novo animal como imagem para Signal, WhatsApp e afins
-• Recomenda o Schlabber por código QR ou link
-• A cópia de segurança e a exportação CSV abrem o menu de partilha
-• Schlabber Pro: exportação em CSV e PDF – compra única
-• Horizontal e tablets, cópias com palavra-passe, leite de soja, 24 idiomas
+• Lembretes só quando estás atrasado – não logo depois de um copo grande
+• Nova bebida: leitelho
+• As listas longas já não ficam por trás dos botões de navegação
+• Acabou a linha a piscar na borda do ecrã
+• Partilha conquistas e recomenda o Schlabber por código QR

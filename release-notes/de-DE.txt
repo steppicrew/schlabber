@@ -1,7 +1,6 @@
 Neu in Schlabber:
-• Erinnerungen kommen pünktlicher und nennen immer die aktuelle Menge
-• Erfolge teilen: Ziel geschafft oder neues Tier als Bild für Signal, WhatsApp & Co.
-• Schlabber weiterempfehlen per QR-Code oder Link
-• Datensicherung und CSV-Export öffnen das Teilen-Menü
-• Schlabber Pro: Export als CSV und PDF – einmal kaufen
-• Querformat und Tablets, Sicherung mit Passwort, Sojamilch, 24 Sprachen
+• Erinnerungen nur, wenn du hinter dem Plan liegst – nicht gleich nach einem großen Glas
+• Neues Getränk: Buttermilch
+• Lange Listen verschwinden nicht mehr hinter den Navigationstasten
+• Kein flackernder Strich mehr am Bildschirmrand
+• Erfolge teilen und Schlabber per QR-Code weiterempfehlen

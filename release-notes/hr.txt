@@ -1,7 +1,6 @@
 Novo u Schlabberu:
-• Podsjetnici stižu točnije i uvijek navode trenutačnu količinu
-• Podijeli uspjehe: cilj postignut ili nova životinja kao slika za Signal, WhatsApp i sl.
-• Preporuči Schlabber QR kodom ili poveznicom
-• Sigurnosna kopija i CSV izvoz otvaraju izbornik za dijeljenje
-• Schlabber Pro: izvoz u CSV i PDF – jednokratna kupnja
-• Vodoravno i tableti, kopija s lozinkom, sojino mlijeko, 24 jezika
+• Podsjetnici samo kad kasniš za planom – ne odmah nakon velike čaše
+• Novo piće: mlaćenica
+• Dugi popisi više ne nestaju iza navigacijskih tipki
+• Nema više trepereće crte na rubu zaslona
+• Podijeli uspjehe i preporuči Schlabber QR kodom

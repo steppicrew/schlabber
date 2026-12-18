@@ -1,7 +1,6 @@
 Uutta Schlabberissa:
-• Muistutukset tulevat täsmällisemmin ja kertovat aina nykyisen määrän
-• Jaa onnistumiset: tavoite saavutettu tai uusi eläin kuvana Signaliin, WhatsAppiin ym.
-• Suosittele Schlabberia QR-koodilla tai linkillä
-• Varmuuskopio ja CSV-vienti avaavat jakovalikon
-• Schlabber Pro: vienti CSV- ja PDF-muodossa – kertaosto
-• Vaakasuunta ja tabletit, salasanasuojattu varmuuskopio, soijamaito, 24 kieltä
+• Muistutukset vain, kun olet jäljessä aikataulusta – ei heti ison lasillisen jälkeen
+• Uusi juoma: kirnupiimä
+• Pitkät listat eivät enää liu’u navigointipainikkeiden taakse
+• Ei enää välkkyvää viivaa näytön reunassa
+• Jaa saavutuksesi ja suosittele Schlabberia QR-koodilla

@@ -1,7 +1,6 @@
 Újdonságok a Schlabberben:
-• Az emlékeztetők pontosabban érkeznek, és mindig az aktuális mennyiséget mutatják
-• Oszd meg a sikereidet: teljesített cél vagy új állat képként Signalra, WhatsAppra stb.
-• Ajánld a Schlabbert QR-kóddal vagy linkkel
-• A biztonsági mentés és a CSV-export a megosztás menüt nyitja meg
-• Schlabber Pro: export CSV-be és PDF-be – egyszeri vásárlás
-• Fekvő mód és tabletek, jelszavas mentés, szójatej, 24 nyelv
+• Emlékeztető csak akkor, ha le vagy maradva – nem rögtön egy nagy pohár után
+• Új ital: író
+• A hosszú listák már nem csúsznak a navigációs gombok mögé
+• Nincs többé villódzó vonal a képernyő szélén
+• Oszd meg az eredményeidet, és ajánld a Schlabbert QR-kóddal

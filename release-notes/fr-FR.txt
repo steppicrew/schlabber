@@ -1,7 +1,6 @@
-Nouveautés de Schlabber :
-• Les rappels arrivent plus ponctuellement et indiquent toujours la quantité actuelle
-• Partage tes réussites : objectif atteint ou nouvel animal en image pour Signal, WhatsApp, etc.
-• Recommande Schlabber par QR code ou lien
-• La sauvegarde et l’export CSV ouvrent le menu de partage
-• Schlabber Pro : export CSV et PDF – un seul achat
-• Paysage et tablettes, sauvegarde avec mot de passe, lait de soja, 24 langues
+Nouveautés de Schlabber :
+• Des rappels seulement si tu es en retard – pas juste après un grand verre
+• Nouvelle boisson : babeurre
+• Les longues listes ne passent plus sous les boutons de navigation
+• Plus de ligne qui clignote au bord de l’écran
+• Partage tes réussites et recommande Schlabber par QR code

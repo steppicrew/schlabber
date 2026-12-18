@@ -1,7 +1,6 @@
-Noutăți în Schlabber:
-• Mementourile vin mai punctual și arată mereu cantitatea actuală
-• Împărtășește reușitele: obiectiv atins sau un animal nou ca imagine pentru Signal, WhatsApp etc.
-• Recomandă Schlabber prin cod QR sau link
-• Copia de siguranță și exportul CSV deschid meniul de partajare
-• Schlabber Pro: export CSV și PDF – cumperi o dată
-• Orizontal și tablete, copie cu parolă, lapte de soia, 24 de limbi
+Nou în Schlabber:
+• Mementouri doar când ești în urmă – nu imediat după un pahar mare
+• Băutură nouă: lapte bătut
+• Listele lungi nu mai alunecă sub butoanele de navigare
+• Gata cu linia care pâlpâia la marginea ecranului
+• Împărtășește reușitele și recomandă Schlabber prin cod QR

@@ -1,7 +1,6 @@
-Novità in Schlabber:
-• I promemoria arrivano più puntuali e mostrano sempre la quantità attuale
-• Condividi i traguardi: obiettivo raggiunto o nuovo animale come immagine per Signal, WhatsApp e altri
-• Consiglia Schlabber con codice QR o link
-• Backup ed esportazione CSV aprono il menu di condivisione
-• Schlabber Pro: esporta in CSV e PDF, acquisto unico
-• Orizzontale e tablet, backup con password, latte di soia, 24 lingue
+Novità di Schlabber:
+• Promemoria solo se sei indietro – non subito dopo un bicchiere grande
+• Nuova bevanda: latticello
+• Le liste lunghe non finiscono più dietro i pulsanti di navigazione
+• Niente più linea tremolante sul bordo dello schermo
+• Condividi i tuoi successi e consiglia Schlabber con un codice QR

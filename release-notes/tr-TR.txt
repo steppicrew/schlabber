@@ -1,7 +1,6 @@
-Schlabber’da yenilikler:
-• Hatırlatmalar daha zamanında gelir ve her zaman güncel miktarı gösterir
-• Başarılarını paylaş: ulaşılan hedef ya da yeni hayvan, Signal, WhatsApp vb. için resim olarak
-• Schlabber’ı QR kod veya bağlantıyla öner
-• Yedekleme ve CSV dışa aktarma paylaşım menüsünü açar
-• Schlabber Pro: CSV ve PDF olarak dışa aktarma – tek seferlik satın alma
-• Yatay mod ve tabletler, şifreli yedek, soya sütü, 24 dil
+Schlabber’da yeni:
+• Hatırlatıcılar yalnızca programın gerisindeyken – büyük bir bardaktan hemen sonra değil
+• Yeni içecek: yayık ayranı
+• Uzun listeler artık gezinme düğmelerinin arkasına kaymıyor
+• Ekran kenarındaki titreyen çizgi giderildi
+• Başarılarını paylaş, Schlabber’ı QR koduyla öner

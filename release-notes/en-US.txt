@@ -1,7 +1,6 @@
 New in Schlabber:
-• Reminders arrive more punctually and always show the current amount
-• Share achievements: goal reached or a new animal as a picture for Signal, WhatsApp & co.
-• Recommend Schlabber by QR code or link
-• Backup and CSV export open the share menu
-• Schlabber Pro: export as CSV and PDF – buy once
-• Landscape and tablets, password-protected backups, soy milk, 24 languages
+• Reminders only when you’re behind schedule – not right after a big glass
+• New drink: buttermilk
+• Long lists no longer slide behind the navigation buttons
+• No more flickering line at the edge of the screen
+• Share achievements and recommend Schlabber by QR code

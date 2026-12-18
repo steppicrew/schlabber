@@ -1,7 +1,6 @@
 Nowości w Schlabber:
-• Przypomnienia przychodzą punktualniej i zawsze podają aktualną ilość
-• Pochwal się: cel osiągnięty lub nowe zwierzę jako obrazek do Signal, WhatsApp itp.
-• Poleć Schlabber kodem QR lub linkiem
-• Kopia zapasowa i eksport CSV otwierają menu udostępniania
-• Schlabber Pro: eksport do CSV i PDF – jednorazowy zakup
-• Poziomo i tablety, kopia z hasłem, mleko sojowe, 24 języki
+• Przypomnienia tylko wtedy, gdy nie nadążasz z planem – nie zaraz po dużej szklance
+• Nowy napój: maślanka
+• Długie listy nie chowają się już za przyciskami nawigacji
+• Koniec z migającą kreską przy krawędzi ekranu
+• Udostępniaj sukcesy i polecaj Schlabber kodem QR

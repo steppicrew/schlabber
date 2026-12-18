@@ -1,7 +1,6 @@
 Nytt i Schlabber:
-• Påminnelser kommer mer punktligt och visar alltid aktuell mängd
-• Dela framgångar: målet nått eller ett nytt djur som bild för Signal, WhatsApp m.fl.
-• Rekommendera Schlabber med QR-kod eller länk
-• Säkerhetskopia och CSV-export öppnar delningsmenyn
-• Schlabber Pro: export som CSV och PDF – köp en gång
-• Liggande och surfplattor, säkerhetskopia med lösenord, sojamjölk, 24 språk
+• Påminnelser bara när du ligger efter – inte direkt efter ett stort glas
+• Ny dryck: kärnmjölk
+• Långa listor glider inte längre in bakom navigeringsknapparna
+• Inget flimrande streck i skärmkanten längre
+• Dela framgångar och rekommendera Schlabber med QR-kod

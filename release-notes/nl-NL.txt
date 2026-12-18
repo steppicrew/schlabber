@@ -1,7 +1,6 @@
 Nieuw in Schlabber:
-• Herinneringen komen stipter en noemen altijd de actuele hoeveelheid
-• Deel successen: doel gehaald of een nieuw dier als afbeelding voor Signal, WhatsApp enz.
-• Schlabber aanbevelen via QR-code of link
-• Back-up en CSV-export openen het deelmenu
-• Schlabber Pro: export als CSV en PDF – eenmalig kopen
-• Liggend en tablets, back-up met wachtwoord, sojamelk, 24 talen
+• Herinneringen alleen als je achterloopt – niet vlak na een groot glas
+• Nieuw drankje: karnemelk
+• Lange lijsten schuiven niet meer achter de navigatieknoppen
+• Geen flikkerend streepje meer aan de rand van het scherm
+• Deel je successen en raad Schlabber aan met een QR-code

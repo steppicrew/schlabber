@@ -1,7 +1,6 @@
 Novinky v Schlabberi:
-• Pripomienky chodia presnejšie a vždy uvádzajú aktuálne množstvo
-• Zdieľaj úspechy: splnený cieľ alebo nové zviera ako obrázok pre Signal, WhatsApp a ďalšie
-• Odporuč Schlabber QR kódom alebo odkazom
-• Záloha dát a export CSV otvárajú ponuku zdieľania
-• Schlabber Pro: export do CSV a PDF – jednorazový nákup
-• Na šírku a tablety, záloha s heslom, sójové mlieko, 24 jazykov
+• Pripomienky len vtedy, keď nestíhaš plán – nie hneď po veľkom pohári
+• Nový nápoj: cmar
+• Dlhé zoznamy už nemiznú za navigačnými tlačidlami
+• Žiadna blikajúca čiara na okraji obrazovky
+• Zdieľaj úspechy a odporuč Schlabber QR kódom

@@ -1,7 +1,6 @@
 Nytt i Schlabber:
-• Påminnelser kommer mer presist og viser alltid gjeldende mengde
-• Del seirer: målet nådd eller et nytt dyr som bilde til Signal, WhatsApp m.m.
-• Anbefal Schlabber med QR-kode eller lenke
-• Sikkerhetskopi og CSV-eksport åpner delingsmenyen
-• Schlabber Pro: eksport som CSV og PDF – kjøp én gang
-• Liggende og nettbrett, sikkerhetskopi med passord, soyamelk, 24 språk
+• Påminnelser bare når du ligger bak planen – ikke rett etter et stort glass
+• Ny drikke: kjernemelk
+• Lange lister glir ikke lenger bak navigasjonsknappene
+• Ingen flimrende strek i skjermkanten
+• Del prestasjoner og anbefal Schlabber med QR-kode
