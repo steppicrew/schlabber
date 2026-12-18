@@ -23,6 +23,10 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  * 0 there, which put the header under the clock and the drink bar under the navigation buttons. So
  * the bar heights also come from here ("insets" event, CSS px), and the page takes the larger value.
  *
+ * The keyboard counts as part of the bottom bar: with adjustResize the window is not shifted up
+ * (which pushed the page under the status bar) and, edge to edge, not shrunk either, so the page
+ * lifts an open sheet above the keyboard by the reported height itself.
+ *
  * The icons' colour follows the theme the page actually shows (setStyle), not only the phone's
  * dark mode that values/values-night can see.
  */
@@ -37,7 +41,8 @@ public class SystemBarsPlugin extends Plugin {
             float density = view.getResources().getDisplayMetrics().density;
             JSObject data = new JSObject();
             data.put("top", bars.top / density);
-            data.put("bottom", bars.bottom / density);
+            int keyboard = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            data.put("bottom", Math.max(bars.bottom, keyboard) / density);
             data.put("left", bars.left / density);
             data.put("right", bars.right / density);
             // kept until the page listens: the first insets arrive before it has loaded
