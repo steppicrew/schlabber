@@ -1,6 +1,7 @@
 Novo u Schlabberu:
 • Podsjetnici samo kad kasniš za planom – ne odmah nakon velike čaše
 • Novo piće: mlaćenica
+• Pretraga: ploča se pomiče iznad tipkovnice, rezultati ostaju vidljivi
 • Dugi popisi više ne nestaju iza navigacijskih tipki
 • Nema više trepereće crte na rubu zaslona
 • Podijeli uspjehe i preporuči Schlabber QR kodom

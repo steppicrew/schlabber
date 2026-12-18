@@ -1,6 +1,7 @@
 Neu in Schlabber:
 • Erinnerungen nur, wenn du hinter dem Plan liegst – nicht gleich nach einem großen Glas
 • Neues Getränk: Buttermilch
+• Suche: Die Ergebnisse bleiben über der Tastatur sichtbar
 • Lange Listen verschwinden nicht mehr hinter den Navigationstasten
 • Kein flackernder Strich mehr am Bildschirmrand
 • Erfolge teilen und Schlabber per QR-Code weiterempfehlen

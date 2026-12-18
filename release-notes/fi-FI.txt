@@ -1,6 +1,7 @@
 Uutta Schlabberissa:
 • Muistutukset vain, kun olet jäljessä aikataulusta – ei heti ison lasillisen jälkeen
 • Uusi juoma: kirnupiimä
+• Haku: paneeli nousee näppäimistön yläpuolelle, tulokset näkyvät
 • Pitkät listat eivät enää liu’u navigointipainikkeiden taakse
 • Ei enää välkkyvää viivaa näytön reunassa
 • Jaa saavutuksesi ja suosittele Schlabberia QR-koodilla

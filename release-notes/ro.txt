@@ -1,6 +1,7 @@
 Nou în Schlabber:
 • Mementouri doar când ești în urmă – nu imediat după un pahar mare
 • Băutură nouă: lapte bătut
+• Căutare: panoul urcă deasupra tastaturii, rezultatele rămân vizibile
 • Listele lungi nu mai alunecă sub butoanele de navigare
 • Gata cu linia care pâlpâia la marginea ecranului
 • Împărtășește reușitele și recomandă Schlabber prin cod QR

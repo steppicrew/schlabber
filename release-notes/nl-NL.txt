@@ -1,6 +1,7 @@
 Nieuw in Schlabber:
 • Herinneringen alleen als je achterloopt – niet vlak na een groot glas
 • Nieuw drankje: karnemelk
+• Zoeken: het paneel schuift boven het toetsenbord, resultaten blijven zichtbaar
 • Lange lijsten schuiven niet meer achter de navigatieknoppen
 • Geen flikkerend streepje meer aan de rand van het scherm
 • Deel je successen en raad Schlabber aan met een QR-code

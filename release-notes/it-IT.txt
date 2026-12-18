@@ -1,6 +1,7 @@
 Novità di Schlabber:
 • Promemoria solo se sei indietro – non subito dopo un bicchiere grande
 • Nuova bevanda: latticello
+• Ricerca: il pannello sale sopra la tastiera, i risultati restano visibili
 • Le liste lunghe non finiscono più dietro i pulsanti di navigazione
 • Niente più linea tremolante sul bordo dello schermo
 • Condividi i tuoi successi e consiglia Schlabber con un codice QR

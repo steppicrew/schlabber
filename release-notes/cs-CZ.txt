@@ -1,6 +1,7 @@
 Novinky ve Schlabberu:
 • Připomínky jen tehdy, když nestíháš plán – ne hned po velké sklenici
 • Nový nápoj: podmáslí
+• Hledání: panel se posune nad klávesnici, výsledky zůstanou vidět
 • Dlouhé seznamy už nemizí za navigačními tlačítky
 • Žádná blikající čára na okraji obrazovky
 • Sdílej úspěchy a doporuč Schlabber QR kódem

@@ -1,6 +1,7 @@
 New in Schlabber:
 • Reminders only when you’re behind schedule – not right after a big glass
 • New drink: buttermilk
+• Search: results stay visible above the keyboard
 • Long lists no longer slide behind the navigation buttons
 • No more flickering line at the edge of the screen
 • Share achievements and recommend Schlabber by QR code

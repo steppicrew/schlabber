@@ -1,6 +1,7 @@
 Novinky v Schlabberi:
 • Pripomienky len vtedy, keď nestíhaš plán – nie hneď po veľkom pohári
 • Nový nápoj: cmar
+• Hľadanie: panel sa posunie nad klávesnicu, výsledky zostanú viditeľné
 • Dlhé zoznamy už nemiznú za navigačnými tlačidlami
 • Žiadna blikajúca čiara na okraji obrazovky
 • Zdieľaj úspechy a odporuč Schlabber QR kódom

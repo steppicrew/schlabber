@@ -1,6 +1,7 @@
 Novidades no Schlabber:
 • Lembretes só quando estás atrasado – não logo depois de um copo grande
 • Nova bebida: leitelho
+• Pesquisa: o painel sobe acima do teclado e os resultados ficam visíveis
 • As listas longas já não ficam por trás dos botões de navegação
 • Acabou a linha a piscar na borda do ecrã
 • Partilha conquistas e recomenda o Schlabber por código QR

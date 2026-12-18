@@ -1,6 +1,7 @@
 Nytt i Schlabber:
 • Påminnelser bara när du ligger efter – inte direkt efter ett stort glas
 • Ny dryck: kärnmjölk
+• Sök: panelen flyttas ovanför tangentbordet, resultaten syns
 • Långa listor glider inte längre in bakom navigeringsknapparna
 • Inget flimrande streck i skärmkanten längre
 • Dela framgångar och rekommendera Schlabber med QR-kod

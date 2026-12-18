@@ -1,6 +1,7 @@
 Schlabber’da yeni:
 • Hatırlatıcılar yalnızca programın gerisindeyken – büyük bir bardaktan hemen sonra değil
 • Yeni içecek: yayık ayranı
+• Arama: panel klavyenin üstüne çıkar, sonuçlar görünür kalır
 • Uzun listeler artık gezinme düğmelerinin arkasına kaymıyor
 • Ekran kenarındaki titreyen çizgi giderildi
 • Başarılarını paylaş, Schlabber’ı QR koduyla öner

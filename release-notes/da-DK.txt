@@ -1,6 +1,7 @@
 Nyt i Schlabber:
 • Påmindelser kun når du er bagud – ikke lige efter et stort glas
 • Ny drik: kærnemælk
+• Søgning: arket flytter op over tastaturet, så resultaterne kan ses
 • Lange lister glider ikke længere ind bag navigationsknapperne
 • Ingen blinkende streg i skærmkanten
 • Del dine resultater og anbefal Schlabber med QR-kode

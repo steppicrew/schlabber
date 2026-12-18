@@ -1,6 +1,7 @@
 Újdonságok a Schlabberben:
 • Emlékeztető csak akkor, ha le vagy maradva – nem rögtön egy nagy pohár után
 • Új ital: író
+• Keresés: a panel a billentyűzet fölé kerül, a találatok láthatók maradnak
 • A hosszú listák már nem csúsznak a navigációs gombok mögé
 • Nincs többé villódzó vonal a képernyő szélén
 • Oszd meg az eredményeidet, és ajánld a Schlabbert QR-kóddal

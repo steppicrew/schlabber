@@ -1,6 +1,7 @@
 Nowości w Schlabber:
 • Przypomnienia tylko wtedy, gdy nie nadążasz z planem – nie zaraz po dużej szklance
 • Nowy napój: maślanka
+• Wyszukiwanie: panel przesuwa się nad klawiaturę, wyniki są widoczne
 • Długie listy nie chowają się już za przyciskami nawigacji
 • Koniec z migającą kreską przy krawędzi ekranu
 • Udostępniaj sukcesy i polecaj Schlabber kodem QR

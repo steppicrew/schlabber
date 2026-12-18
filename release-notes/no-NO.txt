@@ -1,6 +1,7 @@
 Nytt i Schlabber:
 • Påminnelser bare når du ligger bak planen – ikke rett etter et stort glass
 • Ny drikke: kjernemelk
+• Søk: arket flyttes over tastaturet, resultatene er synlige
 • Lange lister glir ikke lenger bak navigasjonsknappene
 • Ingen flimrende strek i skjermkanten
 • Del prestasjoner og anbefal Schlabber med QR-kode

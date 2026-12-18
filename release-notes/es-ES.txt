@@ -1,6 +1,7 @@
 Novedades en Schlabber:
 • Recordatorios solo cuando vas por detrás – no justo después de un vaso grande
 • Nueva bebida: suero de mantequilla
+• Búsqueda: el panel sube por encima del teclado y los resultados se ven
 • Las listas largas ya no se esconden tras los botones de navegación
 • Se acabó la línea que parpadeaba en el borde de la pantalla
 • Comparte tus logros y recomienda Schlabber con un código QR
