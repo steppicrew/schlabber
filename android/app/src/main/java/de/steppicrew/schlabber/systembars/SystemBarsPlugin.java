@@ -1,6 +1,7 @@
 package de.steppicrew.schlabber.systembars;
 
 import android.view.View;
+import android.webkit.WebSettings;
 import android.view.Window;
 
 import androidx.core.graphics.Insets;
@@ -38,6 +39,11 @@ public class SystemBarsPlugin extends Plugin {
     @Override
     public void load() {
         View webView = getBridge().getWebView();
+        // No pinch zoom: a zoomed page slid under the status bar and had no way back but another pinch.
+        // The phone's font size still applies (textZoom), and so does the system magnifier.
+        WebSettings settings = getBridge().getWebView().getSettings();
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
         ViewCompat.setOnApplyWindowInsetsListener(webView, (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             float density = view.getResources().getDisplayMetrics().density;

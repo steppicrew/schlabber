@@ -13,6 +13,9 @@ interface SystemBarsPlugin {
 export function startSystemBars(): void {
   const bars = plugin<SystemBarsPlugin>('SystemBars');
   if (!bars) return;
+  // The app is not zoomable (a zoomed page slid under the status bar); the web version stays zoomable.
+  const viewport = document.querySelector('meta[name="viewport"]');
+  if (viewport) viewport.setAttribute('content', `${viewport.getAttribute('content') ?? ''}, maximum-scale=1, user-scalable=no`);
   const root = document.documentElement.style;
   void bars.addListener('insets', (i) => {
     root.setProperty('--inset-top', `${i.top}px`);
